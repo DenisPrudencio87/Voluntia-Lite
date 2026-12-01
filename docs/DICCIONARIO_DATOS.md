@@ -80,7 +80,7 @@ Restricciones CHECK:
 - `length(TRIM(BOTH FROM lugar)) > 0`
 - `length(TRIM(BOTH FROM titulo)) > 0`
 
-UNIQUE: 
+UNIQUE: ninguna adicional a PK
 
 ## inscripcion
 

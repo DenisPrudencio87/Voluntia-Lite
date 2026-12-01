@@ -1,0 +1,65 @@
+name: voluntia-lite
+services:
+  db:
+    image: postgres:17.9
+    environment:
+      POSTGRES_USER: voluntia_lite
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ejecute configure_local.py}
+      POSTGRES_DB: voluntia_lite
+    ports:
+      - "127.0.0.1:${DB_PORT:-55432}:5432"
+    volumes:
+      - local_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U voluntia_lite -d voluntia_lite"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  test-db:
+    image: postgres:17.9
+    profiles: [test]
+    environment:
+      POSTGRES_USER: voluntia_lite
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ejecute configure_local.py}
+      POSTGRES_DB: voluntia_lite_test
+    ports:
+      - "127.0.0.1:${TEST_DB_PORT:-55433}:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U voluntia_lite -d voluntia_lite_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  functional-db:
+    image: postgres:17.9
+    profiles: [functional]
+    environment:
+      POSTGRES_USER: voluntia_lite
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ejecute configure_local.py}
+      POSTGRES_DB: voluntia_lite_functional_test
+    ports:
+      - "127.0.0.1:${FUNCTIONAL_DB_PORT:-55434}:5432"
+    volumes:
+      - functional_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U voluntia_lite -d voluntia_lite_functional_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    profiles: [app]
+    image: voluntia-lite:local
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://voluntia_lite:${POSTGRES_PASSWORD}@db:5432/voluntia_lite
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8000}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  local_data:
+  functional_data:
