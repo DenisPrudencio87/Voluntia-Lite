@@ -1,0 +1,14 @@
+.local/
+.runtime/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+node_modules/
+dist/
+.angular/
+coverage/
+*.log
