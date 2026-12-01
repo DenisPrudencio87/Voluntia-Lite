@@ -1,0 +1,61 @@
+erDiagram
+    USUARIO {
+        bigint id_usuario PK
+        varchar username UK
+        varchar nombre
+        varchar apellidos
+        text clave_hash
+        varchar rol
+        boolean activo
+    }
+    ORGANIZACION {
+        bigint id_organizacion PK
+        bigint id_responsable FK,UK
+        varchar nombre
+        text descripcion
+        varchar estado
+    }
+    CATEGORIA {
+        bigint id_categoria PK
+        varchar nombre UK
+        varchar descripcion
+    }
+    ACTIVIDAD {
+        bigint id_actividad PK
+        bigint id_organizacion FK
+        bigint id_categoria FK
+        varchar titulo
+        text descripcion
+        varchar lugar
+        timestamptz fecha_inicio
+        timestamptz fecha_fin
+        integer cupo_maximo
+        boolean aire_libre
+        varchar estado
+    }
+    INSCRIPCION {
+        bigint id_inscripcion PK
+        bigint id_usuario FK
+        bigint id_actividad FK
+        varchar estado
+        timestamptz fecha_inscripcion
+    }
+    ASISTENCIA {
+        bigint id_asistencia PK
+        bigint id_inscripcion FK,UK
+        boolean asistio
+        timestamptz fecha_registro
+    }
+    CERTIFICADO {
+        bigint id_certificado PK
+        bigint id_asistencia FK,UK
+        varchar codigo_verificacion UK
+        timestamptz fecha_emision
+    }
+    USUARIO ||--o| ORGANIZACION : administra
+    ORGANIZACION ||--o{ ACTIVIDAD : organiza
+    CATEGORIA ||--o{ ACTIVIDAD : clasifica
+    USUARIO ||--o{ INSCRIPCION : solicita
+    ACTIVIDAD ||--o{ INSCRIPCION : recibe
+    INSCRIPCION ||--o| ASISTENCIA : registra
+    ASISTENCIA ||--o| CERTIFICADO : acredita
