@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine, text
 from .config import settings
 
-engine = create_engine(settings.database_url, pool_pre_ping=True)
+engine = create_engine(settings.database_url, pool_pre_ping=True, hide_parameters=True)
 
 
 def connection():

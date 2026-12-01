@@ -16,3 +16,4 @@ test.write_text(f'APP_ENV=test\nDATABASE_URL=postgresql+psycopg://voluntia_lite:
 print('Configuración local/test creada; secretos guardados solo en archivos ignorados.')
 functional = private / 'functional.env'
 functional.write_text(f'APP_ENV=test\nDATABASE_URL=postgresql+psycopg://voluntia_lite:{password}@127.0.0.1:55434/voluntia_lite_functional_test\nJWT_SECRET={secrets.token_hex(32)}\nPUBLIC_BASE_URL=http://localhost:8002\nWEATHER_ENABLED=true\n', encoding='utf-8')
+from configure_identity_keys import root as identity_configured_root

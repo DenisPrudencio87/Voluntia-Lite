@@ -24,7 +24,7 @@ def closure(roots):
     return found
 
 
-runtime = closure(['fastapi','uvicorn','pydantic-settings','sqlalchemy','psycopg','alembic','argon2-cffi','PyJWT','httpx'])
+runtime = closure(['fastapi','uvicorn','pydantic-settings','sqlalchemy','psycopg','alembic','argon2-cffi','PyJWT','httpx','cryptography'])
 dev = closure(['pytest'])
 (root/'backend/requirements.txt').write_text('# Generado desde versiones instaladas; incluye transitivas.\n'+'\n'.join(runtime[k] for k in sorted(runtime))+'\n')
 (root/'backend/requirements-dev.txt').write_text('-r requirements.txt\n'+'\n'.join(dev[k] for k in sorted(dev) if k not in runtime)+'\n')

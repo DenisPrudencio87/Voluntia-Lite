@@ -3,10 +3,11 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy import text
 from .db import connection, one, rows
-from .schemas import Login, Profile, Account, Organization, Active, OrgState, Attendance, Activity
+from .schemas import Login, ProfileUpdate, AdminVolunteer, Organization, Active, OrgState, Attendance, Activity
 from .security import current_user, role, set_csrf, authenticate, hasher
 from .services import ACTIVITY_SELECT, CERT_SELECT, VISIBLE, require, org, activity, enrollment, future, cancel
 from .weather import forecast
+from . import identity
 
 router = APIRouter(prefix='/api/v1')
 volunteer = role('voluntario')
@@ -21,7 +22,7 @@ def csrf(request: Request, response: Response):
 
 
 @router.post('/auth/login', tags=['Autenticación'])
-def login(data: Login, request: Request, response: Response, conn=Depends(connection)):
+def login(data: Login, request: Request, response: Response, conn=Depends(connection, scope='function')):
     return authenticate(conn, request, response, data)
 
 
@@ -38,7 +39,7 @@ def logout(response: Response):
 
 
 @router.get('/categorias', tags=['Público'])
-def categories(conn=Depends(connection)):
+def categories(conn=Depends(connection, scope='function')):
     return rows(conn, 'SELECT * FROM categoria ORDER BY nombre')
 
 
@@ -56,12 +57,12 @@ def statistics(conn, admin=False):
 
 
 @router.get('/estadisticas', tags=['Público'])
-def public_stats(conn=Depends(connection)):
+def public_stats(conn=Depends(connection, scope='function')):
     return statistics(conn)
 
 
 @router.get('/actividades', tags=['Público'])
-def catalog(q: str = '', categoria: int | None = None, disponibles: bool = False, conn=Depends(connection)):
+def catalog(q: str = '', categoria: int | None = None, disponibles: bool = False, conn=Depends(connection, scope='function')):
     return rows(conn, ACTIVITY_SELECT + ' WHERE ' + VISIBLE + ''' AND (CAST(:cat AS bigint) IS NULL OR a.id_categoria=CAST(:cat AS bigint))
     AND (a.titulo ILIKE :q OR a.descripcion ILIKE :q) AND (NOT :disponibles OR fn_cupos_disponibles(a.id_actividad)>0)
     ORDER BY a.fecha_inicio LIMIT 100''', cat=categoria, q=f'%{q[:150]}%', disponibles=disponibles)
@@ -75,17 +76,17 @@ def public_activity(conn, id):
 
 
 @router.get('/actividades/{id}', tags=['Público'])
-def detail(id: int, conn=Depends(connection)):
+def detail(id: int, conn=Depends(connection, scope='function')):
     return public_activity(conn, id)
 
 
 @router.get('/actividades/{id}/clima', tags=['Público'])
-def weather(id: int, conn=Depends(connection)):
+def weather(id: int, conn=Depends(connection, scope='function')):
     return forecast(public_activity(conn, id))
 
 
 @router.get('/certificados/verificar/{codigo}', tags=['Público'])
-def verify(codigo: str, conn=Depends(connection)):
+def verify(codigo: str, conn=Depends(connection, scope='function')):
     value = one(conn, CERT_SELECT + ' WHERE c.codigo_verificacion=:code', code=codigo)
     if not value:
         raise HTTPException(404, 'Certificado no encontrado')
@@ -93,18 +94,17 @@ def verify(codigo: str, conn=Depends(connection)):
 
 
 @router.get('/voluntario/perfil', tags=['Voluntario'])
-def profile(user=Depends(volunteer)):
-    return user
+def profile(user=Depends(volunteer), conn=Depends(connection, scope='function')):
+    return identity.profile_view(conn, user['id_usuario'])
 
 
 @router.put('/voluntario/perfil', tags=['Voluntario'])
-def update_profile(data: Profile, user=Depends(volunteer), conn=Depends(connection)):
-    conn.execute(text('UPDATE usuario SET nombre=:nombre,apellidos=:apellidos WHERE id_usuario=:id'), {**data.model_dump(), 'id': user['id_usuario']})
-    return {**user, **data.model_dump()}
+def update_profile(data: ProfileUpdate, user=Depends(volunteer), conn=Depends(connection, scope='function')):
+    return identity.update_profile(conn, user, data)
 
 
 @router.get('/voluntario/inscripciones', tags=['Voluntario'])
-def my_enrollments(user=Depends(volunteer), conn=Depends(connection)):
+def my_enrollments(user=Depends(volunteer), conn=Depends(connection, scope='function')):
     return rows(conn, '''SELECT i.*,a.titulo,a.fecha_inicio,a.fecha_fin,a.estado AS estado_actividad,o.nombre AS organizacion,
     s.asistio,c.id_certificado FROM inscripcion i JOIN actividad a USING(id_actividad) JOIN organizacion o USING(id_organizacion)
     LEFT JOIN asistencia s USING(id_inscripcion) LEFT JOIN certificado c USING(id_asistencia)
@@ -112,27 +112,29 @@ def my_enrollments(user=Depends(volunteer), conn=Depends(connection)):
 
 
 @router.post('/actividades/{id}/inscripciones', status_code=201, tags=['Voluntario'])
-def enroll(id: int, user=Depends(volunteer), conn=Depends(connection)):
+def enroll(id: int, user=Depends(volunteer), conn=Depends(connection, scope='function')):
     a = activity(conn, id, lock=True)
     public_activity(conn, id)
+    profile = identity.lock_profile(conn, user['id_usuario'])
+    require(profile['dni_cifrado'] and profile['fecha_aceptacion_privacidad'], 'Complete su perfil y acepte el aviso de privacidad antes de inscribirse')
     require(one(conn, 'SELECT fn_cupos_disponibles(:id) AS n', id=id)['n'] > 0, 'Sin cupos disponibles')
     return one(conn, 'INSERT INTO inscripcion(id_usuario,id_actividad) VALUES (:u,:a) RETURNING *', u=user['id_usuario'], a=id)
 
 
 @router.post('/voluntario/inscripciones/{id}/cancelar', tags=['Voluntario'])
-def cancel_enrollment(id: int, user=Depends(volunteer), conn=Depends(connection)):
+def cancel_enrollment(id: int, user=Depends(volunteer), conn=Depends(connection, scope='function')):
     a, i = enrollment(conn, id, user)
     require(i['estado'] in ('pendiente','aceptada') and future(a) and a['estado'] == 'publicada')
     return one(conn, "UPDATE inscripcion SET estado='cancelada' WHERE id_inscripcion=:id RETURNING *", id=id)
 
 
 @router.get('/voluntario/certificados', tags=['Voluntario'])
-def my_certificates(user=Depends(volunteer), conn=Depends(connection)):
+def my_certificates(user=Depends(volunteer), conn=Depends(connection, scope='function')):
     return rows(conn, CERT_SELECT + ' WHERE i.id_usuario=:id ORDER BY c.fecha_emision DESC', id=user['id_usuario'])
 
 
 @router.get('/voluntario/certificados/{id}', tags=['Voluntario'])
-def certificate(id: int, user=Depends(volunteer), conn=Depends(connection)):
+def certificate(id: int, user=Depends(volunteer), conn=Depends(connection, scope='function')):
     value = one(conn, CERT_SELECT + ' WHERE i.id_usuario=:u AND c.id_certificado=:id', u=user['id_usuario'], id=id)
     if not value:
         raise HTTPException(404, 'Certificado no encontrado')
@@ -140,13 +142,13 @@ def certificate(id: int, user=Depends(volunteer), conn=Depends(connection)):
 
 
 @router.get('/organizacion/resumen', tags=['Organización'])
-def org_summary(user=Depends(organization), conn=Depends(connection)):
+def org_summary(user=Depends(organization), conn=Depends(connection, scope='function')):
     value = org(conn, user, enabled=False)
     return {**value, **one(conn, 'SELECT * FROM fn_estadisticas_organizacion(:id)', id=value['id_organizacion'])}
 
 
 @router.get('/organizacion/actividades', tags=['Organización'])
-def org_activities(user=Depends(organization), conn=Depends(connection)):
+def org_activities(user=Depends(organization), conn=Depends(connection, scope='function')):
     value = org(conn, user, enabled=False)
     return rows(conn, ACTIVITY_SELECT + ' WHERE a.id_organizacion=:id ORDER BY a.fecha_inicio DESC', id=value['id_organizacion'])
 
@@ -158,7 +160,7 @@ def validate_activity(conn, data):
 
 
 @router.post('/organizacion/actividades', status_code=201, tags=['Organización'])
-def create_activity(data: Activity, user=Depends(organization), conn=Depends(connection)):
+def create_activity(data: Activity, user=Depends(organization), conn=Depends(connection, scope='function')):
     value = org(conn, user)
     validate_activity(conn, data)
     params = data.model_dump()
@@ -166,13 +168,13 @@ def create_activity(data: Activity, user=Depends(organization), conn=Depends(con
 
 
 @router.get('/organizacion/actividades/{id}', tags=['Organización'])
-def org_detail(id: int, user=Depends(organization), conn=Depends(connection)):
+def org_detail(id: int, user=Depends(organization), conn=Depends(connection, scope='function')):
     activity(conn, id, user, enabled=False)
     return one(conn, ACTIVITY_SELECT + ' WHERE a.id_actividad=:id', id=id)
 
 
 @router.put('/organizacion/actividades/{id}', tags=['Organización'])
-def edit_activity(id: int, data: Activity, user=Depends(organization), conn=Depends(connection)):
+def edit_activity(id: int, data: Activity, user=Depends(organization), conn=Depends(connection, scope='function')):
     value = activity(conn, id, user, lock=True)
     require(value['estado'] == 'borrador')
     validate_activity(conn, data)
@@ -181,19 +183,19 @@ def edit_activity(id: int, data: Activity, user=Depends(organization), conn=Depe
 
 
 @router.post('/organizacion/actividades/{id}/publicar', tags=['Organización'])
-def publish(id: int, user=Depends(organization), conn=Depends(connection)):
+def publish(id: int, user=Depends(organization), conn=Depends(connection, scope='function')):
     a = activity(conn, id, user, lock=True)
     require(a['estado'] == 'borrador' and future(a))
     return one(conn, "UPDATE actividad SET estado='publicada' WHERE id_actividad=:id RETURNING *", id=id)
 
 
 @router.post('/organizacion/actividades/{id}/cancelar', tags=['Organización'])
-def org_cancel(id: int, user=Depends(organization), conn=Depends(connection)):
+def org_cancel(id: int, user=Depends(organization), conn=Depends(connection, scope='function')):
     return cancel(conn, id, user)
 
 
 @router.post('/organizacion/actividades/{id}/finalizar', tags=['Organización'])
-def finish(id: int, user=Depends(organization), conn=Depends(connection)):
+def finish(id: int, user=Depends(organization), conn=Depends(connection, scope='function')):
     a = activity(conn, id, user, lock=True)
     require(a['estado'] == 'publicada' and a['fecha_fin'] <= datetime.now(timezone.utc))
     require(not one(conn, "SELECT 1 FROM inscripcion i LEFT JOIN asistencia s USING(id_inscripcion) WHERE i.id_actividad=:id AND i.estado='aceptada' AND s.id_asistencia IS NULL", id=id), 'Registre la asistencia de todos los aceptados')
@@ -202,7 +204,7 @@ def finish(id: int, user=Depends(organization), conn=Depends(connection)):
 
 
 @router.get('/organizacion/actividades/{id}/inscripciones', tags=['Organización'])
-def participants(id: int, user=Depends(organization), conn=Depends(connection)):
+def participants(id: int, user=Depends(organization), conn=Depends(connection, scope='function')):
     activity(conn, id, user, enabled=False)
     return rows(conn, '''SELECT i.*,u.nombre,u.apellidos,u.activo,s.asistio,s.fecha_registro,c.codigo_verificacion,c.id_certificado,c.fecha_emision
     FROM inscripcion i JOIN usuario u USING(id_usuario) LEFT JOIN asistencia s USING(id_inscripcion)
@@ -210,20 +212,20 @@ def participants(id: int, user=Depends(organization), conn=Depends(connection)):
 
 
 @router.post('/organizacion/inscripciones/{id}/aceptar', tags=['Organización'])
-def accept(id: int, user=Depends(organization), conn=Depends(connection)):
+def accept(id: int, user=Depends(organization), conn=Depends(connection, scope='function')):
     enrollment(conn, id, user)
     return one(conn, 'SELECT fn_aceptar_inscripcion(:id,:u) AS id_inscripcion', id=id, u=user['id_usuario'])
 
 
 @router.post('/organizacion/inscripciones/{id}/rechazar', tags=['Organización'])
-def reject(id: int, user=Depends(organization), conn=Depends(connection)):
+def reject(id: int, user=Depends(organization), conn=Depends(connection, scope='function')):
     a, i = enrollment(conn, id, user)
     require(i['estado'] == 'pendiente' and a['estado'] == 'publicada' and future(a))
     return one(conn, "UPDATE inscripcion SET estado='rechazada' WHERE id_inscripcion=:id RETURNING *", id=id)
 
 
 @router.put('/organizacion/inscripciones/{id}/asistencia', tags=['Organización'])
-def attendance(id: int, data: Attendance, user=Depends(organization), conn=Depends(connection)):
+def attendance(id: int, data: Attendance, user=Depends(organization), conn=Depends(connection, scope='function')):
     a, i = enrollment(conn, id, user)
     require(i['estado'] == 'aceptada' and a['estado'] == 'publicada' and a['fecha_fin'] <= datetime.now(timezone.utc))
     return one(conn, '''INSERT INTO asistencia(id_inscripcion,asistio) VALUES (:id,:yes)
@@ -231,7 +233,7 @@ def attendance(id: int, data: Attendance, user=Depends(organization), conn=Depen
 
 
 @router.post('/organizacion/inscripciones/{id}/certificado', tags=['Organización'])
-def issue(id: int, user=Depends(organization), conn=Depends(connection)):
+def issue(id: int, user=Depends(organization), conn=Depends(connection, scope='function')):
     a, i = enrollment(conn, id, user)
     require(a['estado'] == 'finalizada' and i['estado'] == 'aceptada')
     s = one(conn, 'SELECT * FROM asistencia WHERE id_inscripcion=:id AND asistio', id=id)
@@ -241,12 +243,12 @@ def issue(id: int, user=Depends(organization), conn=Depends(connection)):
 
 
 @router.get('/admin/estadisticas', tags=['Administrador'])
-def admin_stats(user=Depends(administrator), conn=Depends(connection)):
+def admin_stats(user=Depends(administrator), conn=Depends(connection, scope='function')):
     return statistics(conn, admin=True)
 
 
 @router.get('/admin/usuarios', tags=['Administrador'])
-def users(q: str = '', rol: str | None = None, user=Depends(administrator), conn=Depends(connection)):
+def users(q: str = '', rol: str | None = None, user=Depends(administrator), conn=Depends(connection, scope='function')):
     return rows(conn, '''SELECT id_usuario,username,nombre,apellidos,rol,activo FROM usuario
     WHERE (username ILIKE :q OR nombre ILIKE :q OR apellidos ILIKE :q) AND (CAST(:rol AS text) IS NULL OR rol=CAST(:rol AS text)) ORDER BY id_usuario LIMIT 200''', q=f'%{q[:100]}%', rol=rol)
 
@@ -257,12 +259,15 @@ def create_account(conn, data, account_role):
 
 
 @router.post('/admin/usuarios', status_code=201, tags=['Administrador'])
-def new_user(data: Account, user=Depends(administrator), conn=Depends(connection)):
-    return create_account(conn, data, 'voluntario')
+def new_user(data: AdminVolunteer, user=Depends(administrator), conn=Depends(connection, scope='function')):
+    created = create_account(conn, data, 'voluntario')
+    # El administrador no puede aceptar privacidad por el titular.
+    identity.create_profile(conn, created['id_usuario'], data, accepted=False)
+    return created
 
 
 @router.patch('/admin/usuarios/{id}/estado', tags=['Administrador'])
-def set_active(id: int, data: Active, user=Depends(administrator), conn=Depends(connection)):
+def set_active(id: int, data: Active, user=Depends(administrator), conn=Depends(connection, scope='function')):
     require(id != user['id_usuario'] or data.activo, 'No puede suspender su propia cuenta')
     value = one(conn, 'UPDATE usuario SET activo=:active WHERE id_usuario=:id RETURNING id_usuario,activo', id=id, active=data.activo)
     if not value:
@@ -271,19 +276,19 @@ def set_active(id: int, data: Active, user=Depends(administrator), conn=Depends(
 
 
 @router.get('/admin/organizaciones', tags=['Administrador'])
-def organizations(user=Depends(administrator), conn=Depends(connection)):
+def organizations(user=Depends(administrator), conn=Depends(connection, scope='function')):
     return rows(conn, '''SELECT o.*,u.username,u.nombre AS responsable,u.apellidos,u.activo FROM organizacion o
     JOIN usuario u ON u.id_usuario=o.id_responsable ORDER BY o.id_organizacion''')
 
 
 @router.post('/admin/organizaciones', status_code=201, tags=['Administrador'])
-def new_org(data: Organization, user=Depends(administrator), conn=Depends(connection)):
+def new_org(data: Organization, user=Depends(administrator), conn=Depends(connection, scope='function')):
     owner = create_account(conn, data, 'organizacion')
     return one(conn, 'INSERT INTO organizacion(id_responsable,nombre,descripcion) VALUES (:id,:nombre,:descripcion) RETURNING *', id=owner['id_usuario'], nombre=data.nombre_organizacion, descripcion=data.descripcion)
 
 
 @router.patch('/admin/organizaciones/{id}/estado', tags=['Administrador'])
-def set_org_state(id: int, data: OrgState, user=Depends(administrator), conn=Depends(connection)):
+def set_org_state(id: int, data: OrgState, user=Depends(administrator), conn=Depends(connection, scope='function')):
     value = one(conn, 'UPDATE organizacion SET estado=:state WHERE id_organizacion=:id RETURNING *', id=id, state=data.estado)
     if not value:
         raise HTTPException(404, 'Organización no encontrada')
@@ -291,10 +296,10 @@ def set_org_state(id: int, data: OrgState, user=Depends(administrator), conn=Dep
 
 
 @router.get('/admin/actividades', tags=['Administrador'])
-def all_activities(estado: str | None = None, user=Depends(administrator), conn=Depends(connection)):
+def all_activities(estado: str | None = None, user=Depends(administrator), conn=Depends(connection, scope='function')):
     return rows(conn, ACTIVITY_SELECT + ' WHERE (CAST(:estado AS text) IS NULL OR a.estado=CAST(:estado AS text)) ORDER BY a.fecha_inicio DESC LIMIT 200', estado=estado)
 
 
 @router.post('/admin/actividades/{id}/cancelar', tags=['Administrador'])
-def admin_cancel(id: int, user=Depends(administrator), conn=Depends(connection)):
+def admin_cancel(id: int, user=Depends(administrator), conn=Depends(connection, scope='function')):
     return cancel(conn, id, user)

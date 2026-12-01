@@ -143,7 +143,7 @@ def test_weather_provider(mode):
 def test_readiness_and_schema(client):
     assert client.get('/api/ready').status_code == 200
     with engine.connect() as conn:
-        assert one(conn,"SELECT count(*) AS n FROM information_schema.tables WHERE table_schema='public' AND table_name<>'alembic_version'")['n'] == 7
+        assert one(conn,"SELECT count(*) AS n FROM information_schema.tables WHERE table_schema='public' AND table_name<>'alembic_version'")['n'] == 10
 
 
 def test_admin_provisioning_and_filters(client):
@@ -151,12 +151,12 @@ def test_admin_provisioning_and_filters(client):
     assert client.get('/api/v1/admin/usuarios').status_code == 200
     assert client.get('/api/v1/admin/actividades').status_code == 200
     assert client.get('/api/v1/admin/estadisticas').json()['usuarios_activos'] == 5
-    account = {'username':'nuevo','nombre':'Nuevo','apellidos':'Prueba','password':'Testing1234'}
+    account = {'username':'nuevo','nombre':'Nuevo','apellidos':'Prueba','password':'Testing123456','password_confirmation':'Testing123456','dni':f'{77:08d}'}
     result = client.post('/api/v1/admin/usuarios',json=account)
     assert result.status_code == 201 and result.json()['rol']=='voluntario'
     assert client.post('/api/v1/admin/usuarios',json=account).status_code == 409
     assert len(client.get('/api/v1/admin/usuarios?q=nuevo&rol=voluntario').json()) == 1
-    account.update(username='nuevaorg',nombre_organizacion='Nueva organización',descripcion='Ficticia')
+    account = {'username':'nuevaorg','nombre':'Nombre','apellidos':'Prueba','password':'Testing1234','nombre_organizacion':'Nueva organización','descripcion':'Ficticia'}
     result=client.post('/api/v1/admin/organizaciones',json=account)
     assert result.status_code == 201 and result.json()['estado']=='pendiente'
     id=result.json()['id_organizacion']
@@ -179,6 +179,8 @@ def test_draft_publish_immutable_and_profile(client):
     assert client.put(f'/api/v1/organizacion/actividades/{id}',json=body).status_code==409
     assert len(client.get('/api/v1/actividades?categoria=1&disponibles=true&q=corregido').json())==1
     sign_in(client,'vol')
+    # La regla autorizada en fase 1.5 exige 60 días para cambiar nombre.
+    sql("UPDATE perfil_voluntario SET fecha_creacion=CURRENT_TIMESTAMP-interval '61 days' WHERE id_usuario=4")
     result=client.put('/api/v1/voluntario/perfil',json={'nombre':'Ana','apellidos':'Prueba'})
     assert result.status_code==200 and result.json()['nombre']=='Ana'
     assert client.get('/api/v1/auth/me').json()['nombre']=='Ana'
