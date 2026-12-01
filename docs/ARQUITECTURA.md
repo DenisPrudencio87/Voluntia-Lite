@@ -4,12 +4,12 @@
 flowchart LR
  N[Navegador] --> A[Angular standalone + Bootstrap]
  A -->|HTTP JSON /api/v1| F[FastAPI: sesión, CSRF, roles y propiedad]
- F -->|SQL parametrizado y transacciones| P[(PostgreSQL 17: 7 tablas y 3 funciones)]
+ F -->|SQL parametrizado y transacciones| P[(PostgreSQL 17: 10 tablas y 3 funciones)]
  F -->|HTTPX 5s + caché 15 min| W[Open-Meteo]
  F -->|archivos compilados y fallback SPA| A
 ```
 
-Router Angular: `/`, `/actividades`, `/actividades/:id`, `/acceso`, `/verificar-certificado`, `/panel/voluntario`, `/panel/organizacion`, `/panel/organizacion/actividad/:id`, `/panel/admin`. `/panel` redirige a acceso y rutas desconocidas a inicio.
+Router Angular: `/`, `/actividades`, `/actividades/:id`, `/acceso`, `/registro`, `/privacidad`, `/verificar-certificado`, `/panel/voluntario`, `/panel/organizacion`, `/panel/organizacion/actividad/:id`, `/panel/admin`. `/panel` redirige a acceso y rutas desconocidas a inicio. Perfil/ficha se integran en los paneles existentes; NAVEGACION.md detalla el mapa vigente.
 Los guards ayudan a navegar; la autorización real permanece en FastAPI. Se restaura la sesión antes de activar rutas.
 Servicios: Api Angular usa HttpClient, interfaz por entidad y señales; formularios reactivos. FastAPI divide seguridad, esquemas, rutas, reglas y clima sin agregar capas empresariales.
 

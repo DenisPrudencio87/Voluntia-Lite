@@ -34,6 +34,15 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: pip install -r backend/requirements-dev.txt
+      - name: Generate isolated identity keys
+        run: |
+          python - <<'PY'
+          import os, secrets
+          from cryptography.fernet import Fernet
+          with open(os.environ['GITHUB_ENV'], 'a') as file:
+              file.write('DNI_ENCRYPTION_KEY='+Fernet.generate_key().decode()+'\n')
+              file.write('DNI_HMAC_KEY='+secrets.token_hex(32)+'\n')
+          PY
       - run: python scripts/run_test.py
       - run: npm ci
         working-directory: frontend

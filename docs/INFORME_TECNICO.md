@@ -17,7 +17,7 @@ Alcance y criterios de aceptación: PRODUCTSPEC.md. Usuarios objetivo: voluntari
 Monolito Angular/FastAPI/PostgreSQL, documentado en ARQUITECTURA.md. Los templates implementan las pantallas, pero no sustituyen prototipos previos ni evidencias visuales; captura y revisión responsive pendientes por limitación de herramienta CUA.
 
 ## Base de datos
-Siete tablas, siete relaciones, restricciones y tres funciones. Normalización individual: BASE_DE_DATOS.md. Diccionario obtenido de PostgreSQL: DICCIONARIO_DATOS.md. ER completo: diagramas/entidad-relacion.mmd, PNG y PDF. Alembic es fuente de verdad; SQL exportado únicamente para consulta académica.
+Diez tablas, diez relaciones, restricciones y tres funciones. La fase 1.5 agrega perfiles protegidos, habilidades y relación M:N mediante migración aditiva que conserva datos anteriores. Normalización individual: BASE_DE_DATOS.md. Diccionario obtenido de PostgreSQL: DICCIONARIO_DATOS.md. ER completo: diagramas/entidad-relacion.mmd, PNG y PDF. Alembic es fuente de verdad; SQL exportado únicamente para consulta académica.
 
 ## Gestión de versiones
 Repositorio local independiente con commits y rama de implementación. Historial real consultable mediante git log; no hay remoto, Pull Requests ni ejecución GitHub Actions todavía. Workflow preparado en .github/workflows/ci.yml.
@@ -32,7 +32,7 @@ Casos, entradas y resultados esperados: PRUEBAS.md. Resultados obtenidos y error
 Ejecución local y Docker descritos en GUIA_UNIVERSIDAD.md. URL local tras inicio: http://localhost:8000. No existe URL pública de Voluntia-Lite; Supabase y Render están expresamente diferidos.
 
 ## Conclusiones y recomendaciones provisionales
-La implementación concentra el flujo en siete tablas y tres roles y permite verificar integridad y autorización mediante pruebas reales. Falta revisión visual y humana, TestSprite y posterior despliegue autorizado para completar la rúbrica. Ensayar instalación universitaria y sustentación de diez minutos antes de entregar.
+La implementación concentra el flujo en diez tablas y tres roles y permite verificar integridad y autorización mediante pruebas reales. Falta consolidar revisión visual y humana, TestSprite en la fase posterior y despliegue autorizado para completar la rúbrica. Ensayar instalación universitaria y sustentación de diez minutos antes de entregar.
 
 ## Referencias técnicas (APA 7)
 Angular Team. (s. f.). *Version compatibility*. Angular. https://v21.angular.dev/reference/versions

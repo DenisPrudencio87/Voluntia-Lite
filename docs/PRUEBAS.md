@@ -16,7 +16,7 @@ Datos ficticios. No se reutilizan resultados de Voluntia anterior.
 |attendance_finish_certificates|Aceptada, asistencia antes/después del fin, finalizar, repetir certificado|Bloqueos temporales; una asistencia y un certificado; verificación sin nombres|
 |cancel_activity_and_org_suspension|Cancelar publicada futura; suspender organización|Inscripciones canceladas, cupo liberado, catálogo oculto, operación bloqueada|
 |weather_provider (4 escenarios)|HTTPX simulado válido, timeout, JSON inválido, 503|Disponible solo para válido; resto continúa|
-|readiness_and_schema|Readiness y catálogo PostgreSQL|200; siete tablas de negocio|
+|readiness_and_schema|Readiness y catálogo PostgreSQL|200; diez tablas de negocio en fase 1.5|
 |admin_provisioning_and_filters|Crear voluntario/organización; repetir username; filtrar|201; organización pendiente; 409 sin huérfanos|
 |draft_publish_immutable_and_profile|Crear/editar/publicar; intentar editar publicada; editar perfil|201/200/409; perfil persiste|
 |inactive_owner_hidden_and_no_seat|Cupo ocupado; responsable suspendido|409 sin cupo; catálogo y detalle ocultos|
@@ -40,3 +40,12 @@ docker --config .local/docker compose --profile functional up -d functional-db -
 .venv/Scripts/python.exe scripts/functional.py
 ```
 En esta computadora sustituir `.venv/Scripts/python.exe` por `.local/tools/python/python.exe`. El servidor funcional escucha en http://localhost:8002 y se detiene con Ctrl+C. Preparación migra y siembra solo una base vacía; repetir el seed se rechaza. No se deja servidor escuchando hasta conectar TestSprite. No autorizar un túnel sin verificar aplicación/base de destino. Al conectar, entregar cuentas por mecanismo privado admitido y guardar resultados reales y capturas anonimizadas.
+
+## Pruebas fase 1.5
+test_phase15.py añade registro, conservación de ceros, ocho dígitos ASCII, username y DNI duplicados con 202/mensaje idénticos al alta y rollback sin duplicación; contraseñas/roles/consentimiento, límite de intentos y habilitación por entorno; organización pendiente; habilidades válidas/distintas/existentes y máximo cinco; perfil y plazo con reloj UTC controlado; dos cambios de nombre concurrentes; legado incompleto; aceptación de privacidad nunca inferida por administrador; propiedad/suspensión/estado/fecha para ficha, DNI y certificados; historial agregado; URLs adversariales; fechas en API y PostgreSQL; migración aditiva en esquema transaccional de _test.
+No imprimir DNI, cuerpos sensibles o claves en reportes; valores de identidad de tests se generan como fixtures sintéticos, sin datos reales ni parámetros identificables en nombres de casos.
+phase15.spec.ts comprueba orden inmediato de fecha/hora, botón bloqueado, igualdad rechazada, registro/contraseñas/selección máxima, URL segura, referrer y fallback por error de imagen, limpieza de datos sensibles al cerrar. La prueba jsdom comprueba el atributo HTML `referrerpolicy`, porque esa implementación no expone la propiedad DOM equivalente.
+Las 16 regresiones originales se adaptaron al perfil completo y al nuevo plazo; no se eliminó el flujo de cupos, asistencia ni certificados. La edición de nombre de la regresión prepara una cuenta ficticia con antigüedad de perfil >60 días; las pruebas nuevas usan monkeypatch sobre now_utc, sin alterar el reloj del sistema.
+Resultados observados hasta ahora: 62 backend y 9 Angular aprobadas. La revisión visual se registra separadamente en PROGRESO.md; tests DOM y compilación no prueban diseño responsive real. TestSprite expresamente no ejecutado en esta fase.
+
+Smoke real de fase: scripts/smoke_phase15.py apunta exclusivamente a localhost:8002 y realiza 36 comprobaciones; crea fixtures nuevos solo en la base funcional (sin borrados), muestra contadores y no imprime DNI ni credenciales. El primer recorrido detectó login inmediato antes del commit; conexión FastAPI usa scope=function para confirmar antes de responder, y el recorrido corregido pasó. Debe iniciarse con scripts/functional.py sobre su configuración local explícita. No apuntarlo a la demo.

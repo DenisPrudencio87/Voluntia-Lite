@@ -12,7 +12,7 @@ directory.mkdir(exist_ok=True, parents=True)
 database = root / 'database'
 database.mkdir(exist_ok=True)
 inspector = inspect(engine)
-tables = ['usuario','organizacion','categoria','actividad','inscripcion','asistencia','certificado']
+tables = ['usuario','organizacion','categoria','actividad','inscripcion','asistencia','certificado','perfil_voluntario','habilidad','voluntario_habilidad']
 lines = ['erDiagram']
 dictionary = ['# Diccionario de datos','', 'Generado desde PostgreSQL mediante scripts/export_database.py. Fuente de cambios: Alembic.','']
 columns_by_table = {}
@@ -47,6 +47,9 @@ relationships = [
  'ACTIVIDAD ||--o{ INSCRIPCION : recibe',
  'INSCRIPCION ||--o| ASISTENCIA : registra',
  'ASISTENCIA ||--o| CERTIFICADO : acredita',
+ 'USUARIO ||--o| PERFIL_VOLUNTARIO : tiene',
+ 'PERFIL_VOLUNTARIO ||--o{ VOLUNTARIO_HABILIDAD : declara',
+ 'HABILIDAD ||--o{ VOLUNTARIO_HABILIDAD : integra',
 ]
 lines += ['    '+line for line in relationships]
 (directory / 'entidad-relacion.mmd').write_text('\n'.join(lines)+'\n', encoding='utf-8')
@@ -55,7 +58,10 @@ spec = importlib.util.spec_from_file_location('migration', root / 'backend/migra
 migration = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(migration)
 schema, functions = migration.DDL.split('CREATE FUNCTION',1)
-(database/'schema.sql').write_text('-- GENERADO, NO EDITAR: fuente Alembic 0001.\n'+schema,encoding='utf-8')
+spec2 = importlib.util.spec_from_file_location('profiles',root/'backend/migrations/versions/0002_volunteer_profiles.py')
+profiles=importlib.util.module_from_spec(spec2)
+spec2.loader.exec_module(profiles)
+(database/'schema.sql').write_text('-- GENERADO, NO EDITAR: fuentes Alembic 0001 + 0002.\n'+schema+profiles.DDL,encoding='utf-8')
 (database/'functions.sql').write_text('-- GENERADO, NO EDITAR: fuente Alembic 0001.\nCREATE FUNCTION'+functions,encoding='utf-8')
 
 # Exportación estática legible del mismo esquema; Mermaid conserva edición textual.
@@ -64,12 +70,12 @@ try:
 except ImportError:
     raise SystemExit('Mermaid/diccionario/SQL generados. PNG/PDF requieren pymupdf, herramienta documental opcional.')
 doc = fitz.open()
-page = doc.new_page(width=1600,height=1050)
+page = doc.new_page(width=2000,height=1450)
 green = (0.086,0.396,0.204)
 ink = (0.12,0.18,0.25)
 page.insert_text((40,35),'VOLUNTIA-LITE | Modelo relacional definitivo',fontsize=25,color=green)
-positions={'usuario':(40,85),'organizacion':(435,85),'actividad':(830,85),'categoria':(1225,85),'inscripcion':(40,620),'asistencia':(435,620),'certificado':(830,620)}
-width=335
+positions={'usuario':(40,85),'perfil_voluntario':(520,85),'voluntario_habilidad':(1000,85),'habilidad':(1480,85),'organizacion':(40,610),'actividad':(520,610),'inscripcion':(1000,610),'asistencia':(1480,610),'certificado':(1480,1060),'categoria':(520,1130)}
+width=410
 heights={}
 for table,(x,y) in positions.items():
     fields=columns_by_table[table]
@@ -96,18 +102,22 @@ def edge(points,label,where):
         page.draw_line(end,(end[0]+5,end[1]-8*sign),color=green,width=1.5)
     page.insert_text(where,label,fontsize=12,color=green)
 
-edge([(375,160),(435,160)],'1 : 0..1',(378,150))
-edge([(770,180),(830,180)],'1 : 0..N',(773,170))
-edge([(1225,200),(1165,200)],'1 : 0..N',(1168,190))
-edge([(150,85+heights['usuario']),(150,620)],'1 : 0..N',(160,470))
-edge([(980,85+heights['actividad']),(980,555),(250,555),(250,620)],'ACTIVIDAD 1 : 0..N INSCRIPCION',(460,545))
-edge([(375,710),(435,710)],'1 : 0..1',(378,700))
-edge([(770,710),(830,710)],'1 : 0..1',(773,700))
-page.insert_text((1225,680),'PK = clave primaria',fontsize=15,color=ink)
-page.insert_text((1225,710),'FK = clave foranea',fontsize=15,color=ink)
-page.insert_text((1225,740),'UK = clave unica',fontsize=15,color=ink)
-page.insert_text((40,970),'UNIQUE inscripcion(id_usuario, id_actividad). CHECK: roles, estados, username, textos, cupos y fechas.',fontsize=15,color=ink)
-page.insert_text((40,1000),'Siete tablas de negocio. Campos, restricciones y tipos completos: docs/DICCIONARIO_DATOS.md. Fuente de verdad: Alembic.',fontsize=13,color=ink)
+edge([(450,180),(520,180)],'1 : 0..1',(455,170))
+edge([(930,180),(1000,180)],'1 : 0..N',(935,170))
+edge([(1480,165),(1410,165)],'1 : 0..N',(1415,155))
+edge([(150,85+heights['usuario']),(150,610)],'1 : 0..1',(160,460))
+edge([(450,700),(520,700)],'1 : 0..N',(455,690))
+edge([(930,740),(1000,740)],'1 : 0..N',(935,730))
+edge([(1410,700),(1480,700)],'1 : 0..1',(1415,690))
+edge([(1680,610+heights['asistencia']),(1680,1060)],'1 : 0..1',(1690,940))
+edge([(720,1130),(720,610+heights['actividad'])],'1 : 0..N',(730,1095))
+edge([(300,85+heights['usuario']),(300,510),(1200,510),(1200,610)],'USUARIO 1 : 0..N INSCRIPCION',(800,500))
+page.insert_text((40,1140),'PK = clave primaria | FK = clave foranea',fontsize=15,color=ink)
+page.insert_text((40,1170),'UK = clave unica',fontsize=15,color=ink)
+page.insert_text((40,1200),'Limite transaccional: 5 habilidades por perfil.',fontsize=14,color=ink)
+page.insert_text((40,1230),'DNI cifrado + huella HMAC independiente.',fontsize=14,color=ink)
+page.insert_text((40,1360),'UNIQUE inscripcion(id_usuario, id_actividad). PK voluntario_habilidad(id_usuario,id_habilidad). Sin datos personales en este diagrama.',fontsize=15,color=ink)
+page.insert_text((40,1395),'Diez tablas de negocio. Tipos, restricciones y nulabilidad completos: docs/DICCIONARIO_DATOS.md. Fuente: Alembic 0001 + 0002.',fontsize=14,color=ink)
 doc.save(directory/'entidad-relacion.pdf')
 page.get_pixmap(matrix=fitz.Matrix(1.5,1.5)).save(directory/'entidad-relacion.png')
 print('Exportados SQL, diccionario, Mermaid editable, PNG y PDF desde esquema real.')

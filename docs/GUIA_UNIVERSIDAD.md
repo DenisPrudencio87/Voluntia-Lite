@@ -70,3 +70,19 @@ No ejecutar `down -v`: eliminaría datos del proyecto. Para detener solo web: `d
 - Desarrollo Angular: `npm.cmd --prefix frontend start -- --proxy-config proxy.conf.json`; acceso local 4200 requiere PUBLIC_BASE_URL=http://localhost:4200 en backend.
 
 No se ha verificado físicamente esta instalación en una computadora universitaria. Llevar dependencias preparadas y ensayar antes.
+
+## Actualización fase 1.5 (sin reset)
+Detener el servidor registrado con stop.ps1 antes de migrar y volver a iniciarlo. Ejecutar en el mismo contexto de permisos en que se inició; si Windows no permite verificar el ejecutable, stop.ps1 se niega a detener procesos. No borrar el registro ni matar un PID a ciegas.
+
+```powershell
+.local/tools/python/python.exe -m pip install -r backend/requirements-dev.txt
+.local/tools/python/python.exe scripts/configure_identity_keys.py
+.local/tools/python/python.exe -m alembic -c backend/alembic.ini upgrade head
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start.ps1 -Build
+```
+
+En clones nuevos con venv sustituir el ejecutable por `.venv/Scripts/python.exe`; setup genera claves/configuración y migra antes de arrancar. No hay migraciones automáticas en el servidor.
+`scripts/migrate_preserving.py` permite además verificar igualdad exacta de filas originales al aplicar una nueva migración en la base local exclusiva. `scripts/prepare_demo_profiles.py` es separado, idempotente y solo para fixtures conocidos: mejora nombres/descripciones y completa DNI sintético faltante sin cambiar contraseñas, fechas ni participaciones; no acepta privacidad. Para nuevas inscripciones, el voluntario debe entrar a Mi perfil y aceptar el aviso realmente en su sesión.
+Actualizar base funcional existente sin reseed: `python scripts/functional.py --migrate`. `--prepare` solo para base vacía; no reiniciar ni truncar su volumen.
+Readiness requiere revisión 0002 y diez tablas. Nuevas variables: DNI_ENCRYPTION_KEY, DNI_HMAC_KEY, PUBLIC_REGISTRATION_ENABLED (opcional; local/test true, demo false por defecto), IMAGE_ALLOWED_HOSTS. Claves privadas y rectificación: IDENTIDAD_PRIVACIDAD.md.
+Las ilustraciones de categoría son SVG originales locales; sin dependencia remota ni atribución externa. URLs opcionales requieren host exacto HTTPS autorizado; el titular debe tener permiso de uso y conservar créditos cuando correspondan. No usar URL que requiera claves privadas.

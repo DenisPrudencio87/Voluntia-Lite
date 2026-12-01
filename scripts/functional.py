@@ -14,13 +14,15 @@ if os.environ.get('APP_ENV') != 'test' or url.database != 'voluntia_lite_functio
     raise SystemExit('Se requiere .local/functional.env apuntando a la base local voluntia_lite_functional_test')
 parser = argparse.ArgumentParser()
 parser.add_argument('--prepare', action='store_true')
+parser.add_argument('--migrate', action='store_true')
 args = parser.parse_args()
-if args.prepare:
+if args.prepare or args.migrate:
     from alembic.config import Config
     from alembic import command
     command.upgrade(Config(str(root / 'backend' / 'alembic.ini')), 'head')
-    from seed_demo import seed
-    seed()
+    if args.prepare:
+        from seed_demo import seed
+        seed()
 else:
     import uvicorn
     uvicorn.run('app.main:app', host='127.0.0.1', port=8002, proxy_headers=False)
