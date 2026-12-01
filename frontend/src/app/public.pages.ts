@@ -5,10 +5,11 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Api } from './api.service';
 import { Activity, Category, User, Weather } from './models';
 import { State } from './shared';
+import { ActivityImage } from './activity-image';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterLink, ReactiveFormsModule],
+  imports: [CommonModule, RouterLink, ReactiveFormsModule, ActivityImage],
   template: ` @if (home) {
       <section class="hero rounded-4 p-4 p-md-5 mb-5">
         <div class="row align-items-center g-4">
@@ -23,7 +24,11 @@ import { State } from './shared';
           </div>
           <div class="col-lg-4">
             <div class="hero-note">
-              <span class="display-2" aria-hidden="true">✳</span>
+              <app-activity-image
+                [category]="1"
+                alt="Ilustración de un paisaje natural y árboles"
+                [eager]="true"
+              />
               <h2>Pequeñas acciones.<br />Impacto compartido.</h2>
               <p>Medio ambiente · Educación · Solidaridad</p>
             </div>
@@ -88,10 +93,7 @@ import { State } from './shared';
       @for (a of activities(); track a.id_actividad) {
         <div class="col-md-6 col-lg-4">
           <article class="card activity-card h-100">
-            <div class="category-art" [class.education]="a.id_categoria === 2">
-              <span aria-hidden="true">{{ a.aire_libre ? '✳' : '◈' }}</span
-              ><span>{{ a.categoria }}</span>
-            </div>
+            <app-activity-image [url]="a.imagen_url" [category]="a.id_categoria" [alt]="a.titulo" />
             <div class="card-body d-flex flex-column">
               <p class="text-secondary">{{ a.organizacion }}</p>
               <h3 class="h4">{{ a.titulo }}</h3>
@@ -140,14 +142,18 @@ export class PublicPage implements OnInit {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterLink, State],
+  imports: [CommonModule, RouterLink, State, ActivityImage],
   template: ` <a routerLink="/actividades">Volver a actividades</a>
     @if (activity(); as a) {
       <section class="row g-4 mt-2">
         <div class="col-lg-8">
-          <div class="detail-art rounded-4 mb-4">
-            <span aria-hidden="true">✳</span>
-            <p>{{ a.categoria }}</p>
+          <div class="detail-image rounded-4 mb-4">
+            <app-activity-image
+              [url]="a.imagen_url"
+              [category]="a.id_categoria"
+              [alt]="a.titulo"
+              [eager]="true"
+            />
           </div>
           <p class="eyebrow">{{ a.organizacion }}</p>
           <h1 class="page-title">{{ a.titulo }}</h1>
@@ -237,11 +243,11 @@ export class DetailPage implements OnInit {
 
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   template: ` <section class="login-panel panel mx-auto">
     <p class="eyebrow">BIENVENIDO A VOLUNTIA</p>
     <h1>Tu próxima acción<br />empieza aquí.</h1>
-    <p class="text-secondary">Accede con la cuenta proporcionada por el administrador.</p>
+    <p class="text-secondary">Accede con tu nombre de usuario y contraseña.</p>
     <form [formGroup]="form" (ngSubmit)="submit()">
       <label for="username" class="form-label mt-3">Nombre de usuario</label
       ><input
@@ -274,6 +280,9 @@ export class DetailPage implements OnInit {
         {{ api.busy() ? 'Ingresando…' : 'Iniciar sesión' }}
       </button>
     </form>
+    @if (api.config().registro_habilitado) {
+      <p class="mt-4 mb-0">¿Aún no tienes una cuenta? <a routerLink="/registro">Crear cuenta</a></p>
+    }
   </section>`,
 })
 export class LoginPage {

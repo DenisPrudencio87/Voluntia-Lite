@@ -2,7 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Api } from './api.service';
-import { Activity, Organization, User } from './models';
+import { Activity, Organization, User, Skill } from './models';
 import { State } from './shared';
 
 @Component({
@@ -67,7 +67,7 @@ import { State } from './shared';
             </div>
             <div class="col-md-6">
               <label for="newpassword" class="form-label"
-                >Contraseña inicial (8 a 128 caracteres)</label
+                >Contraseña inicial (12 a 128 caracteres)</label
               ><input
                 id="newpassword"
                 type="password"
@@ -77,6 +77,61 @@ import { State } from './shared';
                 maxlength="128"
               />
             </div>
+            <div class="col-md-6">
+              <label for="admin-confirm" class="form-label">Confirmar contraseña</label
+              ><input
+                id="admin-confirm"
+                type="password"
+                class="form-control"
+                formControlName="password_confirmation"
+                autocomplete="new-password"
+                maxlength="128"
+              />
+            </div>
+            @if (tab === 'Usuarios') {
+              <div class="col-md-6">
+                <label for="admin-dni" class="form-label">DNI ficticio (8 dígitos)</label
+                ><input
+                  id="admin-dni"
+                  class="form-control"
+                  formControlName="dni"
+                  inputmode="numeric"
+                  maxlength="8"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="col-12">
+                <label for="admin-bio" class="form-label">Descripción personal (opcional)</label
+                ><textarea
+                  id="admin-bio"
+                  class="form-control"
+                  formControlName="descripcion_personal"
+                  maxlength="300"
+                ></textarea>
+              </div>
+              <fieldset class="col-12">
+                <legend class="h5">Habilidades declaradas (hasta cinco)</legend>
+                <div class="row g-2">
+                  @for (s of skills(); track s.id_habilidad) {
+                    <label class="col-sm-6"
+                      ><input
+                        type="checkbox"
+                        class="form-check-input me-2"
+                        [checked]="selectedSkills().includes(s.id_habilidad)"
+                        [disabled]="
+                          selectedSkills().length >= 5 && !selectedSkills().includes(s.id_habilidad)
+                        "
+                        (change)="toggleSkill(s.id_habilidad)"
+                      />{{ s.nombre }}</label
+                    >
+                  }
+                </div>
+              </fieldset>
+              <p class="text-secondary">
+                La aceptación de privacidad corresponde al voluntario. Deberá aceptarla al ingresar
+                antes de realizar nuevas inscripciones.
+              </p>
+            }
             @if (tab === 'Organizaciones') {
               <div class="col-md-6">
                 <label for="orgname" class="form-label">Nombre de organización</label
@@ -284,11 +339,16 @@ export class AdminPage implements OnInit {
   users = signal<User[]>([]);
   organizations = signal<Organization[]>([]);
   activities = signal<Activity[]>([]);
+  skills = signal<Skill[]>([]);
+  selectedSkills = signal<number[]>([]);
   form = this.fb.nonNullable.group({
     nombre: ['', Validators.required],
     apellidos: ['', Validators.required],
-    username: ['', [Validators.required, Validators.pattern(/^[a-zA-Z0-9_]{3,40}$/)]],
-    password: ['', [Validators.required, Validators.minLength(8)]],
+    username: ['', [Validators.required, Validators.pattern(/^[a-zA-Z0-9_]{4,40}$/)]],
+    password: ['', [Validators.required, Validators.minLength(12)]],
+    password_confirmation: ['', Validators.required],
+    dni: [''],
+    descripcion_personal: [''],
     nombre_organizacion: [''],
     descripcion: [''],
   });
@@ -298,6 +358,7 @@ export class AdminPage implements OnInit {
     void this.api.perform(() => this.load());
   }
   async load() {
+    this.skills.set(await this.api.get('/habilidades'));
     this.stats.set(await this.api.get('/admin/estadisticas'));
     await this.loadUsers();
     this.organizations.set(await this.api.get('/admin/organizaciones'));
@@ -325,15 +386,37 @@ export class AdminPage implements OnInit {
     this.form.markAllAsTouched();
     if (this.form.invalid) return;
     const v = this.form.getRawValue();
+    if (
+      v.password !== v.password_confirmation ||
+      (this.tab === 'Usuarios' && !/^[0-9]{8}$/.test(v.dni))
+    ) {
+      this.api.failed.set(true);
+      this.api.message.set(
+        'Confirme la contraseña e introduzca un DNI ficticio de ocho dígitos para el voluntario.',
+      );
+      return;
+    }
     if (this.tab === 'Organizaciones' && (!v.nombre_organizacion.trim() || !v.descripcion.trim())) {
       this.api.failed.set(true);
       this.api.message.set('Complete el nombre y descripción de organización.');
       return;
     }
+    const common = {
+      username: v.username,
+      password: v.password,
+      nombre: v.nombre,
+      apellidos: v.apellidos,
+    };
     const body =
       this.tab === 'Usuarios'
-        ? { username: v.username, password: v.password, nombre: v.nombre, apellidos: v.apellidos }
-        : v;
+        ? {
+            ...common,
+            password_confirmation: v.password_confirmation,
+            dni: v.dni,
+            descripcion: v.descripcion_personal,
+            habilidades: this.selectedSkills(),
+          }
+        : { ...common, nombre_organizacion: v.nombre_organizacion, descripcion: v.descripcion };
     void this.api.perform(async () => {
       await this.api.change(
         'POST',
@@ -341,6 +424,7 @@ export class AdminPage implements OnInit {
         body,
       );
       this.form.reset();
+      this.selectedSkills.set([]);
       this.creating = false;
       await this.load();
     }, 'Cuenta creada.');
@@ -352,6 +436,15 @@ export class AdminPage implements OnInit {
       });
       await this.load();
     }, 'Estado actualizado.');
+  }
+  toggleSkill(id: number) {
+    this.selectedSkills.update((values) =>
+      values.includes(id)
+        ? values.filter((v) => v !== id)
+        : values.length < 5
+          ? [...values, id]
+          : values,
+    );
   }
   orgState(o: Organization, estado: string) {
     void this.api.perform(async () => {

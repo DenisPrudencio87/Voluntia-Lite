@@ -1,15 +1,18 @@
 import { Component, OnInit, Input, Output, EventEmitter, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators, AbstractControl } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Api } from './api.service';
 import { Activity, Category, Certificate, Enrollment } from './models';
 import { State, CertificateView } from './shared';
+import { dateOrder, allowedImage } from './form-validators';
+import { ActivityImage } from './activity-image';
+import { ApplicantCard } from './applicant-card';
 
 @Component({
   selector: 'app-activity-form',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ActivityImage],
   template: ` <form [formGroup]="form" (ngSubmit)="submit()" class="row g-3">
     <div class="col-md-8">
       <label for="title" class="form-label">Título</label
@@ -59,7 +62,47 @@ import { State, CertificateView } from './shared';
     </div>
     <div class="col-md-6">
       <label for="end" class="form-label">Fin (hora del dispositivo)</label
-      ><input id="end" type="datetime-local" class="form-control" formControlName="fecha_fin" />
+      ><input
+        id="end"
+        type="datetime-local"
+        class="form-control"
+        formControlName="fecha_fin"
+        [min]="form.controls.fecha_inicio.value"
+        aria-describedby="date-error"
+      />
+    </div>
+    @if (form.hasError('dateOrder')) {
+      <p id="date-error" class="text-danger" role="alert">
+        La fecha y hora de fin deben ser posteriores al inicio.
+      </p>
+    }
+    <div class="col-12">
+      <label for="image-url" class="form-label">URL HTTPS de imagen (opcional)</label
+      ><input
+        id="image-url"
+        type="url"
+        class="form-control"
+        formControlName="imagen_url"
+        maxlength="2048"
+        placeholder="https://…"
+      /><small
+        >Proveedores autorizados: {{ api.config().imagen_hosts.join(', ') }}. Utiliza imágenes con
+        permiso de uso; no incluyas datos personales.</small
+      >
+      @if (form.controls.imagen_url.hasError('imageHost')) {
+        <p class="text-danger" role="alert">
+          Utiliza HTTPS, un host autorizado y una URL sin credenciales.
+        </p>
+      }
+      @if (form.controls.imagen_url.value && !form.controls.imagen_url.invalid) {
+        <div class="image-preview mt-3">
+          <app-activity-image
+            [url]="form.controls.imagen_url.value"
+            [category]="form.controls.id_categoria.value"
+            alt="Vista previa de la actividad"
+          />
+        </div>
+      }
     </div>
     <div class="col-12">
       <label class="form-check"
@@ -71,7 +114,9 @@ import { State, CertificateView } from './shared';
       <p class="text-danger">Completa todos los campos y utiliza un cupo positivo.</p>
     }
     <div class="col-12">
-      <button class="btn btn-primary" [disabled]="api.busy()">Guardar borrador</button>
+      <button class="btn btn-primary" [disabled]="api.busy() || form.invalid">
+        Guardar borrador
+      </button>
     </div>
   </form>`,
 })
@@ -81,16 +126,28 @@ export class ActivityForm implements OnInit {
   @Input() initial: Activity | null = null;
   @Input() categories: Category[] = [];
   @Output() saved = new EventEmitter<unknown>();
-  form = this.fb.nonNullable.group({
-    titulo: ['', Validators.required],
-    descripcion: ['', Validators.required],
-    id_categoria: [1, Validators.required],
-    lugar: ['', Validators.required],
-    cupo_maximo: [10, [Validators.required, Validators.min(1), Validators.max(10000)]],
-    fecha_inicio: ['', Validators.required],
-    fecha_fin: ['', Validators.required],
-    aire_libre: [false],
-  });
+  form = this.fb.nonNullable.group(
+    {
+      titulo: ['', Validators.required],
+      descripcion: ['', Validators.required],
+      id_categoria: [1, Validators.required],
+      lugar: ['', Validators.required],
+      cupo_maximo: [10, [Validators.required, Validators.min(1), Validators.max(10000)]],
+      fecha_inicio: ['', Validators.required],
+      fecha_fin: ['', Validators.required],
+      aire_libre: [false],
+      imagen_url: [
+        '',
+        [
+          (control: AbstractControl) =>
+            allowedImage(control.value, this.api.config().imagen_hosts)
+              ? null
+              : { imageHost: true },
+        ],
+      ],
+    },
+    { validators: dateOrder },
+  );
   ngOnInit() {
     if (this.initial) {
       const a = this.initial;
@@ -98,6 +155,7 @@ export class ActivityForm implements OnInit {
         ...a,
         fecha_inicio: this.local(a.fecha_inicio),
         fecha_fin: this.local(a.fecha_fin),
+        imagen_url: a.imagen_url ?? '',
       });
     }
   }
@@ -109,13 +167,9 @@ export class ActivityForm implements OnInit {
     this.form.markAllAsTouched();
     if (this.form.invalid) return;
     const v = this.form.getRawValue();
-    if (new Date(v.fecha_fin) <= new Date(v.fecha_inicio)) {
-      this.api.failed.set(true);
-      this.api.message.set('El fin debe ser posterior al inicio.');
-      return;
-    }
     this.saved.emit({
       ...v,
+      imagen_url: v.imagen_url || null,
       fecha_inicio: new Date(v.fecha_inicio).toISOString(),
       fecha_fin: new Date(v.fecha_fin).toISOString(),
     });
@@ -227,7 +281,7 @@ export class OrganizationPage implements OnInit {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterLink, State, ActivityForm, CertificateView],
+  imports: [CommonModule, RouterLink, State, ActivityForm, CertificateView, ApplicantCard],
   template: ` <a routerLink="/panel/organizacion">Volver a mis actividades</a>
     @if (activity(); as a) {
       <header class="my-4">
@@ -317,6 +371,20 @@ export class OrganizationPage implements OnInit {
                     <td>
                       @if (
                         enabled() &&
+                        a.estado === 'publicada' &&
+                        !ended() &&
+                        ['pendiente', 'aceptada'].includes(i.estado)
+                      ) {
+                        <button
+                          class="btn btn-sm btn-outline-primary mb-2"
+                          [disabled]="api.busy()"
+                          (click)="openApplicant(i)"
+                        >
+                          Ver postulante
+                        </button>
+                      }
+                      @if (
+                        enabled() &&
                         i.estado === 'pendiente' &&
                         a.estado === 'publicada' &&
                         future()
@@ -348,6 +416,15 @@ export class OrganizationPage implements OnInit {
             </table>
           </div>
         </section>
+        @if (applicantRow(); as i) {
+          <app-applicant-card
+            [enrollmentId]="i.id_inscripcion"
+            [canDecide]="enabled() && future() && i.estado === 'pendiente'"
+            [hasSeat]="a.cupos_disponibles > 0 && i.activo"
+            (dismissed)="applicantRow.set(null)"
+            (decision)="participantAction(i, $event)"
+          />
+        }
       }
       @if (tab === 'Asistencia') {
         <section class="panel">
@@ -440,12 +517,14 @@ export class ManagePage implements OnInit {
   categories = signal<Category[]>([]);
   enabled = signal(false);
   selected = signal<Certificate | null>(null);
+  applicantRow = signal<Enrollment | null>(null);
   tabs = ['Información', 'Inscripciones', 'Asistencia', 'Certificados'];
   tab = this.tabs[0];
   ngOnInit() {
     void this.api.perform(() => this.load());
   }
   async load() {
+    this.applicantRow.set(null);
     this.activity.set(await this.api.get('/organizacion/actividades/' + this.id));
     this.participants.set(
       await this.api.get('/organizacion/actividades/' + this.id + '/inscripciones'),
@@ -480,6 +559,7 @@ export class ManagePage implements OnInit {
     }, 'Actividad actualizada.');
   }
   participantAction(i: Enrollment, action: string) {
+    this.applicantRow.set(null);
     void this.api.perform(async () => {
       await this.api.change('POST', `/organizacion/inscripciones/${i.id_inscripcion}/${action}`);
       await this.load();
@@ -505,5 +585,8 @@ export class ManagePage implements OnInit {
       fecha_inicio: a.fecha_inicio,
       fecha_emision: i.fecha_emision!,
     });
+  }
+  openApplicant(i: Enrollment) {
+    this.applicantRow.set(i);
   }
 }

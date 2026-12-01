@@ -1,12 +1,17 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { User } from './models';
+import { User, PublicConfig } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class Api {
   private http = inject(HttpClient);
   user = signal<User | null>(null);
+  config = signal<PublicConfig>({
+    registro_habilitado: false,
+    imagen_hosts: [],
+    version_privacidad: '',
+  });
   message = signal('');
   failed = signal(false);
   busy = signal(false);
@@ -24,6 +29,11 @@ export class Api {
     );
   }
   async restore() {
+    try {
+      this.config.set(await this.get<PublicConfig>('/configuracion'));
+    } catch {
+      /* Fallo seguro: sin registro ni imágenes externas. */
+    }
     try {
       this.user.set(await this.get<User>('/auth/me'));
     } catch {
