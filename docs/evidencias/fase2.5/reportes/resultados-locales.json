@@ -1,0 +1,472 @@
+[
+  {
+    "code": "TC101",
+    "title": "Acceso independiente administrador",
+    "status": "Aprobado",
+    "expected": "auth/me devuelve ts_admin, rol administrador y activo true; URL /panel/admin y título de administración visibles tras recarga.",
+    "detail": {
+      "identity": {
+        "username": "ts_admin",
+        "rol": "administrador",
+        "activo": true
+      },
+      "panel": "/panel/admin",
+      "reload": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC102",
+    "title": "Acceso independiente organización",
+    "status": "Aprobado",
+    "expected": "auth/me devuelve ts_organizacion, rol organizacion y activo true; /panel/organizacion muestra Iniciativa del Valle tras recarga.",
+    "detail": {
+      "identity": {
+        "username": "ts_organizacion",
+        "rol": "organizacion",
+        "activo": true
+      },
+      "panel": "/panel/organizacion",
+      "reload": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC103",
+    "title": "Acceso independiente voluntario",
+    "status": "Aprobado",
+    "expected": "auth/me devuelve ts_voluntario, rol voluntario y activo true; /panel/voluntario muestra su panel tras recarga.",
+    "detail": {
+      "identity": {
+        "username": "ts_voluntario",
+        "rol": "voluntario",
+        "activo": true
+      },
+      "panel": "/panel/voluntario",
+      "reload": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC104",
+    "title": "Rechazo de contraseña incorrecta",
+    "status": "Aprobado",
+    "expected": "POST login devuelve 401, mensaje Usuario o contraseña incorrectos y auth/me sigue 401; no sesión ni cambio de usuario.",
+    "detail": {
+      "login": 401,
+      "meAfter": 401,
+      "meAfterReload": 401,
+      "persistence": "Ausencia de sesión comprobada tras recarga"
+    },
+    "persistence": "Ausencia de sesión comprobada tras recarga",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC105",
+    "title": "Paneles ajenos bloqueados",
+    "status": "Aprobado",
+    "expected": "Voluntario no obtiene panel admin/organización; GET admin/usuarios y organizacion/resumen devuelve 403; identidad conserva ts_voluntario.",
+    "detail": {
+      "admin": 403,
+      "organization": 403,
+      "identity": {
+        "username": "ts_voluntario",
+        "rol": "voluntario",
+        "activo": true
+      },
+      "persistence": "Identidad original conservada"
+    },
+    "persistence": "Identidad original conservada",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC106",
+    "title": "Registro y acceso inmediato nueva cuenta",
+    "status": "Aprobado",
+    "expected": "Registro 202 seguido de login 200; auth/me coincide con username nuevo, rol voluntario y panel persiste tras recarga.",
+    "detail": {
+      "registration": 202,
+      "login": 200,
+      "identity": {
+        "username": "e25_register_949a67",
+        "rol": "voluntario",
+        "activo": true
+      },
+      "reload": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC107",
+    "title": "Inscripción duplicada conserva estado",
+    "status": "Aprobado",
+    "expected": "Nueva solicitud a Auditoria25 duplicate recibe 409; la inscripción original sigue pendiente con el mismo id y sin duplicado tras recarga.",
+    "detail": {
+      "response": 409,
+      "rows": 1,
+      "idUnchanged": true,
+      "state": "pendiente",
+      "reload": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC108",
+    "title": "Cancelación de inscripción persistente",
+    "status": "Aprobado",
+    "expected": "Inscripción de Auditoria25 cancel pasa de pendiente a cancelada y persiste; nueva solicitud recibe 409 y conserva el registro cancelado.",
+    "detail": {
+      "cancel": 200,
+      "reapply": 409,
+      "state": "cancelada",
+      "sameId": true,
+      "reload": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC109",
+    "title": "Certificados propios y restricción de acceso",
+    "status": "Aprobado",
+    "expected": "Panel Mis certificados muestra los certificados del usuario; GET voluntario/certificados coincide con elementos visibles e identidad sigue ts_voluntario tras recarga.",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite",
+    "detail": {
+      "certificates": 3,
+      "allRendered": true,
+      "reload": true,
+      "identity": {
+        "username": "ts_voluntario",
+        "rol": "voluntario",
+        "activo": true
+      }
+    },
+    "persistence": "Comprobada según detalle",
+    "initialStatus": "Fallido",
+    "initialError": "The expression evaluated to a falsy value:\n\n  assert.ok((await p.locator('main').innerText()).includes(cert.codigo_verificacion))\n",
+    "initialEvidence": "local-business/results.json",
+    "followupEvidence": "local-recheck/results.json",
+    "correction": "Observador de URL/espera DOM/estado de error corregido; continuación explícita de estados alcanzados, sin reset SQL"
+  },
+  {
+    "code": "TC110",
+    "title": "Revelación autorizada de DNI",
+    "status": "Aprobado",
+    "expected": "Ficha propia muestra DNI enmascarado, consulta explícita devuelve ocho dígitos y la UI los oculta al cerrar/reabrir; sin publicar DNI completo en informe.",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite",
+    "detail": {
+      "reveal": 200,
+      "format": "ocho dígitos (valor omitido)",
+      "hiddenAfterReopen": true,
+      "persistence": "Limpieza visual al cerrar/reabrir, sin alterar identidad"
+    },
+    "persistence": "Limpieza visual al cerrar/reabrir, sin alterar identidad",
+    "initialStatus": "Fallido",
+    "initialError": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+    "initialEvidence": "local-business/results.json",
+    "followupEvidence": "local-recheck/results.json",
+    "correction": "Observador de URL/espera DOM/estado de error corregido; continuación explícita de estados alcanzados, sin reset SQL"
+  },
+  {
+    "code": "TC111",
+    "title": "Rechazo de inscripción persistente",
+    "status": "Aprobado",
+    "expected": "Inscripción Auditoria25 reject pasa de pendiente a rechazada; fila y GET mantienen ese estado tras recarga y ficha ampliada devuelve 404.",
+    "detail": {
+      "reject": 200,
+      "state": "rechazada",
+      "profile": 404,
+      "reload": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC112",
+    "title": "Postulante de otra organización inaccesible",
+    "status": "Aprobado",
+    "expected": "GET postulante y DNI de inscripción foreign devuelve 404; actividad e inscripción ajenas no cambian.",
+    "detail": {
+      "profile": 404,
+      "dni": 404,
+      "ownerStateUnchanged": true,
+      "persistence": "Lectura independiente del propietario antes/después"
+    },
+    "persistence": "Lectura independiente del propietario antes/después",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC113",
+    "title": "Gestión de actividad ajena denegada",
+    "status": "Aprobado",
+    "expected": "URL gestora foreign no muestra datos; GET y PUT del recurso ajeno reciben 404; propietario conserva título, fechas y estado originales.",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite",
+    "detail": {
+      "get": 404,
+      "put": 404,
+      "ownerStateUnchanged": true,
+      "persistence": "Lectura independiente del propietario antes/después"
+    },
+    "persistence": "Lectura independiente del propietario antes/después",
+    "initialStatus": "Fallido",
+    "initialError": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main h1,main h2').first() to be visible\u001b[22m\n",
+    "initialEvidence": "local-business/results.json",
+    "followupEvidence": "local-recheck/results.json",
+    "correction": "Observador de URL/espera DOM/estado de error corregido; continuación explícita de estados alcanzados, sin reset SQL"
+  },
+  {
+    "code": "TC114",
+    "title": "Retirada de ficha tras cierre del proceso",
+    "status": "Aprobado",
+    "expected": "Ficha withdraw inicialmente accesible; al cancelar actividad por UI, estado cancelada persiste e inscripción cancelada; ficha y DNI pasan a 404.",
+    "detail": {
+      "beforeProfile": 200,
+      "cancel": 200,
+      "activity": "cancelada",
+      "enrollment": "cancelada",
+      "profile": 404,
+      "dni": 404,
+      "reload": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC115",
+    "title": "Creación administrativa de voluntario",
+    "status": "Aprobado",
+    "expected": "Usuario admin_create reservado se crea por UI, aparece con rol voluntario y activo, persiste al recargar; privacidad no aceptada por administrador.",
+    "detail": {
+      "create": 201,
+      "rows": 1,
+      "role": "voluntario",
+      "active": true,
+      "privacyNotAccepted": true,
+      "reload": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC116",
+    "title": "Suspensión y reactivación de voluntario",
+    "status": "Aprobado",
+    "expected": "a25_suspend_vol cambia activo true→false→true por UI, cada estado persiste; cuenta suspendida no inicia sesión y al activar recupera acceso.",
+    "detail": {
+      "suspend": 200,
+      "stateAfterSuspend": false,
+      "suspendedLogin": 401,
+      "activate": 200,
+      "stateAfterActivate": true,
+      "restoredLogin": 200,
+      "reloadEachTransition": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC117",
+    "title": "Rechazo de organización pendiente",
+    "status": "Aprobado",
+    "expected": "Auditoria reject_org cambia pendiente→rechazada y persiste en fila y GET; otras organizaciones conservan estado.",
+    "detail": {
+      "changes": [
+        "rechazada"
+      ],
+      "otherOrganizationsUnchanged": true,
+      "reloadEachTransition": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC118",
+    "title": "Suspensión y reactivación de organización",
+    "status": "Aprobado",
+    "expected": "Auditoria suspend_org cambia aprobada→suspendida→aprobada; cada transición persiste en fila y GET sin alterar otras organizaciones.",
+    "detail": {
+      "changes": [
+        "suspendida",
+        "aprobada"
+      ],
+      "otherOrganizationsUnchanged": true,
+      "reloadEachTransition": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC119",
+    "title": "Indicadores administrativos coherentes",
+    "status": "Aprobado",
+    "expected": "Tarjetas del Resumen coinciden con GET admin/estadisticas y con conteos verificables de usuarios, organizaciones y actividades obtenidos por la misma sesión.",
+    "detail": {
+      "stats": {
+        "organizaciones": 9,
+        "actividades_realizadas": 4,
+        "voluntarios": 2,
+        "participaciones": 4,
+        "usuarios_activos": 34,
+        "actividades": 42,
+        "inscripciones": 34,
+        "certificados": 4
+      },
+      "independentCounts": [
+        "usuarios_activos",
+        "organizaciones",
+        "actividades",
+        "actividades_realizadas"
+      ],
+      "otherCounts": "UI comparada contra JSON, sin afirmar comprobación SQL independiente",
+      "reload": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite",
+    "labelClarificationValidation": {
+      "code": "TC119",
+      "title": "Indicadores administrativos coherentes",
+      "status": "Aprobado",
+      "expected": "Tarjetas del Resumen coinciden con GET admin/estadisticas y con conteos verificables de usuarios, organizaciones y actividades obtenidos por la misma sesión.",
+      "detail": {
+        "stats": {
+          "organizaciones": 9,
+          "actividades_realizadas": 5,
+          "voluntarios": 2,
+          "participaciones": 5,
+          "usuarios_activos": 34,
+          "actividades": 43,
+          "inscripciones": 34,
+          "certificados": 5
+        },
+        "independentCounts": [
+          "usuarios_activos",
+          "organizaciones",
+          "actividades",
+          "actividades_realizadas"
+        ],
+        "otherCounts": "UI comparada contra JSON, sin afirmar comprobación SQL independiente",
+        "reload": true
+      },
+      "persistence": "Comprobada según detalle",
+      "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+    },
+    "independentCountsValidation": {
+      "code": "TC119",
+      "title": "Indicadores administrativos coherentes",
+      "status": "Aprobado",
+      "expected": "Tarjetas del Resumen coinciden con GET admin/estadisticas y con conteos verificables de usuarios, organizaciones y actividades obtenidos por la misma sesión.",
+      "detail": {
+        "stats": {
+          "organizaciones": 9,
+          "actividades_realizadas": 5,
+          "voluntarios": 2,
+          "participaciones": 5,
+          "usuarios_activos": 34,
+          "actividades": 43,
+          "inscripciones": 34,
+          "certificados": 5
+        },
+        "dbCountsVerified": true,
+        "independentCounts": [
+          "usuarios_activos",
+          "organizaciones",
+          "actividades",
+          "actividades_realizadas"
+        ],
+        "otherCounts": "Ocho indicadores contrastados con conteos Python independientes de filas de seis tablas",
+        "reload": true
+      },
+      "persistence": "Comprobada según detalle",
+      "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+    }
+  },
+  {
+    "code": "TC120",
+    "title": "Open-Meteo exitoso en actividad exterior elegible",
+    "status": "Aprobado",
+    "expected": "GET clima devuelve disponible true, fuente Open-Meteo y valores numéricos válidos; UI muestra temperatura, lluvia y enlace. Si disponible false, bloquear por proveedor, nunca aprobar como consumo exitoso.",
+    "detail": {
+      "available": true,
+      "source": "Open-Meteo",
+      "date": "2026-12-02",
+      "temperatures": [
+        9.5,
+        18.5
+      ],
+      "persistence": "Consulta real elegible; puede usar caché válida del servidor, sin simular proveedor"
+    },
+    "persistence": "Consulta real elegible; puede usar caché válida del servidor, sin simular proveedor",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC121",
+    "title": "Repetición rigurosa crear validar y publicar",
+    "status": "Aprobado",
+    "expected": "Fin igual/anterior bloquea guardar sin POST; corregido crea borrador y publica; GET posterior y recarga conservan título, imagen y estado publicada.",
+    "source": "Seguimiento local de estado tras corregir observadores; combinado con ejecución inicial conservada",
+    "detail": {
+      "initialRun": "local-business/results.json, TC121 y captura fechas-invalidas",
+      "originalPublishHTTP": 200,
+      "oneCreatedActivity": true,
+      "state": "publicada",
+      "imagePersisted": true,
+      "imageOrFallbackLoaded": true,
+      "datesEqualBlocked": true,
+      "validDatesEnableSave": true,
+      "reload": true,
+      "noSecondCreateOrPublish": true
+    },
+    "persistence": "Comprobada por lectura y recarga; acciones iniciales referenciadas explícitamente",
+    "initialStatus": "Fallido",
+    "initialError": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+    "initialEvidence": "local-business/results.json",
+    "followupEvidence": "local-resume/results.json",
+    "correction": "Observador de URL/espera DOM/estado de error corregido; continuación explícita de estados alcanzados, sin reset SQL"
+  },
+  {
+    "code": "TC122",
+    "title": "Repetición rigurosa aceptación y cupos",
+    "status": "Aprobado",
+    "expected": "Solicitud accept pasa pendiente→aceptada, cupos 5→4, fila y GET persisten después de recargar.",
+    "detail": {
+      "accept": 200,
+      "state": "aceptada",
+      "seatsBefore": 5,
+      "seatsAfter": 4,
+      "reload": true
+    },
+    "persistence": "Comprobada según detalle",
+    "source": "Playwright local, colección fixtures-local-final.json; no es ejecución TestSprite"
+  },
+  {
+    "code": "TC123",
+    "title": "Repetición completa asistencia certificado y verificación",
+    "status": "Aprobado",
+    "expected": "Asistencia true, actividad finalizada, certificado emitido único, visible y verificación pública enviada devuelve200 y Certificado válido sin nombres personales; persistencia comprobada.",
+    "source": "Seguimiento local de estado tras corregir observadores; combinado con ejecución inicial conservada",
+    "detail": {
+      "initialRun": "local-business/results.json, TC123 y captura asistencia",
+      "originalAttendanceHTTP": 200,
+      "originalFinishHTTP": 200,
+      "asistio": true,
+      "state": "finalizada",
+      "emitHTTP": 200,
+      "certificatePersists": true,
+      "publicVerify": 200,
+      "publicNamesAbsent": true,
+      "noRepeatedAttendanceOrFinish": true,
+      "reload": true
+    },
+    "persistence": "Comprobada por lectura y recarga; acciones iniciales referenciadas explícitamente",
+    "initialStatus": "Fallido",
+    "initialError": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+    "initialEvidence": "local-business/results.json",
+    "followupEvidence": "local-resume/results.json",
+    "correction": "Observador de URL/espera DOM/estado de error corregido; continuación explícita de estados alcanzados, sin reset SQL"
+  }
+]

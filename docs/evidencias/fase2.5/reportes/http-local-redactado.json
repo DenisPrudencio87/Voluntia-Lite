@@ -1,0 +1,1434 @@
+[
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.082Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 401,
+    "observedAt": "2026-12-02T02:37:58.098Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/auth/csrf",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.437Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.538Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/voluntario/inscripciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.562Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/voluntario/certificados",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.577Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.612Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.649Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.661Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/voluntario/inscripciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.684Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/voluntario/certificados",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.699Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/voluntario/certificados",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.715Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.824Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.837Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/voluntario/inscripciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.856Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/voluntario/certificados",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.868Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/voluntario/certificados",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:58.921Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC109",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.074Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.282Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 401,
+    "observedAt": "2026-12-02T02:37:59.304Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/auth/csrf",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.423Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.524Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/organizacion/resumen",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.546Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.558Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/categorias",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.574Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.589Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.626Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.640Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/36",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.661Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/36/inscripciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.673Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/categorias",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.681Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/organizacion/resumen",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.689Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/organizacion/inscripciones/31/postulante",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.846Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/organizacion/inscripciones/31/postulante/dni",
+    "status": 200,
+    "observedAt": "2026-12-02T02:37:59.942Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC110",
+    "method": "GET",
+    "path": "/api/v1/organizacion/inscripciones/31/postulante",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.088Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.342Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 401,
+    "observedAt": "2026-12-02T02:38:00.353Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/auth/csrf",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.541Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.637Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/organizacion/resumen",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.665Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.678Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/categorias",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.688Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.708Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/38",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.722Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.759Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.776Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/38",
+    "status": 404,
+    "observedAt": "2026-12-02T02:38:00.793Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/38",
+    "status": 404,
+    "observedAt": "2026-12-02T02:38:00.821Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/auth/csrf",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.826Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "PUT",
+    "path": "/api/v1/organizacion/actividades/38",
+    "status": 404,
+    "observedAt": "2026-12-02T02:38:00.835Z"
+  },
+  {
+    "source": "local-recheck",
+    "code": "TC113",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/38",
+    "status": 200,
+    "observedAt": "2026-12-02T02:38:00.846Z"
+  },
+  {
+    "source": "local-resume",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 401
+  },
+  {
+    "source": "local-resume",
+    "method": "GET",
+    "path": "/api/v1/auth/csrf",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "method": "GET",
+    "path": "/api/v1/organizacion/resumen",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "method": "GET",
+    "path": "/api/v1/categorias",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/organizacion/resumen",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/categorias",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/actividades/43",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/actividades/43/clima",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/actividades/43",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/actividades/43/clima",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC121",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/43",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/41/inscripciones",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/41",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/41",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/41/inscripciones",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/categorias",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/resumen",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/auth/csrf",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "POST",
+    "path": "/api/v1/organizacion/inscripciones/36/certificado",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/41",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/41/inscripciones",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/categorias",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/resumen",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/41/inscripciones",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/41",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/41/inscripciones",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/categorias",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/resumen",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/organizacion/actividades/41/inscripciones",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200
+  },
+  {
+    "source": "local-resume",
+    "code": "TC123",
+    "method": "GET",
+    "path": "/api/v1/certificados/verificar/[CODIGO OMITIDO]",
+    "status": 200
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:04.796Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 401,
+    "observedAt": "2026-12-02T02:41:04.811Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/csrf",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.069Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.180Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/habilidades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.257Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.280Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/usuarios",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.299Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/organizaciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.317Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.335Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.376Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.440Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.463Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/habilidades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.484Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.500Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/usuarios",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.517Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/organizaciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.532Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.547Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.597Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/usuarios",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.612Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/organizaciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.627Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.651Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.721Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.737Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/habilidades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.753Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.768Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/usuarios",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.780Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/organizaciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.791Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.805Z"
+  },
+  {
+    "source": "local-label",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:41:05.874Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:39.821Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 401,
+    "observedAt": "2026-12-02T02:43:39.824Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/csrf",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.204Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.305Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/habilidades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.358Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.372Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/usuarios",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.385Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/organizaciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.395Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.408Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.452Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.503Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.518Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/habilidades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.551Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.571Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/usuarios",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.587Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/organizaciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.601Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.615Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.661Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/usuarios",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.671Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/organizaciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.685Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.701Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.770Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.792Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/habilidades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.824Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.838Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/usuarios",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.854Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/organizaciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.868Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.882Z"
+  },
+  {
+    "source": "local-counts",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:43:40.923Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:26.386Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 401,
+    "observedAt": "2026-12-02T02:44:26.403Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/csrf",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:26.770Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:26.870Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/habilidades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:26.892Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:26.910Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/usuarios",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:26.925Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/organizaciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:26.941Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:26.953Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:26.998Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.032Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.047Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/habilidades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.065Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.076Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/usuarios",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.091Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/organizaciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.106Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.126Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.184Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/usuarios",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.193Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/organizaciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.206Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.222Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/configuracion",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.282Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.298Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/habilidades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.311Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.322Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/usuarios",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.334Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/organizaciones",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.341Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/actividades",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.353Z"
+  },
+  {
+    "source": "local-counts-verified",
+    "code": "TC119",
+    "method": "GET",
+    "path": "/api/v1/admin/estadisticas",
+    "status": 200,
+    "observedAt": "2026-12-02T02:44:27.367Z"
+  }
+]

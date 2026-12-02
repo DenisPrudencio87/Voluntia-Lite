@@ -1,0 +1,394 @@
+[
+  {
+    "code": "TC001",
+    "source": ".local/testsprite-run1/TC001_Acceso_de_los_tres_roles_y_navegacin.py",
+    "source_sha256": "2190023adc3d628167d90b8c50f777e8174b7051d80bc83266eb270677aaced1",
+    "credential_matches": [
+      {
+        "line": 58,
+        "account": "ts_admin",
+        "passwordMatchesPrivateManifest": true
+      },
+      {
+        "line": 100,
+        "account": "ts_organizacion",
+        "passwordMatchesPrivateManifest": true
+      },
+      {
+        "line": 137,
+        "account": "ts_voluntario",
+        "passwordMatchesPrivateManifest": true
+      }
+    ],
+    "expectations": [
+      {
+        "line": 165,
+        "expression": "expect(page.get_by_role('link', name='Iniciar sesión').nth(0)).to_be_visible(timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Solo assertion de enlace de acceso tras salir; no exige identidad/rol ni panel de las tres sesiones. Vídeos y pasos aportan evidencia adicional, sin HTTP individual recuperado.",
+    "audit_state": "Parcial; no suficiente para afirmar todos los objetivos",
+    "public_script": "scripts-redactados/TC001_Acceso_de_los_tres_roles_y_navegacin.py"
+  },
+  {
+    "code": "TC002",
+    "source": ".local/testsprite-run1/TC002_Registro_vlido_de_voluntario.py",
+    "source_sha256": "b7471a82aec08ec7b87221115f527240fad3cb1e457b50f0cc9275dd2560182a",
+    "credential_matches": [],
+    "expectations": [
+      {
+        "line": 102,
+        "expression": "expect(page).to_have_url(re.compile('/acceso'), timeout=15000)"
+      },
+      {
+        "line": 106,
+        "expression": "expect(page.get_by_role('button', name='Cerrar mensaje').nth(0)).to_be_visible(timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Redirección y botón Cerrar mensaje no prueban alta única ni login inmediato; 202 es intencionalmente uniforme ante duplicado.",
+    "audit_state": "Parcial; no suficiente para afirmar todos los objetivos",
+    "public_script": "scripts-redactados/TC002_Registro_vlido_de_voluntario.py"
+  },
+  {
+    "code": "TC003",
+    "source": ".local/testsprite-run1/TC003_Validacin_de_registro.py",
+    "source_sha256": "48be2d1477a7883fba7d32259a3da15f2caa1cfb9ecafb8041b46d7d956dd005",
+    "credential_matches": [],
+    "expectations": [
+      {
+        "line": 127,
+        "expression": "expect(page).to_have_url(re.compile('/registro'), timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Permanecer en /registro no demuestra cada validación ni ausencia de solicitud al backend.",
+    "audit_state": "Parcial; no suficiente para afirmar todos los objetivos",
+    "public_script": "scripts-redactados/TC003_Validacin_de_registro.py"
+  },
+  {
+    "code": "TC004",
+    "source": ".local/testsprite-run1/TC004_Registro_de_organizacin_pendiente.py",
+    "source_sha256": "538626776fe74c39a2f5e0dbe99e1514b773d704d936b59d354a143be8d8f676",
+    "credential_matches": [],
+    "expectations": [
+      {
+        "line": 125,
+        "expression": "expect(page.locator('td').nth(0)).to_have_text('Aún no has creado actividades.', timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Tabla vacía tras login aporta panel nuevo, pero no exige estado pendiente ni gestión bloqueada.",
+    "audit_state": "Parcial; no suficiente para afirmar todos los objetivos",
+    "public_script": "scripts-redactados/TC004_Registro_de_organizacin_pendiente.py"
+  },
+  {
+    "code": "TC005",
+    "source": ".local/testsprite-run1/TC005_Aprobacin_por_administrador.py",
+    "source_sha256": "c6aea9022b459e7a7c40eeff5e02c5c64c5ece8ed1aad1ae4925d6e6e5b3438a",
+    "credential_matches": [
+      {
+        "line": 58,
+        "account": "ts_admin",
+        "passwordMatchesPrivateManifest": true
+      }
+    ],
+    "expectations": [
+      {
+        "line": 80,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/div/table/tbody/tr[6]/td[3]').nth(0)).to_have_text('aprobada', timeout=15000)"
+      },
+      {
+        "line": 85,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/div/table/tbody/tr[2]/td[3]').nth(0)).to_have_text('pendiente', timeout=15000)"
+      },
+      {
+        "line": 88,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/div/table/tbody/tr[3]/td[3]').nth(0)).to_have_text('pendiente', timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Exige aprobada en sexta fila y otras dos pendientes; operación visible en vídeo. Selectores por posición frágiles, sin recarga ni GET posterior.",
+    "audit_state": "Parcial; no suficiente para afirmar todos los objetivos",
+    "public_script": "scripts-redactados/TC005_Aprobacin_por_administrador.py"
+  },
+  {
+    "code": "TC006",
+    "source": ".local/testsprite-run1/TC006_Crear_actividad_con_imagen_validar_fechas_y_publicar.py",
+    "source_sha256": "1617561a2ffb56209a28a5514ab0de4aa611d5248bff743d92bc5a506a0f8840",
+    "credential_matches": [
+      {
+        "line": 58,
+        "account": "ts_organizacion",
+        "passwordMatchesPrivateManifest": true
+      }
+    ],
+    "expectations": [
+      {
+        "line": 139,
+        "expression": "expect(page.get_by_role('button', name='Cancelar actividad').nth(0)).to_be_visible(timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Termina comprobando Cancelar actividad, control que también existe en borrador; no exige estado publicada, error de fechas ni imagen.",
+    "audit_state": "Parcial; no suficiente para afirmar todos los objetivos",
+    "public_script": "scripts-redactados/TC006_Crear_actividad_con_imagen_validar_fechas_y_publicar.py"
+  },
+  {
+    "code": "TC007",
+    "source": ".local/testsprite-run1/TC007_Filtros_e_imgenes_del_catlogo.py",
+    "source_sha256": "b2393de6ca017210f17698abbc91194161f75268fe2cfe2567d493df0257d9ae",
+    "credential_matches": [],
+    "expectations": [
+      {
+        "line": 80,
+        "expression": "expect(page).to_have_url(re.compile('/actividades/1'), timeout=15000)"
+      },
+      {
+        "line": 84,
+        "expression": "expect(page.get_by_role('link', name='Fuente: Open-Meteo').nth(0)).to_be_visible(timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Ruta de actividad y enlace Open-Meteo son comprobaciones concretas; no exige todos los filtros, imagen ni captura de respuesta HTTP al proveedor.",
+    "audit_state": "Parcial; no suficiente para afirmar todos los objetivos",
+    "public_script": "scripts-redactados/TC007_Filtros_e_imgenes_del_catlogo.py"
+  },
+  {
+    "code": "TC008",
+    "source": ".local/testsprite-run1/TC008_Perfil_cinco_habilidades_y_plazo_de_nombres.py",
+    "source_sha256": "75cb1559dfaa98fbf45596e0fe7d43a93a1ff13f7d1102eb798adb66a03ee230",
+    "credential_matches": [
+      {
+        "line": 58,
+        "account": "ts_voluntario",
+        "passwordMatchesPrivateManifest": true
+      }
+    ],
+    "expectations": [
+      {
+        "line": 101,
+        "expression": "expect(page.get_by_role('textbox', name='Sobre ti (opcional)').nth(0)).to_have_value([VALOR OMITIDO], timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Comprueba valor de descripción, sin recarga, cinco habilidades ni bloqueo de nombre.",
+    "audit_state": "Parcial; no suficiente para afirmar todos los objetivos",
+    "public_script": "scripts-redactados/TC008_Perfil_cinco_habilidades_y_plazo_de_nombres.py"
+  },
+  {
+    "code": "TC009",
+    "source": ".local/testsprite-run1/TC009_Nueva_inscripcin.py",
+    "source_sha256": "04dfcc70be91ec8674a170c4303d10c2009cac0874f8964f8241c34e5204c8fe",
+    "credential_matches": [
+      {
+        "line": 58,
+        "account": "ts_voluntario",
+        "passwordMatchesPrivateManifest": true
+      }
+    ],
+    "expectations": [
+      {
+        "line": 90,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/div/table/tbody/tr[3]/td[4]').nth(0)).to_have_text('pendiente', timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Exige pendiente en una fila por posición, sin identificar título/id ni unicidad tras recarga.",
+    "audit_state": "Parcial; no suficiente para afirmar todos los objetivos",
+    "public_script": "scripts-redactados/TC009_Nueva_inscripcin.py"
+  },
+  {
+    "code": "TC010",
+    "source": ".local/fase25/pre-ampliacion/TC010_Ficha_de_postulante_y_experiencia_transversal.py",
+    "source_sha256": "79c57936a485aa2e7ab8a617bf950ed65270dfbc3288e1364a837845d7e12eb3",
+    "credential_matches": [
+      {
+        "line": 58,
+        "account": "ts_organizacion",
+        "passwordMatchesPrivateManifest": true
+      }
+    ],
+    "expectations": [],
+    "asserts": [
+      {
+        "line": 134,
+        "expression": "assert current_url is not None, 'Test completed successfully'"
+      }
+    ],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Primera tanda bloqueada por rate limit. Repetición termina assert current_url is not None; no exige identidad, experiencia, DNI ni certificado. Vídeo recuperado aporta pasos observados.",
+    "audit_state": "Parcial; no suficiente para afirmar todos los objetivos",
+    "public_script": "scripts-redactados/TC010_Ficha_de_postulante_y_experiencia_transversal.py"
+  },
+  {
+    "code": "TC011",
+    "source": ".local/testsprite-run1/TC011_Aceptar_solicitud_pendiente.py",
+    "source_sha256": "71199acfdfa5127cc72f14162c0eb6f8d436c5f1a88a6a4137966e4a72a76937",
+    "credential_matches": [
+      {
+        "line": 58,
+        "account": "ts_organizacion",
+        "passwordMatchesPrivateManifest": true
+      }
+    ],
+    "expectations": [
+      {
+        "line": 96,
+        "expression": "expect(page.get_by_role('cell', name='/ 5').first.nth(0)).to_be_visible(timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Celda genérica /5 visible no prueba aceptación ni decremento 5→4; vídeo muestra cupos actualizados, sin recarga ni assertion exacta.",
+    "audit_state": "Parcial; no suficiente para afirmar todos los objetivos",
+    "public_script": "scripts-redactados/TC011_Aceptar_solicitud_pendiente.py"
+  },
+  {
+    "code": "TC012",
+    "source": ".local/testsprite-run1/TC012_Asistencia_finalizacin_emisin_y_verificacin.py",
+    "source_sha256": "8588737fe210abaa9078fa9668675ebdeba9ccee5770f2a9fea54788b80585d2",
+    "credential_matches": [
+      {
+        "line": 58,
+        "account": "ts_organizacion",
+        "passwordMatchesPrivateManifest": true
+      }
+    ],
+    "expectations": [
+      {
+        "line": 121,
+        "expression": "expect(page.get_by_role('textbox', name='Código de verificación').nth(0)).to_have_value([VALOR OMITIDO], timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Código solo exige valor del input, sin enviar verificación ni assert Certificado válido. El vídeo original sí muestra Certificado válido: exploración y script no coinciden completamente. Sin prueba de persistencia por recarga.",
+    "audit_state": "Parcial; no suficiente para afirmar todos los objetivos",
+    "public_script": "scripts-redactados/TC012_Asistencia_finalizacin_emisin_y_verificacin.py"
+  },
+  {
+    "code": "TC013",
+    "source": ".local/testsprite-run1/TC013_Responsive_de_formularios_y_paneles.py",
+    "source_sha256": "6a67d368d097777cec32b3a1f5cdcd7cf549fe81762a8ee65dfcff5a2623bec5",
+    "credential_matches": [
+      {
+        "line": 78,
+        "account": "ts_admin",
+        "passwordMatchesPrivateManifest": true
+      }
+    ],
+    "expectations": [
+      {
+        "line": 111,
+        "expression": "expect(page.get_by_role('link', name='Explorar actividades').nth(0)).to_be_visible(timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "exception_handlers": [
+      {
+        "line": 40,
+        "type": "Exception",
+        "body": "pass"
+      }
+    ],
+    "reload_count": 0,
+    "limitations": "Bloqueo de viewport reconocido; enlace Explorar no valida tres tamaños. No repetido en esta fase.",
+    "audit_state": "Bloqueado",
+    "public_script": "scripts-redactados/TC013_Responsive_de_formularios_y_paneles.py"
+  }
+]

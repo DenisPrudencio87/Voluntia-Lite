@@ -1,0 +1,14 @@
+{
+  "database": "voluntia_lite_functional_test",
+  "method": "Filas mínimas de seis tablas; conteos Python independientes, sin funciones SQL de la aplicación ni mutaciones",
+  "counts": {
+    "organizaciones": 9,
+    "actividades_realizadas": 5,
+    "voluntarios": 2,
+    "participaciones": 5,
+    "usuarios_activos": 34,
+    "actividades": 43,
+    "inscripciones": 34,
+    "certificados": 5
+  }
+}

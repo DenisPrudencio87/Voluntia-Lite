@@ -1,0 +1,147 @@
+[
+  {
+    "file": "capturas/local/TC101-sesion.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "27238e3d511b36b1176e9f9aeace8b93871b9f4f1f9d232681a6960b2855b13a"
+  },
+  {
+    "file": "capturas/local/TC102-sesion.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "04f85a87ff9f3dcf084caa18f857ba814677266d01dee11142be0468458f9ebf"
+  },
+  {
+    "file": "capturas/local/TC103-sesion.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "3b937177e8533ced7ce02bbe7de748bd05bc11b217bb48d7d5e2816ae23d8a1f"
+  },
+  {
+    "file": "capturas/local/TC104-rechazo.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "02189bec0adcbf4a22f71f1cae349a291509380440ed1e22c63aa0865231ec3c"
+  },
+  {
+    "file": "capturas/local/TC105-denegado.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "c636f9a581f30feb9dc73d9159a33f1a739f16a339076ad851a2794fd2ac605d"
+  },
+  {
+    "file": "capturas/local/TC106-nueva-cuenta.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "27fcd24372d6334aba3756c111a71ac9ee4d842170389610c688a7983e43964a"
+  },
+  {
+    "file": "capturas/local/TC107-duplicada.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "216eaac91313ff0b1cb82396b8c7c8161939c49fa1b689c6734767827905be5a"
+  },
+  {
+    "file": "capturas/local/TC108-cancelada.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "30833ef6d688e6493486adf62599b8554153c9281b55795b5bd1e0848f49da3c"
+  },
+  {
+    "file": "capturas/local/TC109-propios.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "c03680903955e1b80590a67ff2f5920e4b9335fb6ccfd89e2694d647ecdd9b9d"
+  },
+  {
+    "file": "capturas/local/TC110-enmascarado.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "b0ec9a5aa746cda75b0846ec7e51b88a120eba5edc1dc64e9f89d3e1a298d9ee"
+  },
+  {
+    "file": "capturas/local/TC111-rechazada.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "59c7756b484c98ba34f9958312b1eec59385cd77b94761fe76d4c5bf577b9ace"
+  },
+  {
+    "file": "capturas/local/TC112-propiedad.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "04f85a87ff9f3dcf084caa18f857ba814677266d01dee11142be0468458f9ebf"
+  },
+  {
+    "file": "capturas/local/TC113-recurso-ajeno.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "113850417f0cdbee787c3035ca406b42f5e0b1edfff0fa2cf10ebd4a88a7fc6f"
+  },
+  {
+    "file": "capturas/local/TC114-acceso-retirado.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "6ff3dcbdc7def60d8e69c6537aecb40be3c26ed87b39b0a6ce04c16051ce9b56"
+  },
+  {
+    "file": "capturas/local/TC115-usuario-creado.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "a539c601b76769b5ffb0f022f8654ff0716333a2e9dab4863728819ce7e0264e"
+  },
+  {
+    "file": "capturas/local/TC116-reactivado.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "1dc5d454877f454431d2309b42ed77b1b8f7b9bfaa354159731c272643866730"
+  },
+  {
+    "file": "capturas/local/TC116-suspendido.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "1025a084a4e9c47474e73d3b2159332f935e1e55c2fd34c5ff98d93a133b47dd"
+  },
+  {
+    "file": "capturas/local/TC117-rechazada.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "fdb9b65c1effc6815c7dd8e89c149e083338645aeb0996ca63d523d5302969a8"
+  },
+  {
+    "file": "capturas/local/TC118-aprobada.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "fdb9b65c1effc6815c7dd8e89c149e083338645aeb0996ca63d523d5302969a8"
+  },
+  {
+    "file": "capturas/local/TC118-suspendida.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "0a88108bc3cbc92fbe8b43d44ace739b7e4276f765d204c4fd5ca80b42189f21"
+  },
+  {
+    "file": "capturas/local/TC119-indicadores.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "96f2082a926e489e671aa64a5105f5e5df0886a97837937450d478db7d8f1c53"
+  },
+  {
+    "file": "capturas/local/TC120-clima.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "effd1c60dd6c3d0e59a44326099da84c5b68a251ee7c2b7586a640d7a5c9fde6"
+  },
+  {
+    "file": "capturas/local/TC121-fechas-invalidas.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "ad20d16405bec650c05881a826523c51d36cfc88abee6be94fb8c1bf5af91ed5"
+  },
+  {
+    "file": "capturas/local/TC121-imagen-publica.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "a4d90fd2ab6f399446e0b63ba0d9bdc3a35317f53d26cfaeb78f75d1f3097980"
+  },
+  {
+    "file": "capturas/local/TC121-publicada.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "d8376965640c2a80929ff2a52e4dbde51eb4a0d5ff4a5ef5f7bd596430bcb4e3"
+  },
+  {
+    "file": "capturas/local/TC122-aceptada.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "bcc0d9a3d4e53ba3ec511ead13dc47d37b914fccfa232612aead85f8e37946d7"
+  },
+  {
+    "file": "capturas/local/TC123-asistencia.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "81159c7f1b03ddbe908047ab972e4bd0bbce078c7d326061aa79446156c1084a"
+  },
+  {
+    "file": "capturas/local/TC123-emitido.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "4cc61c05211fc3b0e2616e380a8319067307053d301dd687b0e4036434e7df7e"
+  },
+  {
+    "file": "capturas/local/TC123-verificado.png",
+    "source": "Playwright local, no TestSprite",
+    "sha256": "a1b73b867dc594475f42400d058c3a5c18a515be30ebf2d34352599a28c352a8"
+  }
+]

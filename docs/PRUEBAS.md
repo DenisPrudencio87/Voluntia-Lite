@@ -1,5 +1,25 @@
 # Pruebas y evidencias
 
+## Auditoría vigente: fase 2.5
+
+Consultar [INFORME_AUDITORIA](evidencias/fase2.5/INFORME_AUDITORIA.md), [MATRIZ_CASOS_PRUEBA](evidencias/fase2.5/MATRIZ_CASOS_PRUEBA.csv), [MATRIZ_COBERTURA](evidencias/fase2.5/MATRIZ_COBERTURA.csv), [RESULTADOS_TESTSPRITE](evidencias/fase2.5/RESULTADOS_TESTSPRITE.md) y [EVIDENCIAS_POR_ROL](evidencias/fase2.5/EVIDENCIAS_POR_ROL.md).
+
+Esta auditoría no sobrescribe la matriz histórica. Los Pass históricos y nuevos son resultados del proveedor, no garantías automáticas de todos los objetivos. Se revisaron assertions, excepciones, credenciales sin revelar sus valores, grabaciones y persistencia.
+
+| Técnica | Resultado observado | Alcance |
+|---|---|---|
+| TestSprite fase 2.5 | 23 códigos: 10 Pass, 7 Failed, 6 Blocked | Seis tandas; ocho créditos consumidos, saldo 128.5; tres repeticiones deliberadas de objetivos históricos; sin repetir TC013 |
+| Playwright local | 23 objetivos consolidados aprobados | Cinco objetivos requirieron corregir el observador o completar desde el estado ya alcanzado; primeras ejecuciones conservadas |
+| Indicadores | Ocho valores UI/API coinciden con conteos independientes de filas | Base funcional propia, solo lectura; organización habilitada = aprobada y responsable activo |
+| Evidencia audiovisual | 36 vídeos originales recuperados y 29 capturas locales publicadas | Procedencias diferenciadas; TC103 nuevo sin código/vídeo recuperables |
+| Regresión de etiqueta | Once pruebas Angular existentes aprobadas; build exit0 | No se cuentan como once casos únicos nuevos; backend y responsive previos permanecen históricos |
+
+La matriz nueva tiene 59 filas de evidencia: trece casos históricos auditados, 23 TestSprite y 23 contrastes locales. La cobertura tiene 23 filas de objetivo; repetir mediante otra herramienta no añade una funcionalidad distinta. Resultados físicos y seguimientos se detallan en `evidencias/fase2.5/reportes/resumen.json`.
+
+Las operaciones mutantes se ejecutan en interfaz; SQL solo prepara fixtures aditivos o lee datos de contraste. Las negativas verifican rechazo y conservación; las sesiones locales exigen `auth/me`, username, rol y activo. No se restauraron fixtures mediante SQL para obtener aprobados. Solo se usó localhost:8517/base funcional, manteniendo 8000 separado. La preparación final `--local-final` evita los fixtures que el proveedor seleccionó incorrectamente por texto.
+
+La alerta de DNI posterior a cancelación se resolvió correlacionando IDs: el proveedor consultaba otra inscripción aún abierta. La cancelada denegó404 sin DNI. Los Failed/Blocked restantes incluyen límites del servicio, assertions incorrectas, falta de verificación y concurrencia entre pruebas; no se ocultan. Clima exitoso exige disponible true: el fallback no cuenta.
+
 ## Entornos
 Local: voluntia_lite, puerto 55432. Test: voluntia_lite_test, puerto 55433, volumen temporal.
 Pytest rechaza APP_ENV distinto de test, hosts remotos y bases sin sufijo _test antes de truncar.

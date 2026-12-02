@@ -16,3 +16,5 @@ testsprite_tests/
 test-results/
 playwright-report/
 **/*credentials*.json
+testsprite_tests/tmp/
+testsprite_tests/tmp/config.json

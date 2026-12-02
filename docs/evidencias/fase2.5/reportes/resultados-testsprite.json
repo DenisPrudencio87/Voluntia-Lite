@@ -1,0 +1,457 @@
+[
+  {
+    "code": "TC101",
+    "batch": "batch1",
+    "role": "administrador",
+    "title": "Acceso independiente administrador",
+    "provider_status": "PASSED",
+    "provider_error": "",
+    "expectations": [],
+    "asserts": [
+      "assert current_url, 'Page should have loaded with a URL'"
+    ],
+    "generic_url_assert": true,
+    "script": "scripts-redactados/nuevos/TC101_Acceso_independiente_administrador.py",
+    "audit_status": "No verificable",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC102",
+    "batch": "batch1",
+    "role": "organizacion",
+    "title": "Acceso independiente organización",
+    "provider_status": "BLOCKED",
+    "provider_error": "TEST BLOCKED\n\nLa identidad de la sesión se verificó inicialmente y el panel muestra “Iniciativa del Valle”, pero no quedó confirmada la repetición de ambas comprobaciones después de recargar la página.\n\nObservations:\n- La respuesta inicial de `/api/v1/auth/me` indicó `ts_organizacion`, rol `organizacion` y `activo true`.\n- El panel visible en `/panel/organizacion` muestra “Iniciativa del Valle”.\n- No se verificó una recarga seguida de una nueva comprobación de identidad.",
+    "expectations": [
+      {
+        "line": 80,
+        "expression": "expect(page).to_have_url(re.compile('/panel/organizacion'), timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC102_Acceso_independiente_organizacin.py",
+    "audit_status": "Bloqueado",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC103",
+    "batch": "batch1",
+    "role": "voluntario",
+    "title": "Acceso independiente voluntario",
+    "provider_status": "FAILED",
+    "provider_error": "Test execution failed or timed out",
+    "expectations": [],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": null,
+    "audit_status": "No verificable",
+    "classification": "Timeout del servicio; causa funcional no recuperable",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC104",
+    "batch": "batch1",
+    "role": "anonimo",
+    "title": "Rechazo de contraseña incorrecta",
+    "provider_status": "BLOCKED",
+    "provider_error": "TEST BLOCKED\n\nEl rechazo del inicio de sesión mostró “Usuario o contraseña incorrectos” y la consulta de identidad indicó que se requiere iniciar sesión. El código HTTP de la respuesta de /api/v1/auth/me no quedó visible, así que no se pudo confirmar el requisito específico de 401.\n\nObservations:\n- El formulario permaneció en la página de acceso tras el intento fallido.\n- El endpoint mostró {\"detail\":\"Inicie sesión para continuar\"}.\n- El estado HTTP de esa respuesta no fue visible.",
+    "expectations": [
+      {
+        "line": 78,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/form/button').nth(0)).to_be_visible(timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC104_Rechazo_de_contrasea_incorrecta.py",
+    "audit_status": "Bloqueado",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC105",
+    "batch": "batch1",
+    "role": "voluntario",
+    "title": "Paneles ajenos bloqueados",
+    "provider_status": "FAILED",
+    "provider_error": "TEST FAILURE\n\nLa identidad de la sesión se mantuvo como `ts_voluntario` con rol `voluntario` y estado activo. Los paneles de administración y organización no mostraron contenido privilegiado, y ambos endpoints protegidos mostraron rechazo por rol. No se pudo confirmar que las respuestas de los endpoints tuvieran exactamente el estado HTTP 403.\n\nObservations:\n- `/api/v1/auth/me` mostró `username: ts_voluntario`, `rol: voluntario` y `activo: true`.\n- Las rutas de los paneles ajenos redirigieron a `/acceso` sin mostrar contenido privilegiado.\n- Los endpoints de usuarios admin y resumen de organización mostraron mensajes de rechazo por rol, pero no se vio el código HTTP.",
+    "expectations": [
+      {
+        "line": 115,
+        "expression": "expect(page).to_have_url(re.compile('403'), timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC105_Paneles_ajenos_bloqueados.py",
+    "audit_status": "No verificable",
+    "classification": "Assertion incorrecta sobre URL y código HTTP no verificado",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC106",
+    "batch": "batch2",
+    "role": "nuevo",
+    "title": "Registro y acceso inmediato nueva cuenta",
+    "provider_status": "BLOCKED",
+    "provider_error": "TEST BLOCKED\n\nEl flujo de registro e inicio de sesión y la persistencia del panel se verificaron en la interfaz. No fue posible comprobar que el registro devolviera HTTP 202 ni que el inicio de sesión devolviera HTTP 200, porque esos códigos no se mostraron; por tanto, la verificación completa de la prueba queda pendiente.\n\nObservations:\n- El registro se envió mediante la interfaz y esta mostró una confirmación de solicitud recibida.\n- `/api/v1/auth/me` mostró el username nuevo y el rol voluntario, según el resultado registrado en la sesión.\n- Tras recargar, el panel seguía mostrando «Hola, Elena».\n\nLos códigos HTTP 202 y 200 no están verificados.",
+    "expectations": [
+      {
+        "line": 126,
+        "expression": "expect(page).to_have_url(re.compile('/panel/voluntario'), timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC106_Registro_y_acceso_inmediato_nueva_cuenta.py",
+    "audit_status": "Bloqueado",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC107",
+    "batch": "batch2",
+    "role": "voluntario",
+    "title": "Inscripción duplicada conserva estado",
+    "provider_status": "BLOCKED",
+    "provider_error": "TEST BLOCKED\n\nLa interfaz confirmó que ya existía una inscripción y, al volver al panel, “Auditoria25 duplicate” seguía en estado “pendiente” y aparecía una vez. No se pudo completar la verificación exacta solicitada: la página no muestra el código HTTP ni el ID de la inscripción para comparar con el original.\n\nObservations:\n- El intento de inscripción mostró un mensaje de registro existente; el código HTTP 409 no se pudo verificar en la interfaz.\n- En el panel se ve una fila “Auditoria25 duplicate” con estado “pendiente”.\n- El ID de esa inscripción no aparece en la tabla, por lo que no se pudo confirmar que sea el mismo ID que antes.",
+    "expectations": [
+      {
+        "line": 100,
+        "expression": "expect(page.locator('tbody').nth(0)).to_contain_text('Auditoria25 duplicate', timeout=15000)"
+      },
+      {
+        "line": 103,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/div/table/tbody/tr[13]/td[4]').nth(0)).to_have_text('pendiente', timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC107_Inscripcin_duplicada_conserva_estado.py",
+    "audit_status": "Bloqueado",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC108",
+    "batch": "batch2",
+    "role": "voluntario",
+    "title": "Cancelación de inscripción persistente",
+    "provider_status": "FAILED",
+    "provider_error": "Partial verification: The session identity was visibly confirmed as `ts_voluntario` with role `voluntario`. The exact “Auditoria25 cancel” enrollment changed from pending to cancelled and remained “cancelada” after a panel refresh. After attempting to enroll again, the activity page showed “El registro ya existe o incumple una restricción de datos”; returning to “Mi panel” showed the same exact enrollment still “cancelada.”\n\nThe HTTP 409 status and the enrollment’s JSON ID/number were not visible or verified, so the full assertion is unconfirmed.",
+    "expectations": [
+      {
+        "line": 108,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/div/table/tbody/tr[14]/td[4]').nth(0)).to_have_text('cancelada', timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC108_Cancelacin_de_inscripcin_persistente.py",
+    "audit_status": "No verificable",
+    "classification": "Verificación incompleta de HTTP e identificador",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC109",
+    "batch": "batch2",
+    "role": "voluntario",
+    "title": "Certificados propios y restricción de acceso",
+    "provider_status": "PASSED",
+    "provider_error": "",
+    "expectations": [],
+    "asserts": [
+      "assert current_url, 'Page should have loaded with a URL'"
+    ],
+    "generic_url_assert": true,
+    "script": "scripts-redactados/nuevos/TC109_Certificados_propios_y_restriccin_de_acceso.py",
+    "audit_status": "No verificable",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC110",
+    "batch": "batch3",
+    "role": "organizacion",
+    "title": "Revelación autorizada de DNI",
+    "provider_status": "PASSED",
+    "provider_error": "",
+    "expectations": [
+      {
+        "line": 106,
+        "expression": "expect(page.get_by_role('button', name='Consultar DNI completo').nth(0)).to_be_visible(timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC110_Revelacin_autorizada_de_DNI.py",
+    "audit_status": "No verificable",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC111",
+    "batch": "batch3",
+    "role": "organizacion",
+    "title": "Rechazo de inscripción persistente",
+    "provider_status": "PASSED",
+    "provider_error": "",
+    "expectations": [
+      {
+        "line": 120,
+        "expression": "expect(page.locator('[id=\"operations-Organización-applicant_profile_api_v1_organizacion_inscripciones__id__postulante_get\"]').nth(0)).to_contain_text('404', timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC111_Rechazo_de_inscripcin_persistente.py",
+    "audit_status": "No verificable",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC112",
+    "batch": "batch3",
+    "role": "organizacion",
+    "title": "Postulante de otra organización inaccesible",
+    "provider_status": "BLOCKED",
+    "provider_error": "TEST BLOCKED\n\nNo se pudo confirmar el resultado completo: las respuestas visibles no muestran el código HTTP y no hay evidencia visible para comprobar que la actividad y la inscripción ajenas permanecen sin cambios.\n\nObservations:\n- El GET de postulante mostró `Actividad no encontrada`.\n- El GET de DNI mostró `Actividad no encontrada` y no expuso datos personales.\n- No se mostró el código HTTP ni una comprobación visible de conservación de los registros.",
+    "expectations": [
+      {
+        "line": 91,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/form/input').nth(0)).to_contain_text('404', timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC112_Postulante_de_otra_organizacin_inaccesible.py",
+    "audit_status": "Bloqueado",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC113",
+    "batch": "batch3",
+    "role": "organizacion",
+    "title": "Gestión de actividad ajena denegada",
+    "provider_status": "BLOCKED",
+    "provider_error": "TEST BLOCKED\n\nLa comprobación quedó incompleta: la ruta gestora de la actividad ajena mostró «Actividad no encontrada» y la consulta GET en Swagger devolvió 404. No se envió el PUT porque solo estaba disponible un cuerpo de ejemplo y no se contaba con los datos originales del propietario para verificar o proteger su estado. Tampoco se pudo confirmar desde la cuenta propietaria que el título, las fechas y el estado permanecieran iguales.\n\nObservations:\n- La sesión se verificó como `ts_organizacion`, rol `organizacion`.\n- La ruta gestora de la actividad extranjera mostró «Actividad no encontrada»; GET mostró 404.\n- El formulario PUT estaba abierto, pero no se ejecutó; el estado del propietario no se comprobó.",
+    "expectations": [
+      {
+        "line": 134,
+        "expression": "expect(page.locator('[id=\"operations-Organización-org_detail_api_v1_organizacion_actividades__id__get\"]').nth(0)).to_contain_text('404', timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC113_Gestin_de_actividad_ajena_denegada.py",
+    "audit_status": "Bloqueado",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC114",
+    "batch": "batch3",
+    "role": "organizacion",
+    "title": "Retirada de ficha tras cierre del proceso",
+    "provider_status": "FAILED",
+    "provider_error": "TEST FAILURE\n\nLa actividad y la inscripción quedaron canceladas, pero el endpoint de DNI no devolvió 404: mostró una respuesta JSON con un dato de DNI. La ficha del postulante no se verificó.\n\nObservations:\n- El estado de la actividad permaneció «cancelada» después de recargar.\n- La inscripción asociada mostró el estado «cancelada».\n- El endpoint de DNI respondió con JSON que contiene un DNI; el valor se omite.",
+    "expectations": [
+      {
+        "line": 99,
+        "expression": "expect(page).to_have_url(re.compile('.*404.*'), timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC114_Retirada_de_ficha_tras_cierre_del_proceso.py",
+    "audit_status": "No verificable",
+    "classification": "Falso positivo por mezclar recursos de dos fixtures",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC115",
+    "batch": "batch4",
+    "role": "administrador",
+    "title": "Creación administrativa de voluntario",
+    "provider_status": "PASSED",
+    "provider_error": "",
+    "expectations": [
+      {
+        "line": 132,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/div/table/tbody/tr/td[3]').nth(0)).to_have_text('voluntario', timeout=15000)"
+      },
+      {
+        "line": 135,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/div/table/tbody/tr/td[4]').nth(0)).to_have_text('Activo', timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC115_Creacin_administrativa_de_voluntario.py",
+    "audit_status": "No verificable",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC116",
+    "batch": "batch4",
+    "role": "administrador",
+    "title": "Suspensión y reactivación de voluntario",
+    "provider_status": "PASSED",
+    "provider_error": "",
+    "expectations": [
+      {
+        "line": 183,
+        "expression": "expect(page).to_have_url(re.compile('/panel/voluntario'), timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC116_Suspensin_y_reactivacin_de_voluntario.py",
+    "audit_status": "No verificable",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC117",
+    "batch": "batch4",
+    "role": "administrador",
+    "title": "Rechazo de organización pendiente",
+    "provider_status": "FAILED",
+    "provider_error": "TEST FAILURE\n\nAuditoria reject_org, a cargo de a25_reject_org, pasó de pendiente a rechazada y el estado persistió en la fila después de recargar. Sin embargo, no se conservaron todos los estados de las demás organizaciones: a25_suspend_org aparece suspendida en lugar de aprobada. La vista GET y el código HTTP no pudieron verificarse desde la interfaz visible.\n\nObservations:\n- Tras recargar, Auditoria reject_org / a25_reject_org muestra «rechazada».\n- a25_suspend_org aparecía «aprobada» antes de la acción y aparece «suspendida» después.\n- No se expuso una vista GET ni un status HTTP verificable en la interfaz.",
+    "expectations": [
+      {
+        "line": 92,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/div/table/tbody/tr[10]/td[3]').nth(0)).to_have_text('rechazada', timeout=15000)"
+      },
+      {
+        "line": 97,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/div/table/tbody/tr[11]/td[3]').nth(0)).to_have_text('aprobada', timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC117_Rechazo_de_organizacin_pendiente.py",
+    "audit_status": "No verificable",
+    "classification": "Interferencia concurrente de otra prueba",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC118",
+    "batch": "batch4",
+    "role": "administrador",
+    "title": "Suspensión y reactivación de organización",
+    "provider_status": "PASSED",
+    "provider_error": "",
+    "expectations": [],
+    "asserts": [
+      "assert current_url is not None, 'Test completed successfully'"
+    ],
+    "generic_url_assert": true,
+    "script": "scripts-redactados/nuevos/TC118_Suspensin_y_reactivacin_de_organizacin.py",
+    "audit_status": "No verificable",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC120",
+    "batch": "batch5",
+    "role": "anonimo",
+    "title": "Open-Meteo exitoso en actividad exterior elegible",
+    "provider_status": "PASSED",
+    "provider_error": "",
+    "expectations": [
+      {
+        "line": 87,
+        "expression": "expect(page.get_by_role('link', name='Fuente: Open-Meteo').nth(0)).to_be_visible(timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC120_Open_Meteo_exitoso_en_actividad_exterior_elegible.py",
+    "audit_status": "No verificable",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC121",
+    "batch": "batch5",
+    "role": "organizacion",
+    "title": "Repetición rigurosa crear validar y publicar",
+    "provider_status": "FAILED",
+    "provider_error": "TEST FAILURE\n\nLa actividad sigue mostrando el título “Auditoria25 UI publish” y el estado “publicada” después de recargar, pero no se pudo confirmar que la imagen persistiera.\n\nObservations:\n- Tras la recarga, la página de gestión muestra el título “Auditoria25 UI publish” y el estado “publicada”.\n- La búsqueda en la página de gestión no encontró elementos de imagen.",
+    "expectations": [
+      {
+        "line": 138,
+        "expression": "expect(page).to_have_url(re.compile('/panel/organizacion/actividad/'), timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC121_Repeticin_rigurosa_crear_validar_y_publicar.py",
+    "audit_status": "No verificable",
+    "classification": "Supuesto incorrecto sobre dónde se renderiza la imagen",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC122",
+    "batch": "batch5",
+    "role": "organizacion",
+    "title": "Repetición rigurosa aceptación y cupos",
+    "provider_status": "PASSED",
+    "provider_error": "",
+    "expectations": [
+      {
+        "line": 97,
+        "expression": "expect(page.locator('xpath=/html/body/app-root/main/ng-component/section/div/table/tbody/tr/td[2]').nth(0)).to_have_text('aceptada', timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC122_Repeticin_rigurosa_aceptacin_y_cupos.py",
+    "audit_status": "No verificable",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC123",
+    "batch": "batch5",
+    "role": "organizacion",
+    "title": "Repetición completa asistencia certificado y verificación",
+    "provider_status": "PASSED",
+    "provider_error": "",
+    "expectations": [],
+    "asserts": [
+      "assert current_url, 'Page should have loaded with a URL'"
+    ],
+    "generic_url_assert": true,
+    "script": "scripts-redactados/nuevos/TC123_Repeticin_completa_asistencia_certificado_y_verificacin.py",
+    "audit_status": "No verificable",
+    "classification": "Cobertura parcial o limitación del servicio; ver assertions y grabación",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  },
+  {
+    "code": "TC119",
+    "batch": "batch6",
+    "role": "administrador",
+    "title": "Indicadores administrativos coherentes",
+    "provider_status": "FAILED",
+    "provider_error": "TEST FAILURE\n\nNo se pudo confirmar la coherencia de todos los indicadores administrativos. Las tarjetas coincidieron con la respuesta anterior de Admin Stats, pero el agregado de organizaciones indica 9 mientras que la lista completa devuelve 18; la página no muestra una regla que explique esa diferencia. Tras recargar, las tarjetas volvieron a mostrar los mismos valores y se ejecutó Admin Stats con HTTP 200, aunque no quedó verificable el cuerpo completo de esa repetición. No se infiere una comprobación SQL independiente.\n\nObservations:\n- Resumen y la respuesta anterior de Admin Stats: actividades 42, realizadas 4, certificados 4, inscripciones 34, organizaciones 9, participaciones 4, usuarios activos 32 y voluntarios 2.\n- Listas sin filtros: 32 usuarios, 18 organizaciones y 42 actividades.\n- Después de recargar se repitieron las tarjetas y se ejecutó Admin Stats con HTTP 200, pero el cuerpo completo no quedó visible para cotejar cada valor.",
+    "expectations": [
+      {
+        "line": 217,
+        "expression": "expect(page.get_by_role('table').nth(0)).to_contain_text('\"organizaciones\" : 18', timeout=15000)"
+      }
+    ],
+    "asserts": [],
+    "generic_url_assert": false,
+    "script": "scripts-redactados/nuevos/TC119_Indicadores_administrativos_coherentes.py",
+    "audit_status": "No verificable",
+    "classification": "Expectativa incorrecta sobre el agregado y ambigüedad de etiqueta",
+    "audit_scope": "Valoración del contrato completo por esta ejecución, no diagnóstico de fallo de la aplicación. El Failed/Pass bruto del proveedor se conserva; contraste local separado por el mismo código."
+  }
+]

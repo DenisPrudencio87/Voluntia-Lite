@@ -21,6 +21,23 @@ manifest = root/'.local/phase2-credentials.json'
 if manifest.exists():
     for account in json.loads(manifest.read_text())['accounts'].values():
         known.add(account['password'].encode())
+for manifest in (root/'.local/fase25').glob('fixtures*.json'):
+    data=json.loads(manifest.read_text(encoding='utf8'))
+    for group in ('accounts','users'):
+        for account in data.get(group,{}).values():
+            if account.get('password'):
+                known.add(account['password'].encode())
+    for group in ('register','admin_create'):
+        for key in ('password','dni'):
+            if data.get(group,{}).get(key):
+                known.add(data[group][key].encode())
+for config in (root/'testsprite_tests/tmp/config.json',root/'.local/testsprite-run1/tmp/config.json'):
+    if config.exists():
+        data=json.loads(config.read_text(encoding='utf8'))
+        for key in ('loginPassword','projectKey'):
+            value=data.get(key)
+            if isinstance(value,str) and len(value)>=12:
+                known.add(value.encode())
 objects = run('rev-list', '--objects', '--all').decode().splitlines()
 process = subprocess.Popen(git+['cat-file','--batch'], cwd=root, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 hits = []
