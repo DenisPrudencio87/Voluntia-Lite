@@ -1,5 +1,7 @@
 # Decisiones
 
+- Ajuste de presentación solicitado: interfaz con redacción de producto, sin etiquetas académicas ni referencias a datos ficticios. Se conservan salvaguardas y avisos necesarios sobre datos, aprobación y certificados; las restricciones operativas de local/test y la preparación de privacidad antes del despliegue siguen documentadas internamente.
+
 - Monolito modular, SQLAlchemy Core y SQL parametrizado para facilitar explicación.
 - Angular 21 LTS, compatible con Node 24 según https://v21.angular.dev/reference/versions. Versiones exactas y lockfiles.
 - Python 3.13.11 portátil local porque el launcher solo anuncia Python 3.12 inaccesible; no modificar instalaciones globales.

@@ -12,7 +12,9 @@ import { matchingPasswords } from './form-validators';
     <p class="eyebrow">SUMA TU TIEMPO Y TALENTO</p>
     <h1>Únete a Voluntia</h1>
     @if (!api.config().registro_habilitado) {
-      <p>El registro no está habilitado en este entorno. Contacta al administrador.</p>
+      <p>
+        El registro de nuevas cuentas no está disponible por el momento. Contacta al administrador.
+      </p>
     } @else {
       <div class="d-flex gap-2 my-4" role="group" aria-label="Tipo de cuenta">
         <button
@@ -54,7 +56,7 @@ import { matchingPasswords } from './form-validators';
           />
         </div>
         <div class="col-12">
-          <label for="reg-user" class="form-label">Username</label
+          <label for="reg-user" class="form-label">Nombre de usuario</label
           ><input
             id="reg-user"
             class="form-control"
@@ -99,10 +101,7 @@ import { matchingPasswords } from './form-validators';
               inputmode="numeric"
               maxlength="8"
               autocomplete="off"
-            /><small
-              >Exactamente ocho dígitos. En esta versión académica utiliza únicamente datos
-              ficticios.</small
-            >
+            /><small>Exactamente ocho dígitos.</small>
           </div>
           <div class="col-12">
             <label for="reg-description" class="form-label">Sobre ti (opcional)</label
@@ -170,8 +169,7 @@ import { matchingPasswords } from './form-validators';
         }
         @if (attempted && !valid()) {
           <p role="alert" class="text-danger">
-            Revisa los campos obligatorios, el formato del username y DNI, las contraseñas y el
-            aviso de privacidad.
+            {{ validationMessage() }}
           </p>
         }
         <div class="col-12">
@@ -198,7 +196,10 @@ export class RegistrationPage implements OnInit {
       apellidos: ['', [Validators.required, Validators.maxLength(100)]],
       username: ['', [Validators.required, Validators.pattern(/^[a-zA-Z0-9_]{4,40}$/)]],
       password: ['', [Validators.required, Validators.minLength(12), Validators.maxLength(128)]],
-      password_confirmation: ['', [Validators.required, Validators.minLength(12)]],
+      password_confirmation: [
+        '',
+        [Validators.required, Validators.minLength(12), Validators.maxLength(128)],
+      ],
       dni: [''],
       descripcion_personal: [''],
       acepta_privacidad: [false],
@@ -229,6 +230,19 @@ export class RegistrationPage implements OnInit {
         ? /^[0-9]{8}$/.test(v.dni) && v.acepta_privacidad
         : !!v.nombre_organizacion.trim() && !!v.descripcion_organizacion.trim())
     );
+  }
+  validationMessage() {
+    const v = this.form.getRawValue();
+    if (!v.nombre.trim() || !v.apellidos.trim()) return 'Completa tus nombres y apellidos.';
+    if (this.form.controls.username.invalid)
+      return 'El nombre de usuario debe tener entre 4 y 40 letras, números o guiones bajos.';
+    if (this.form.controls.password.invalid || this.form.controls.password_confirmation.invalid)
+      return 'Escribe y confirma una contraseña de entre 12 y 128 caracteres.';
+    if (this.form.hasError('passwordMismatch')) return 'Las contraseñas no coinciden.';
+    if (this.kind === 'organizacion')
+      return 'Completa el nombre y la descripción de la organización.';
+    if (!/^[0-9]{8}$/.test(v.dni)) return 'El DNI debe contener exactamente ocho dígitos.';
+    return 'Lee y acepta el aviso de privacidad para crear tu cuenta.';
   }
   submit() {
     this.attempted = true;
@@ -271,16 +285,17 @@ export class RegistrationPage implements OnInit {
   template: `<article class="panel registration-panel mx-auto">
     <p class="eyebrow">TUS DATOS, CON CLARIDAD</p>
     <h1>Aviso de privacidad</h1>
-    <p>Versión {{ api.config().version_privacidad }} · Entorno académico local y de pruebas.</p>
+    <p>Conoce cómo se utiliza y protege tu información al participar en Voluntia.</p>
     <p>
-      Utiliza exclusivamente datos ficticios. No registres datos personales reales de terceros. La
-      plataforma no verifica legalmente la identidad ni acredita las habilidades declaradas.
+      Registra únicamente información que te pertenezca y no compartas datos personales de terceros
+      sin su autorización. La plataforma no verifica legalmente la identidad ni acredita las
+      habilidades declaradas.
     </p>
     <h2 class="h4">Datos y finalidad</h2>
     <p>
-      Guardamos nombres, apellidos, username y contraseña protegida para gestionar la cuenta. El DNI
-      se cifra y su huella privada permite evitar registros repetidos; no se publica. La descripción
-      y hasta cinco habilidades son opcionales y ayudan a presentar tu postulación.
+      Guardamos nombres, apellidos, nombre de usuario y contraseña protegida para gestionar la
+      cuenta. El DNI se cifra y su huella privada permite evitar registros repetidos; no se publica.
+      La descripción y hasta cinco habilidades son opcionales y ayudan a presentar tu postulación.
     </p>
     <h2 class="h4">Quién puede consultar tu información</h2>
     <p>
@@ -298,20 +313,18 @@ export class RegistrationPage implements OnInit {
     </p>
     <h2 class="h4">Corrección y conservación</h2>
     <p>
-      Puedes editar descripción y habilidades, y cambiar nombres cada 60 días. Username y DNI
-      requieren un procedimiento excepcional: solicita al administrador la rectificación, explica el
-      error y acredita la titularidad por un canal privado acordado. El administrador debe revisar y
-      autorizar la corrección; no existe un acceso rutinario al DNI desde su panel.
+      Puedes editar tu descripción y habilidades, y cambiar tus nombres cada 60 días. Para corregir
+      tu nombre de usuario o DNI, contacta al administrador por un canal privado, explica el error y
+      acredita la titularidad de la cuenta. La solicitud requiere revisión y autorización; el panel
+      administrativo no ofrece acceso rutinario al DNI completo.
     </p>
     <p>
-      Se conservan registros de participación para mantener su coherencia. Antes de habilitar un
-      registro público real deben definirse responsable, contacto, fundamento de la recopilación del
-      DNI, política de conservación y procedimientos para ejercer derechos. Este aviso local no
-      sustituye esa política ni implica certificación legal.
+      Conservamos los registros de participación para mantener la coherencia de las inscripciones,
+      asistencias y certificados. Para consultas sobre el acceso, la corrección o el tratamiento de
+      tus datos, contacta al administrador por el canal de atención acordado. No envíes tu DNI ni
+      contraseñas mediante publicaciones o mensajes públicos.
     </p>
     <a routerLink="/registro">Volver al registro</a>
   </article>`,
 })
-export class PrivacyPage {
-  api = inject(Api);
-}
+export class PrivacyPage {}

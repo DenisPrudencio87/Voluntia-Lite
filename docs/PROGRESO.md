@@ -1,5 +1,13 @@
 # Progreso
 
+## Corrección de mensajes y presentación del frontend
+- Rama fix/redaccion-y-validaciones, partiendo de fase 1.5; se conservó la edición previa del usuario en el texto del DNI del registro.
+- Se retiraron etiquetas de datos ficticios y referencias académicas de los formularios, administración, aviso de privacidad y certificado. Se mantienen las explicaciones de acceso a datos, autorización, identidad/habilidades no verificadas y límites del certificado. La redacción de producto no habilita registro remoto ni sustituye la revisión de privacidad pendiente antes de publicar.
+- Se corrigieron mensajes de validación que pedían DNI/consentimiento de voluntario al registrar una organización o mezclaban error de contraseña con DNI. Confirmación de contraseña del registro limitada también a 128 caracteres; terminología visible unificada como nombre de usuario.
+- No se detectaron errores de compilación ni de TypeScript en tsconfig.app.json/tsconfig.spec.json; no se cambiaron opciones para ocultar diagnósticos. Compilación production correcta; persiste la advertencia conocida de 13.56 kB sobre el presupuesto orientativo inicial.
+- Pruebas Angular: 11 aprobadas, incluidas dos regresiones de mensajes por tipo de cuenta. Comprobación TypeScript sin emisión para aplicación y pruebas: exit 0. Los resultados backend de la fase 1.5 son históricos; no se atribuye una nueva ejecución en este cambio de frontend.
+- Verificación visual no realizada; se verifica entrega por HTTP de la compilación y se mantienen los límites de revisión de navegador ya registrados.
+
 ## Fase 1.5 — implementada y verificada con herramientas disponibles
 - Rama creada desde d7b7087: feat/fortalecimiento-voluntarios, conservando todo el historial.
 - Alcance expresamente ampliado: diez tablas, registro de voluntarios/organizaciones, perfiles, habilidades y URL de imágenes. AGENTS/ProductSpec/decisiones actualizados; sin despliegue ni TestSprite.
