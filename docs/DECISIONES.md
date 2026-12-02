@@ -27,3 +27,11 @@
 - Registro limitado a 10 solicitudes/IP/hora por proceso en memoria; no se incorpora Redis. Para remoto se debe definir protección acorde al despliegue antes de habilitarlo.
 - Para reducir enumeración directa de DNI, registro público de voluntarios responde 202 y el mismo mensaje para alta válida o duplicidad, con savepoint para deshacer el intento completo. El frontend ofrece continuar en acceso o solicitar ayuda sin afirmar que se creó una cuenta duplicada. La creación administrativa mantiene errores comprensibles privados.
 - Dependencias de conexión FastAPI con scope=function: commit/rollback ocurre antes de enviar respuesta. Se corrigió tras un fallo real de registro seguido de login inmediato que no aparecía con TestClient.
+
+
+## Validación final (fase 2)
+- Python convencional 3.13.15 validado en venv; setup prefiere py -3.13 y conserva el portátil únicamente como alternativa cuando el launcher no es accesible. CI alineada a 3.13.15; workflow preparado pero todavía no ejecutado en GitHub.
+- Puerto funcional 8517 con proceso y registro independientes de local 8000; no se cambian sus claves ni se truncan datos funcionales. Fixtures ts_ exclusivamente sintéticos, manifiesto ignorado y preparación idempotente.
+- Playwright local/Chrome headless para la matriz 360×800, 768×1024 y 1440×900; el host de navegador conectado no estaba disponible. No se atribuye observación humana.
+- TestSprite autorizado expresamente para túnel y datos de testing tras rechazo inicial de auto-review. Se conservan reportes originales privados y matriz pública sin contraseñas, códigos ni enlaces de sesión. Plan de 29 casos depurado a trece por duplicados y rutas incorrectas; no se relaja CSRF ni rate limit.
+- Las diez alertas moderadas restantes pertenecen al árbol de desarrollo, con cero alertas de producción observadas. No hay parche publicado dentro de glob 13/minimatch 10; las correcciones actuales requieren versiones mayores de esas dependencias. CLI 21.2.31 es la última del rango 21.2 consultado; no forzar Angular 22 ni overrides incompatibles para silenciar npm audit.

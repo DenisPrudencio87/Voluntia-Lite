@@ -1,0 +1,436 @@
+[
+  {
+    "code": "PY001",
+    "module": "backend.tests.test_phase15",
+    "test": "test_registration_and_encryption",
+    "seconds": 1.32,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY002",
+    "module": "backend.tests.test_phase15",
+    "test": "test_dni_format_and_no_echo[short]",
+    "seconds": 0.759,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY003",
+    "module": "backend.tests.test_phase15",
+    "test": "test_dni_format_and_no_echo[long]",
+    "seconds": 0.945,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY004",
+    "module": "backend.tests.test_phase15",
+    "test": "test_dni_format_and_no_echo[letters]",
+    "seconds": 0.928,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY005",
+    "module": "backend.tests.test_phase15",
+    "test": "test_dni_format_and_no_echo[non-ascii]",
+    "seconds": 0.583,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY006",
+    "module": "backend.tests.test_phase15",
+    "test": "test_registration_validation[short-username]",
+    "seconds": 0.594,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY007",
+    "module": "backend.tests.test_phase15",
+    "test": "test_registration_validation[short-password]",
+    "seconds": 0.646,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY008",
+    "module": "backend.tests.test_phase15",
+    "test": "test_registration_validation[mismatch]",
+    "seconds": 0.641,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY009",
+    "module": "backend.tests.test_phase15",
+    "test": "test_registration_validation[no-consent]",
+    "seconds": 0.582,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY010",
+    "module": "backend.tests.test_phase15",
+    "test": "test_registration_validation[admin-overpost]",
+    "seconds": 0.607,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY011",
+    "module": "backend.tests.test_phase15",
+    "test": "test_registration_validation[id-overpost]",
+    "seconds": 0.63,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY012",
+    "module": "backend.tests.test_phase15",
+    "test": "test_duplicate_identity_generic_and_atomic",
+    "seconds": 1.002,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY013",
+    "module": "backend.tests.test_phase15",
+    "test": "test_registration_concurrent_duplicate",
+    "seconds": 0.89,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY014",
+    "module": "backend.tests.test_phase15",
+    "test": "test_organization_pending_and_public_switch",
+    "seconds": 0.949,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY015",
+    "module": "backend.tests.test_phase15",
+    "test": "test_registration_limit",
+    "seconds": 0.67,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY016",
+    "module": "backend.tests.test_phase15",
+    "test": "test_skills_registration[five]",
+    "seconds": 0.773,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY017",
+    "module": "backend.tests.test_phase15",
+    "test": "test_skills_registration[six]",
+    "seconds": 0.605,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY018",
+    "module": "backend.tests.test_phase15",
+    "test": "test_skills_registration[duplicate]",
+    "seconds": 0.707,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY019",
+    "module": "backend.tests.test_phase15",
+    "test": "test_skills_registration[missing]",
+    "seconds": 0.617,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY020",
+    "module": "backend.tests.test_phase15",
+    "test": "test_profile_cooldown_with_controlled_clock",
+    "seconds": 0.886,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY021",
+    "module": "backend.tests.test_phase15",
+    "test": "test_concurrent_profile_updates_serialized",
+    "seconds": 1.0,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY022",
+    "module": "backend.tests.test_phase15",
+    "test": "test_identity_not_directly_editable[dni-<lambda>]",
+    "seconds": 0.76,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY023",
+    "module": "backend.tests.test_phase15",
+    "test": "test_identity_not_directly_editable[username-<lambda>]",
+    "seconds": 0.798,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY024",
+    "module": "backend.tests.test_phase15",
+    "test": "test_identity_not_directly_editable[fecha_ultimo_cambio_nombre-<lambda>]",
+    "seconds": 0.843,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY025",
+    "module": "backend.tests.test_phase15",
+    "test": "test_legacy_completion_and_admin_privacy",
+    "seconds": 1.21,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY026",
+    "module": "backend.tests.test_phase15",
+    "test": "test_applicant_authorization_dni_and_certificates",
+    "seconds": 1.613,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY027",
+    "module": "backend.tests.test_phase15",
+    "test": "test_applicant_access_retracted[rechazada-publicada-False]",
+    "seconds": 0.969,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY028",
+    "module": "backend.tests.test_phase15",
+    "test": "test_applicant_access_retracted[cancelada-publicada-False]",
+    "seconds": 0.998,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY029",
+    "module": "backend.tests.test_phase15",
+    "test": "test_applicant_access_retracted[aceptada-finalizada-False]",
+    "seconds": 0.963,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY030",
+    "module": "backend.tests.test_phase15",
+    "test": "test_applicant_access_retracted[pendiente-cancelada-False]",
+    "seconds": 1.09,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY031",
+    "module": "backend.tests.test_phase15",
+    "test": "test_applicant_access_retracted[aceptada-publicada-True]",
+    "seconds": 1.121,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY032",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[http://images.unsplash.com/photo]",
+    "seconds": 0.953,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY033",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[javascript:alert(1)]",
+    "seconds": 0.909,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY034",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[data:image/png;base64,AA]",
+    "seconds": 0.724,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY035",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[file:///x]",
+    "seconds": 0.852,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY036",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[https://localhost/x]",
+    "seconds": 0.966,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY037",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[https://127.0.0.1/x]",
+    "seconds": 0.806,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY038",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[https://192.168.1.2/x]",
+    "seconds": 0.764,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY039",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[https://[::1]/x]",
+    "seconds": 0.823,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY040",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[https://user:password@images.unsplash.com/x]",
+    "seconds": 0.796,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY041",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[https://images.unsplash.com.evil.example/x]",
+    "seconds": 0.783,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY042",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[https://evil.example/x]",
+    "seconds": 0.852,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY043",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[https://images.unsplash.com:444/x]",
+    "seconds": 0.704,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY044",
+    "module": "backend.tests.test_phase15",
+    "test": "test_unsafe_image_url[https://images.unsplash.com\\\\@evil.example/x]",
+    "seconds": 0.742,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY045",
+    "module": "backend.tests.test_phase15",
+    "test": "test_valid_image_and_dates",
+    "seconds": 0.885,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY046",
+    "module": "backend.tests.test_phase15",
+    "test": "test_migration_preserves_existing_data",
+    "seconds": 0.888,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY047",
+    "module": "backend.tests.test_rules",
+    "test": "test_auth_csrf_roles_suspension",
+    "seconds": 0.855,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY048",
+    "module": "backend.tests.test_rules",
+    "test": "test_login_wrong_password_rate_limit",
+    "seconds": 2.307,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY049",
+    "module": "backend.tests.test_rules",
+    "test": "test_duplicate_cancel_persistence",
+    "seconds": 0.913,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY050",
+    "module": "backend.tests.test_rules",
+    "test": "test_foreign_resources_and_overposting",
+    "seconds": 1.581,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY051",
+    "module": "backend.tests.test_rules",
+    "test": "test_last_seat_concurrent",
+    "seconds": 0.751,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY052",
+    "module": "backend.tests.test_rules",
+    "test": "test_attendance_finish_certificates",
+    "seconds": 1.723,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY053",
+    "module": "backend.tests.test_rules",
+    "test": "test_cancel_activity_and_org_suspension",
+    "seconds": 1.078,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY054",
+    "module": "backend.tests.test_rules",
+    "test": "test_weather_provider[ok]",
+    "seconds": 0.632,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY055",
+    "module": "backend.tests.test_rules",
+    "test": "test_weather_provider[timeout]",
+    "seconds": 0.667,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY056",
+    "module": "backend.tests.test_rules",
+    "test": "test_weather_provider[invalid]",
+    "seconds": 0.64,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY057",
+    "module": "backend.tests.test_rules",
+    "test": "test_weather_provider[status]",
+    "seconds": 0.605,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY058",
+    "module": "backend.tests.test_rules",
+    "test": "test_readiness_and_schema",
+    "seconds": 0.655,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY059",
+    "module": "backend.tests.test_rules",
+    "test": "test_admin_provisioning_and_filters",
+    "seconds": 1.557,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY060",
+    "module": "backend.tests.test_rules",
+    "test": "test_draft_publish_immutable_and_profile",
+    "seconds": 1.09,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY061",
+    "module": "backend.tests.test_rules",
+    "test": "test_inactive_owner_hidden_and_no_seat",
+    "seconds": 1.15,
+    "status": "Aprobado"
+  },
+  {
+    "code": "PY062",
+    "module": "backend.tests.test_rules",
+    "test": "test_absent_no_certificate_and_pending_rejected",
+    "seconds": 1.346,
+    "status": "Aprobado"
+  }
+]

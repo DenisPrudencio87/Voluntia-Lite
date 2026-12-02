@@ -1,0 +1,106 @@
+[
+  {
+    "code": "TC001",
+    "title": "Acceso de los tres roles y navegación",
+    "initial": "Aprobado",
+    "status": "Aprobado",
+    "classification": "Ninguno observado",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  },
+  {
+    "code": "TC002",
+    "title": "Registro válido de voluntario",
+    "initial": "Aprobado",
+    "status": "Aprobado",
+    "classification": "Ninguno observado",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  },
+  {
+    "code": "TC003",
+    "title": "Validación de registro",
+    "initial": "Aprobado",
+    "status": "Aprobado",
+    "classification": "Ninguno observado",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  },
+  {
+    "code": "TC004",
+    "title": "Registro de organización pendiente",
+    "initial": "Aprobado",
+    "status": "Aprobado",
+    "classification": "Ninguno observado",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  },
+  {
+    "code": "TC005",
+    "title": "Aprobación por administrador",
+    "initial": "Aprobado",
+    "status": "Aprobado",
+    "classification": "Ninguno observado",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  },
+  {
+    "code": "TC006",
+    "title": "Crear actividad con imagen, validar fechas y publicar",
+    "initial": "Aprobado",
+    "status": "Aprobado",
+    "classification": "Ninguno observado",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  },
+  {
+    "code": "TC007",
+    "title": "Filtros e imágenes del catálogo",
+    "initial": "Aprobado",
+    "status": "Aprobado",
+    "classification": "Ninguno observado",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  },
+  {
+    "code": "TC008",
+    "title": "Perfil, cinco habilidades y plazo de nombres",
+    "initial": "Aprobado",
+    "status": "Aprobado",
+    "classification": "Ninguno observado",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  },
+  {
+    "code": "TC009",
+    "title": "Nueva inscripción",
+    "initial": "Aprobado",
+    "status": "Aprobado",
+    "classification": "Ninguno observado",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  },
+  {
+    "code": "TC010",
+    "title": "Ficha de postulante y experiencia transversal",
+    "initial": "Bloqueado",
+    "status": "Aprobado",
+    "classification": "Límite de accesos por IP: bloqueo de orquestación; aplicación conserva protección",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  },
+  {
+    "code": "TC011",
+    "title": "Aceptar solicitud pendiente",
+    "initial": "Aprobado",
+    "status": "Aprobado",
+    "classification": "Ninguno observado",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  },
+  {
+    "code": "TC012",
+    "title": "Asistencia, finalización, emisión y verificación",
+    "initial": "Aprobado",
+    "status": "Aprobado",
+    "classification": "Ninguno observado",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  },
+  {
+    "code": "TC013",
+    "title": "Responsive de formularios y paneles",
+    "initial": "Bloqueado",
+    "status": "Bloqueado",
+    "classification": "Viewport fijo 1280×720 del servicio; responsive resuelto separadamente con Chrome local",
+    "source": "Informe original de TestSprite; sin enlaces privados ni código con credenciales"
+  }
+]

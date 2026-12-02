@@ -15,6 +15,7 @@ if os.environ.get('APP_ENV') != 'test' or url.database != 'voluntia_lite_functio
 parser = argparse.ArgumentParser()
 parser.add_argument('--prepare', action='store_true')
 parser.add_argument('--migrate', action='store_true')
+parser.add_argument('--port', type=int, default=8517)
 args = parser.parse_args()
 if args.prepare or args.migrate:
     from alembic.config import Config
@@ -24,5 +25,8 @@ if args.prepare or args.migrate:
         from seed_demo import seed
         seed()
 else:
+    if not 1024 <= args.port <= 65535:
+        raise SystemExit('Puerto permitido: 1024 a 65535')
+    os.environ['PUBLIC_BASE_URL'] = f'http://localhost:{args.port}'
     import uvicorn
-    uvicorn.run('app.main:app', host='127.0.0.1', port=8002, proxy_headers=False)
+    uvicorn.run('app.main:app', host='127.0.0.1', port=args.port, proxy_headers=False)

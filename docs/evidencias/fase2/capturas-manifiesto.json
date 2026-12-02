@@ -1,0 +1,182 @@
+[
+  {
+    "file": "acceso-1440.png",
+    "sha256": "db4a74ca195d33aa7ae9f891ca6d814ed71fbd9a20c1190d04049f52a5a1a90e"
+  },
+  {
+    "file": "acceso-360.png",
+    "sha256": "ab56ff5f0d227e5a5be5a6c9fca4696e8662fda2aaec09d38df5f974d701ee31"
+  },
+  {
+    "file": "acceso-768.png",
+    "sha256": "24e7da1510ef6419a769e5b3732220f6ca28484d68b1d27e92f452b14b6466b9"
+  },
+  {
+    "file": "administracion-1440.png",
+    "sha256": "5b812a2b488bebb5ce946274684bda872da1d641e9c038210468be19afd07121"
+  },
+  {
+    "file": "administracion-360.png",
+    "sha256": "b3af6643b0326ad5eb8a70ce006179cf3151111143cc99b66c78c20453d8f2cb"
+  },
+  {
+    "file": "administracion-768.png",
+    "sha256": "d213dc352aca59a8d53fd1ece4babf36920760941b0b3be3d15f2ac1dfba69f2"
+  },
+  {
+    "file": "catalogo-1440.png",
+    "sha256": "10018bd8956f72d1b21533dcd6c97d545a75ded91ee862f22ad2e7a9fcf0c316"
+  },
+  {
+    "file": "catalogo-360.png",
+    "sha256": "0b8162481d4ed09d2d013c033e56fc444afdef09966b158e43fb4837bfeb484d"
+  },
+  {
+    "file": "catalogo-768.png",
+    "sha256": "abd3cf5c384adffe5b7edc3d2961e2df39f1a7692b608e516a2c3571a457fc91"
+  },
+  {
+    "file": "certificado-1440.png",
+    "sha256": "fb2bba891ee484443821b8948b252bf3e4d759295907cb529ee94e6e9b6b6c13"
+  },
+  {
+    "file": "certificado-360.png",
+    "sha256": "51ff55b202f2a9208f38bb9b289dfd4bc8b2a404c7db6c5220506b0d21048735"
+  },
+  {
+    "file": "certificado-768.png",
+    "sha256": "2099d372cfc131b0c74bf32258477a7d5ca753c36fbc61afa17eaf91b0c5cf56"
+  },
+  {
+    "file": "detalle-1440.png",
+    "sha256": "125f4121e0a75ac4593b5fa0e50f2ae2999f5a75fd48cbe4b632dfe4beb51cba"
+  },
+  {
+    "file": "detalle-360.png",
+    "sha256": "5306ec750cd14f3caff03d90845338149dacca8343cc28a6a5d96e5f84f6b065"
+  },
+  {
+    "file": "detalle-768.png",
+    "sha256": "8e02202b2ca40946ce0c7216f497f16499b2bda08ba31e3f51eef316f37d7fca"
+  },
+  {
+    "file": "inicio-1440.png",
+    "sha256": "a1912bf1a49b2d5579e025d3eacfaba1da0b96d944b120833ab9def73c11d6c2"
+  },
+  {
+    "file": "inicio-360.png",
+    "sha256": "a708c2b17d3d1f81fe2974c79258a401afc758e788db1988d3ab0b85799353f7"
+  },
+  {
+    "file": "inicio-768.png",
+    "sha256": "a603b0e870c4114d5db922b9ab20ee80f6fb9f4b828c05e473917aeb1c4acc8d"
+  },
+  {
+    "file": "inscripciones-1440.png",
+    "sha256": "6186b94db6d87c7a454ed1cb588a3cf8cd13795aeeef4c0fd73f690c17836abd"
+  },
+  {
+    "file": "inscripciones-360.png",
+    "sha256": "2eda083a2830d25e14932284a0c23f380ab92a85798c19ba567106599d5b7899"
+  },
+  {
+    "file": "inscripciones-768.png",
+    "sha256": "18afb9d095daa3512ee06b84c48b1ee89d0d180510726a5dda16b055e53d2cd8"
+  },
+  {
+    "file": "nueva-actividad-1440.png",
+    "sha256": "9b54dc2cbbafd5158ab369bae549109f3aebaca8224747fa84be7e00b1df052f"
+  },
+  {
+    "file": "nueva-actividad-360.png",
+    "sha256": "05bd29f210f05dd530fc7dcd554c8cceaab934181701868c7c87311a7760dc0f"
+  },
+  {
+    "file": "nueva-actividad-768.png",
+    "sha256": "227cd167caffdf8d893eafa9b31dd1c8b0b8f1ec20fef5d880720f99529f7667"
+  },
+  {
+    "file": "panel-organizacion-1440.png",
+    "sha256": "a8670159d4cb5a9bf042e754faa06e7544b4b6c92a782bcccc3a014f46f143e6"
+  },
+  {
+    "file": "panel-organizacion-360.png",
+    "sha256": "774e40f0b2a9a71fce737dd5e25ec3f90271df01ec119df3a67a58192c155f6b"
+  },
+  {
+    "file": "panel-organizacion-768.png",
+    "sha256": "1cb8f7a27dcccaca897fad9f24cb59418296bfdb71279b5a2c12982df6214806"
+  },
+  {
+    "file": "panel-voluntario-1440.png",
+    "sha256": "a9bdadbbeed0f9a5be5a9b7aaee7e705ddbf331c7752fbf8fbf4e532b380b64e"
+  },
+  {
+    "file": "panel-voluntario-360.png",
+    "sha256": "8316ca004dd7a629baa008f424400226e76ddfc8359da25471ab80f3d9523008"
+  },
+  {
+    "file": "panel-voluntario-768.png",
+    "sha256": "a4663e34e1c02f7b7e7afce734f2574f20c8c8a75b858a2ee6eeb09b51d58950"
+  },
+  {
+    "file": "perfil-1440.png",
+    "sha256": "7ddf61a3811ce06f132363ad965bd6544f73a1859d235dc620fceb3ba9cc838b"
+  },
+  {
+    "file": "perfil-360.png",
+    "sha256": "cb5c5abd681831ea4591c122550f701d732c2fcdee77086030583e39852d02a8"
+  },
+  {
+    "file": "perfil-768.png",
+    "sha256": "6d97344b33cf43431ccbd330c1c9581c3e53ad8683f33bf005af98f3c37b3987"
+  },
+  {
+    "file": "postulante-1440.png",
+    "sha256": "0903ad526b9841021985fa7fcd4767d4d2430d7ad8f41cb81b8354ddca1d7c11"
+  },
+  {
+    "file": "postulante-360.png",
+    "sha256": "b4c3f4078ea5073c9e9e7c635ca18d0481dcf4ea909952bdcfefeb1e9d102c50"
+  },
+  {
+    "file": "postulante-768.png",
+    "sha256": "66eeb3c2c700db2d3c76c079a82d47b6e3c8dc3f4839a24cefa5a66952e25b9a"
+  },
+  {
+    "file": "registro-organizacion-1440.png",
+    "sha256": "1a8ddd704db9cef3cb99f1677375dead79d9cb5237e43c1578dbf78fac6eecba"
+  },
+  {
+    "file": "registro-organizacion-360.png",
+    "sha256": "638987160297f7f088e3fa4fdeb9b9c62d78bf536ec4fb636ee1ecdb820d4e96"
+  },
+  {
+    "file": "registro-organizacion-768.png",
+    "sha256": "a43abf9caa54654d879641c2cbbe3a13638b2ce77245cbced3dba80f3018fecb"
+  },
+  {
+    "file": "registro-voluntario-1440.png",
+    "sha256": "a5306d800896b7a54424e3355810ac5b1117471b21ca1120d9c3b4e332565c7f"
+  },
+  {
+    "file": "registro-voluntario-360.png",
+    "sha256": "99508ad8edea0d3ffb928c3659e968ffc050e713b7ce0ec32c04a6497333c7ad"
+  },
+  {
+    "file": "registro-voluntario-768.png",
+    "sha256": "1770f680bf609dd539bfdb1bea818ba9438ffb1beb60e54424e11b2a6d03179f"
+  },
+  {
+    "file": "verificacion-1440.png",
+    "sha256": "848769017ce52e987d017e5f002f6cfe17e68a37aeeda7870342c68324fccb5d"
+  },
+  {
+    "file": "verificacion-360.png",
+    "sha256": "60b36f875897f67150f6a3bce2e28925d5595f0c2e3f481ae3bb37e2434d00a0"
+  },
+  {
+    "file": "verificacion-768.png",
+    "sha256": "37dfa122af62396ae85e5c269b06c41b3347d73fbee99844fce292360ea4c5ea"
+  }
+]

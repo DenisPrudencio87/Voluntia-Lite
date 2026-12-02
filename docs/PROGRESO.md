@@ -1,5 +1,17 @@
 # Progreso
 
+## Fase 2 — validación final
+- Rama feat/validacion-final desde 4dfd032. Tres bases propias verificadas en 0002, diez tablas y tres funciones SQL; PostgreSQL 17.9. Sin reset ni migración al arrancar.
+- Python convencional 3.13.15 comprobado mediante launcher en el contexto del usuario y venv propio. Batería completa: 62 Pytest y 11 Angular aprobadas; compilación production correcta, aviso inicial de 13.56 kB conservado.
+- Instancia funcional aislada en localhost:8517, cuentas y claves exclusivas; fixtures añadidos sin borrar datos existentes.
+- TestSprite autorizado explícitamente para túnel y datos sintéticos tras rechazo inicial de revisión automática. Plan original de 29 casos revisado a 13: primera tanda 11 aprobados y 2 bloqueados; repetición dirigida de TC010 tras límite de accesos aprobada. Consolidado: 12 aprobados, 0 fallidos y 1 bloqueado por viewport fijo del servicio; 14 ejecuciones para 13 casos únicos. Créditos observados: 142.5 → 136.5, seis consumidos, sin pagos.
+- Responsive completado con Chrome headless y Playwright local: quince pantallas en 360×800, 768×1024 y 1440×900; 45 observaciones finales sin overflow global, imágenes rotas, controles recortados ni errores inesperados de JS/HTTP/consola. Se conserva tanda inicial y final sin contar repeticiones como casos nuevos. Tablas móviles con scroll interno. Sin observación humana atribuida.
+- Seis comprobaciones de navegador aprobadas (teclado, registro vacío, nombres, cinco habilidades, fechas e imágenes). Los fallos iniciales de automatización se corrigieron ajustando texto/selectores, sincronización y ruta real del fallback; la segunda existencia de certificado exigió una espera no ambigua. No se identificó un defecto crítico nuevo de aplicación ni se relajaron controles correctos.
+- Smoke HTTP real actualizado a 8517: 36 comprobaciones aprobadas, incluido registro seguido de acceso inmediato; datos añadidos exclusivamente al entorno funcional.
+- Historial inicial: ocho commits/169 blobs, 17 valores privados conocidos comprobados, cero coincidencias; árbol de trabajo revisado también sin hallazgos. Auditoría npm: diez moderadas en desarrollo y cero de producción; sin parche compatible dentro de los rangos actuales, sin force. pip check sin conflictos.
+- Evidencia pública: docs/evidencias/fase2 (matriz de 137 filas separada por técnica, resultados redactados, cinco capturas públicas y manifiesto de 45 originales privados). TestSprite crudo, credenciales y capturas privadas excluidos de Git. CI alineada a Python 3.13.15; no ejecutada en GitHub. ER/readiness coinciden en diez tablas y 0002.
+- Arranque, parada, reinicio y readiness de la instancia funcional comprobados. Al cerrar: 8517 detenido, túneles de ejecución TestSprite cerrados y servidor local original 8000 conservado con readiness 200. PostgreSQL y todos sus datos conservados. Sintaxis de scripts PowerShell/Python correcta y preparación de fixtures repetida sin sobrescribir.
+
 ## Corrección de mensajes y presentación del frontend
 - Rama fix/redaccion-y-validaciones, partiendo de fase 1.5; se conservó la edición previa del usuario en el texto del DNI del registro.
 - Se retiraron etiquetas de datos ficticios y referencias académicas de los formularios, administración, aviso de privacidad y certificado. Se mantienen las explicaciones de acceso a datos, autorización, identidad/habilidades no verificadas y límites del certificado. La redacción de producto no habilita registro remoto ni sustituye la revisión de privacidad pendiente antes de publicar.

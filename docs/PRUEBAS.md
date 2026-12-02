@@ -25,11 +25,11 @@ Datos ficticios. No se reutilizan resultados de Voluntia anterior.
 Angular: security.spec.ts comprueba cabecera CSRF y rutas relativas, guard por rol y formulario vacío sin solicitud.
 Resultados obtenidos y correcciones se registran en PROGRESO.md al finalizar cada ejecución.
 
-## Aceptación visual pendiente
+## Aceptación visual: registro histórico anterior a fase 2
 Recorrer inicio, catálogo, detalle, acceso, paneles, gestor y certificado a 360/768/1366 px. Comprobar navegación por teclado, labels, mensajes, menús y tablas con desplazamiento interno sin overflow general.
 La herramienta CUA se detuvo al no poder identificar la URL actual de Chrome. No se afirma haber validado responsive visualmente ni haber tomado capturas de la aplicación.
 
-## TestSprite
+## TestSprite: preparación histórica anterior a fase 2
 No hay herramientas MCP TestSprite expuestas en esta sesión. No ejecutado; sin reportes inventados ni instalación de servicios externos.
 ProductSpec listo en docs/PRODUCTSPEC.md. La tercera base `voluntia_lite_functional_test` utiliza puerto 55434 y volumen propio, separado de la demo y de Pytest. `.local/functional.env` y `.local/demo-credentials-test.json` son privados. Pytest solo admite exactamente `voluntia_lite_test`, para evitar truncar los datos funcionales.
 
@@ -39,7 +39,7 @@ docker --config .local/docker compose --profile functional up -d functional-db -
 .venv/Scripts/python.exe scripts/functional.py --prepare
 .venv/Scripts/python.exe scripts/functional.py
 ```
-En esta computadora sustituir `.venv/Scripts/python.exe` por `.local/tools/python/python.exe`. El servidor funcional escucha en http://localhost:8002 y se detiene con Ctrl+C. Preparación migra y siembra solo una base vacía; repetir el seed se rechaza. No se deja servidor escuchando hasta conectar TestSprite. No autorizar un túnel sin verificar aplicación/base de destino. Al conectar, entregar cuentas por mecanismo privado admitido y guardar resultados reales y capturas anonimizadas.
+En la fase inicial se usó el runtime portátil y el puerto 8002. En fase 2 se usa `.venv/Scripts/python.exe` con Python 3.13.15; el servidor funcional escucha por defecto en http://localhost:8517 y se detiene con Ctrl+C. Preparación migra y siembra solo una base vacía; repetir el seed se rechaza. No se deja servidor escuchando hasta conectar TestSprite. No autorizar un túnel sin verificar aplicación/base de destino. Al conectar, entregar cuentas por mecanismo privado admitido y guardar resultados reales y capturas anonimizadas.
 
 ## Pruebas fase 1.5
 test_phase15.py añade registro, conservación de ceros, ocho dígitos ASCII, username y DNI duplicados con 202/mensaje idénticos al alta y rollback sin duplicación; contraseñas/roles/consentimiento, límite de intentos y habilitación por entorno; organización pendiente; habilidades válidas/distintas/existentes y máximo cinco; perfil y plazo con reloj UTC controlado; dos cambios de nombre concurrentes; legado incompleto; aceptación de privacidad nunca inferida por administrador; propiedad/suspensión/estado/fecha para ficha, DNI y certificados; historial agregado; URLs adversariales; fechas en API y PostgreSQL; migración aditiva en esquema transaccional de _test.
@@ -48,4 +48,27 @@ phase15.spec.ts comprueba orden inmediato de fecha/hora, botón bloqueado, igual
 Las 16 regresiones originales se adaptaron al perfil completo y al nuevo plazo; no se eliminó el flujo de cupos, asistencia ni certificados. La edición de nombre de la regresión prepara una cuenta ficticia con antigüedad de perfil >60 días; las pruebas nuevas usan monkeypatch sobre now_utc, sin alterar el reloj del sistema.
 Resultados observados hasta ahora: 62 backend y 9 Angular aprobadas. La revisión visual se registra separadamente en PROGRESO.md; tests DOM y compilación no prueban diseño responsive real. TestSprite expresamente no ejecutado en esta fase.
 
-Smoke real de fase: scripts/smoke_phase15.py apunta exclusivamente a localhost:8002 y realiza 36 comprobaciones; crea fixtures nuevos solo en la base funcional (sin borrados), muestra contadores y no imprime DNI ni credenciales. El primer recorrido detectó login inmediato antes del commit; conexión FastAPI usa scope=function para confirmar antes de responder, y el recorrido corregido pasó. Debe iniciarse con scripts/functional.py sobre su configuración local explícita. No apuntarlo a la demo.
+Smoke real de fase: scripts/smoke_phase15.py apunta exclusivamente a localhost:8517 (8002 en la ejecución histórica) y realiza 36 comprobaciones; crea fixtures nuevos solo en la base funcional (sin borrados), muestra contadores y no imprime DNI ni credenciales. El primer recorrido detectó login inmediato antes del commit; conexión FastAPI usa scope=function para confirmar antes de responder, y el recorrido corregido pasó. Debe iniciarse con scripts/functional.py sobre su configuración local explícita. No apuntarlo a la demo.
+
+
+## Fase 2: resultados vigentes
+
+La evidencia actual reemplaza los pendientes históricos de navegador y TestSprite descritos arriba. Ver [informe de cierre](evidencias/fase2/INFORME.md), [matriz completa](evidencias/fase2/MATRIZ.csv), [plan revisado](evidencias/fase2/PLAN_TESTSPRITE.md) y [seguridad](evidencias/fase2/SEGURIDAD.md).
+
+La matriz registra código, módulo, objetivo, precondiciones, entradas sintéticas, pasos, esperado, obtenido, estado, herramienta, evidencia, defecto, corrección y resultado posterior. Los originales con credenciales o enlaces privados permanecen ignorados en `.local` y `testsprite_tests`.
+
+| Técnica | Resultado observado | Evidencia pública |
+|---|---|---|
+| Integración backend y PostgreSQL | 62 aprobadas; casos únicos, sin duplicación Windows/Linux | [pytest.json](evidencias/fase2/pytest.json) |
+| Unitaria/DOM Angular | 11 aprobadas; no equivalen a prueba visual | [angular.json](evidencias/fase2/angular.json) |
+| Navegador responsive | 15 pantallas × 3 tamaños, 45 observaciones | [responsive.json](evidencias/fase2/responsive.json) |
+| Navegador: teclado y formularios | 6 comprobaciones aprobadas | [browser-checks.json](evidencias/fase2/browser-checks.json) |
+| TestSprite | 13 casos únicos: 12 aprobados, 0 fallidos y 1 bloqueado; 14 ejecuciones incluyendo repetición dirigida | [testsprite.json](evidencias/fase2/testsprite.json) |
+| Smoke HTTP real | 36 comprobaciones aprobadas; no se suman como casos unitarios/backend nuevos | `.local/smoke-phase15.json` privado |
+| Compilación y compatibilidad | Production correcta, Python 3.13.15 y pip check sin conflictos | `.local/check-phase2.log` privado |
+
+Responsive: 360×800, 768×1024, 1440×900. Inicio, catálogo, detalle, acceso, registro voluntario, registro organización, verificación pública, panel voluntario, perfil, certificado, panel organización, nueva actividad, inscripciones, ficha de postulante y administración. Se permiten tablas con desplazamiento interno; se comprueban overflow global, controles recortados, imágenes, errores JS/HTTP/consola. El 401 de auth/me anónimo es esperado, no un defecto. Capturas automatizadas y revisión visual de muestras por el asistente, sin atribuir observación humana.
+
+TestSprite: primera tanda 11 aprobados y 2 bloqueados. TC010 bloqueado por diez accesos/IP/minuto; repetición aislada tras la ventana aprobada sin cambiar protección. TC013 bloqueado porque el navegador remoto mantiene 1280×720; sus tres tamaños sí se comprobaron con Playwright local. Consumo observado: 142.5 → 136.5, seis créditos del plan Free, sin pagos.
+
+Los fallos iniciales del script local fueron selectores/textos incorrectos, una espera de actualización DOM y una ruta de fallback supuesta; se corrigió la automatización y se conservan sus resultados iniciales. La nueva existencia de dos certificados exigió seleccionar el primero al esperar visibilidad, sin eliminar certificados. No se identificó un nuevo defecto crítico de aplicación en esta fase.
