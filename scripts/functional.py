@@ -1,0 +1,26 @@
+"""Entorno persistente exclusivo de TestSprite; separado de Pytest y demo."""
+import argparse
+import os
+import sys
+from pathlib import Path
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / 'backend'))
+sys.path.insert(0, str(root / 'scripts'))
+from dotenv import load_dotenv
+from sqlalchemy.engine import make_url
+load_dotenv(root / '.local' / 'functional.env', override=True)
+url = make_url(os.environ.get('DATABASE_URL', ''))
+if os.environ.get('APP_ENV') != 'test' or url.database != 'voluntia_lite_functional_test' or url.host not in ('127.0.0.1','localhost','functional-db'):
+    raise SystemExit('Se requiere .local/functional.env apuntando a la base local voluntia_lite_functional_test')
+parser = argparse.ArgumentParser()
+parser.add_argument('--prepare', action='store_true')
+args = parser.parse_args()
+if args.prepare:
+    from alembic.config import Config
+    from alembic import command
+    command.upgrade(Config(str(root / 'backend' / 'alembic.ini')), 'head')
+    from seed_demo import seed
+    seed()
+else:
+    import uvicorn
+    uvicorn.run('app.main:app', host='127.0.0.1', port=8002, proxy_headers=False)

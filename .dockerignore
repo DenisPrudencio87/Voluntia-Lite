@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+.local
+.runtime
+.venv
+frontend/node_modules
+frontend/dist
+frontend/.angular
+**/__pycache__
+**/.pytest_cache
