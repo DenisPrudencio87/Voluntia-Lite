@@ -8,6 +8,14 @@ export const roleGuard: CanActivateFn = (route) => {
 };
 export const routes: Routes = [
   {
+    path: 'registro',
+    loadComponent: () => import('./registration.page').then((m) => m.RegistrationPage),
+  },
+  {
+    path: 'privacidad',
+    loadComponent: () => import('./registration.page').then((m) => m.PrivacyPage),
+  },
+  {
     path: '',
     loadComponent: () => import('./public.pages').then((m) => m.PublicPage),
     pathMatch: 'full',

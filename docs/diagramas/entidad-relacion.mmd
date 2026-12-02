@@ -32,6 +32,7 @@ erDiagram
         integer cupo_maximo
         boolean aire_libre
         varchar estado
+        varchar imagen_url
     }
     INSCRIPCION {
         bigint id_inscripcion PK
@@ -52,6 +53,25 @@ erDiagram
         varchar codigo_verificacion UK
         timestamptz fecha_emision
     }
+    PERFIL_VOLUNTARIO {
+        bigint id_usuario PK,FK
+        text dni_cifrado
+        varchar dni_huella UK
+        varchar descripcion
+        timestamptz fecha_ultimo_cambio_nombre
+        timestamptz fecha_creacion
+        timestamptz fecha_aceptacion_privacidad
+        varchar version_aviso_privacidad
+    }
+    HABILIDAD {
+        bigint id_habilidad PK
+        varchar nombre UK
+        boolean activo
+    }
+    VOLUNTARIO_HABILIDAD {
+        bigint id_usuario PK,FK
+        bigint id_habilidad PK,FK
+    }
     USUARIO ||--o| ORGANIZACION : administra
     ORGANIZACION ||--o{ ACTIVIDAD : organiza
     CATEGORIA ||--o{ ACTIVIDAD : clasifica
@@ -59,3 +79,6 @@ erDiagram
     ACTIVIDAD ||--o{ INSCRIPCION : recibe
     INSCRIPCION ||--o| ASISTENCIA : registra
     ASISTENCIA ||--o| CERTIFICADO : acredita
+    USUARIO ||--o| PERFIL_VOLUNTARIO : tiene
+    PERFIL_VOLUNTARIO ||--o{ VOLUNTARIO_HABILIDAD : declara
+    HABILIDAD ||--o{ VOLUNTARIO_HABILIDAD : integra

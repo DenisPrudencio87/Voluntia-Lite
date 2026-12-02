@@ -4,7 +4,7 @@
 - 0–1: problema como hipótesis contrastable, objetivo e impacto esperado.
 - 1–2: técnicas aplicadas y hallazgos reales; si aún faltan, no inventar evidencia.
 - 2–6: aprobar segunda organización; publicar borrador; voluntario solicita; organización acepta; usar actividad histórica para asistencia, finalización y certificado.
-- 6–7:30: mostrar ER, siete tablas, FK/UNIQUE/CHECK y 3FN; ejecutar consultas de database/queries.sql.
+- 6–7:30: mostrar ER de diez tablas, FK/UNIQUE/CHECK y 3FN; explicar las tres nuevas tablas de perfil/habilidades y ejecutar consultas de database/queries.sql sin datos privados.
 - 7:30–8:30: Angular → FastAPI → PostgreSQL; Open-Meteo; explicar workflow CI y separar archivo preparado de ejecución remota real.
 - 8:30–9:30: mostrar reportes reales Pytest/Angular y TestSprite cuando exista; explicar errores corregidos.
 - 9:30–10: conclusiones, límites y enlaces reales disponibles.

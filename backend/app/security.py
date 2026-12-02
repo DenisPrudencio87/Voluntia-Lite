@@ -49,7 +49,7 @@ def check_csrf(request: Request):
         raise HTTPException(403, 'Sesión de formulario inválida. Recargue e intente nuevamente.')
 
 
-def current_user(request: Request, conn=Depends(connection)):
+def current_user(request: Request, conn=Depends(connection, scope='function')):
     try:
         token = jwt.decode(request.cookies.get('vl_session', ''), settings.jwt_secret, algorithms=['HS256'], issuer='voluntia-lite', options={'require': ['exp','iat','sub','iss','jti']})
         user_id = int(token['sub'])

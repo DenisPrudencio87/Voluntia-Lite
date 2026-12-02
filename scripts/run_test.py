@@ -14,4 +14,5 @@ from alembic.config import Config
 from alembic import command
 command.upgrade(Config(str(root / 'backend' / 'alembic.ini')), 'head')
 import pytest
+(root/'.local').mkdir(exist_ok=True)
 raise SystemExit(pytest.main([str(root / 'backend' / 'tests'), '-q', '--junitxml=' + str(root / '.local' / 'pytest.xml')]))

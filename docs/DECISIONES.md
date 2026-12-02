@@ -13,3 +13,15 @@
 - Tres bases locales separadas: demo 55432, Pytest efímera 55433 y funcional persistente 55434. Los tests rechazan explícitamente la base funcional.
 - Configuración PostgreSQL usa 127.0.0.1 para evitar intentos IPv6 lentos; origen del navegador sigue siendo localhost y debe coincidir con PUBLIC_BASE_URL.
 - ER editable se entrega en Mermaid y exportaciones PNG/PDF; el generador consulta metadatos reales y preserva TIMESTAMPTZ.
+
+## Fase 1.5 autorizada
+- Sustituye restricción anterior de siete tablas/sin registro: diez tablas, perfiles, habilidades, DNI e imágenes por URL según instrucción explícita del usuario. Se conservan arquitectura, tres roles y funciones originales.
+- cryptography 50.0.2/Fernet autenticado y HMAC-SHA256 independiente, secretos validados y nunca impresos; no hash simple del DNI. Sin descarga backend de imágenes.
+- Migración estructural 0002 no asigna DNI ni consentimiento. Fecha de creación del perfil antiguo = momento de migración, base conservadora al desconocer alta original. Fixtures se tratan aparte; aceptación posterior solo en sesión.
+- Proceso abierto para ficha ampliada exige fecha_fin futura y estado publicada. Restricción más concreta que la noción ambigua de proceso abierto; tras fin, rechazo o cancelación no se consulta DNI ni historial transversal.
+- Perfil bloqueado serializa nombres y habilidades; en mutaciones de participación se conserva orden actividad → inscripción → perfil. Cooldown exacto 60×24 horas UTC, no meses calendario.
+- Imagen local predeterminada mediante SVG original por categoría; URL opcional restringida a hosts exactos. Se mantienen avisos legales/privacidad y se retiran etiquetas internas de presentación de fixtures conocidos.
+- El fallo de fechas era de experiencia Angular: validación solo en submit, sin error de grupo ni bloqueo. Pydantic y CHECK ya protegían persistencia; 0002 verifica datos existentes y restricción real sin corregir silenciosamente.
+- Registro limitado a 10 solicitudes/IP/hora por proceso en memoria; no se incorpora Redis. Para remoto se debe definir protección acorde al despliegue antes de habilitarlo.
+- Para reducir enumeración directa de DNI, registro público de voluntarios responde 202 y el mismo mensaje para alta válida o duplicidad, con savepoint para deshacer el intento completo. El frontend ofrece continuar en acceso o solicitar ayuda sin afirmar que se creó una cuenta duplicada. La creación administrativa mantiene errores comprensibles privados.
+- Dependencias de conexión FastAPI con scope=function: commit/rollback ocurre antes de enviar respuesta. Se corrigió tras un fallo real de registro seguido de login inmediato que no aparecía con TestClient.

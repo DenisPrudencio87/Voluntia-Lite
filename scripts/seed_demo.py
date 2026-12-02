@@ -8,6 +8,8 @@ from sqlalchemy.engine import make_url
 from app.config import ROOT, settings
 from app.db import engine, one
 from app.security import hasher
+from app.identity import create_profile
+from types import SimpleNamespace
 
 
 def seed():
@@ -24,20 +26,23 @@ def seed():
     with engine.begin() as conn:
         if one(conn, 'SELECT 1 FROM usuario LIMIT 1'):
             raise SystemExit('La base contiene usuarios; seed rechazado sin modificarla')
+        people={'admin':('Miguel','Torres Ramírez'),'organizacion':('María','Fernández López'),'voluntario':('José','Pérez García'),'organizacion2':('Ana','Rodríguez Díaz'),'voluntario2':('Lucía','Mendoza Flores')}
         for username, role in [('admin','administrador'),('organizacion','organizacion'),('voluntario','voluntario'),('organizacion2','organizacion'),('voluntario2','voluntario')]:
             # Valores locales privados, nunca usados en demo remoto.
             password = username.capitalize() + '1234'
             credentials[username] = password
             ids[username] = one(conn, '''INSERT INTO usuario(username,nombre,apellidos,clave_hash,rol)
-            VALUES(:name,:nombre,'Demostración',:hash,:role) RETURNING id_usuario''', name=username, nombre=username.capitalize(), hash=hasher.hash(password), role=role)['id_usuario']
+            VALUES(:name,:nombre,:apellidos,:hash,:role) RETURNING id_usuario''', name=username, nombre=people[username][0],apellidos=people[username][1], hash=hasher.hash(password), role=role)['id_usuario']
+            if role=='voluntario':
+                create_profile(conn,ids[username],SimpleNamespace(dni=f'{ids[username]:08d}',descripcion='Me interesa colaborar en mi comunidad.',habilidades=[1,10]),accepted=False)
         orgs = []
         for owner, name, state in [('organizacion','Manos Solidarias','aprobada'),('organizacion2','Comunidad en Acción','pendiente')]:
-            orgs.append(one(conn, "INSERT INTO organizacion(id_responsable,nombre,descripcion,estado) VALUES(:id,:name,'Organización ficticia para pruebas académicas',:state) RETURNING id_organizacion", id=ids[owner], name=name, state=state)['id_organizacion'])
+            orgs.append(one(conn, "INSERT INTO organizacion(id_responsable,nombre,descripcion,estado) VALUES(:id,:name,'Iniciativas de participación y apoyo comunitario en Huancayo.',:state) RETURNING id_organizacion", id=ids[owner], name=name, state=state)['id_organizacion'])
         now = datetime.now(timezone.utc)
         activities = []
         for title, days, state, outdoor in [('Limpieza del parque',2,'publicada',True),('Tutoría comunitaria',4,'borrador',False),('Reforestación comunitaria',5,'publicada',True),('Jornada solidaria',-2,'publicada',False),('Taller de apoyo escolar',-7,'finalizada',False)]:
             a = one(conn, '''INSERT INTO actividad(id_organizacion,id_categoria,titulo,descripcion,lugar,fecha_inicio,fecha_fin,cupo_maximo,aire_libre,estado)
-            VALUES(:org,1,:title,'Actividad ficticia de participación comunitaria. Cada acción cuenta.','Huancayo, punto de encuentro comunitario',:start,:end,12,:outdoor,:state) RETURNING id_actividad''', org=orgs[0], title=title, start=now+timedelta(days=days), end=now+timedelta(days=days,hours=2), outdoor=outdoor, state=state)['id_actividad']
+            VALUES(:org,1,:title,'Participa en una jornada comunitaria y comparte tu tiempo para contribuir a Huancayo.','Huancayo, punto de encuentro comunitario',:start,:end,12,:outdoor,:state) RETURNING id_actividad''', org=orgs[0], title=title, start=now+timedelta(days=days), end=now+timedelta(days=days,hours=2), outdoor=outdoor, state=state)['id_actividad']
             activities.append(a)
         for index, state in [(2,'pendiente'),(3,'aceptada'),(4,'aceptada')]:
             i = one(conn, 'INSERT INTO inscripcion(id_usuario,id_actividad,estado) VALUES(:u,:a,:s) RETURNING id_inscripcion', u=ids['voluntario'], a=activities[index], s=state)['id_inscripcion']

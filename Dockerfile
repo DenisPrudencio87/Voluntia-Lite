@@ -11,7 +11,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY backend/requirements.txt backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt
 COPY backend/ backend/
-COPY scripts/seed_demo.py scripts/seed_demo.py
+COPY scripts/ scripts/
 COPY --from=frontend /build/dist/frontend/browser frontend/dist/frontend/browser
 RUN useradd --create-home voluntia && chown -R voluntia:voluntia /app
 USER voluntia

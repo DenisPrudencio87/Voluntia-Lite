@@ -1,13 +1,13 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Api } from './api.service';
-import { Certificate, Enrollment, User } from './models';
+import { Certificate, Enrollment } from './models';
 import { State, CertificateView } from './shared';
+import { ProfileEditor } from './profile-editor';
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterLink, ReactiveFormsModule, State, CertificateView],
+  imports: [CommonModule, RouterLink, State, CertificateView, ProfileEditor],
   template: ` <p class="eyebrow">PANEL VOLUNTARIO</p>
     <div class="d-flex justify-content-between flex-wrap gap-3">
       <h1>Hola, {{ api.user()?.nombre }}.</h1>
@@ -88,42 +88,15 @@ import { State, CertificateView } from './shared';
       }
     }
     @if (tab === 'Mi perfil') {
-      <section class="panel login-panel">
-        <h2>Mi perfil</h2>
-        <p>
-          Usuario: <strong>{{ api.user()?.username }}</strong>
-        </p>
-        <form [formGroup]="form" (ngSubmit)="save()">
-          <label for="name" class="form-label">Nombre</label
-          ><input
-            id="name"
-            class="form-control mb-3"
-            formControlName="nombre"
-            maxlength="100"
-          /><label for="surname" class="form-label">Apellidos</label
-          ><input
-            id="surname"
-            class="form-control"
-            formControlName="apellidos"
-            maxlength="100"
-          /><button class="btn btn-primary mt-3" [disabled]="api.busy() || form.invalid">
-            Guardar
-          </button>
-        </form>
-      </section>
+      <app-profile-editor />
     }`,
 })
 export class VolunteerPage implements OnInit {
   api = inject(Api);
-  fb = inject(FormBuilder);
   enrollments = signal<Enrollment[]>([]);
   certificates = signal<Certificate[]>([]);
   tabs = ['Mis actividades', 'Mis certificados', 'Mi perfil'];
   tab = this.tabs[0];
-  form = this.fb.nonNullable.group({
-    nombre: [this.api.user()?.nombre ?? '', Validators.required],
-    apellidos: [this.api.user()?.apellidos ?? '', Validators.required],
-  });
   ngOnInit() {
     void this.api.perform(() => this.load());
   }
@@ -161,14 +134,5 @@ export class VolunteerPage implements OnInit {
       await this.api.change('POST', `/voluntario/inscripciones/${id}/cancelar`);
       await this.load();
     }, 'Inscripción cancelada.');
-  }
-  save() {
-    void this.api.perform(
-      async () =>
-        this.api.user.set(
-          await this.api.change<User>('PUT', '/voluntario/perfil', this.form.getRawValue()),
-        ),
-      'Perfil actualizado.',
-    );
   }
 }

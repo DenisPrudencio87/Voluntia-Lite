@@ -3,6 +3,43 @@
   --ink: #1e293b;
   --line: #e2e8f0;
 }
+app-activity-image {
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.activity-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  background: #e2e8f0;
+}
+.hero-note app-activity-image {
+  border-radius: 1rem;
+}
+.hero-note {
+  padding: 1.2rem !important;
+}
+.detail-image .activity-image {
+  aspect-ratio: 16/9;
+  max-height: 440px;
+}
+.image-preview {
+  max-width: 420px;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.registration-panel {
+  max-width: 850px;
+}
+.applicant-panel {
+  border-color: #9cbda8;
+}
+input[readonly] {
+  background: #f1f5f9;
+  color: #475569;
+}
 body {
   background: #f8fafc;
   color: var(--ink);

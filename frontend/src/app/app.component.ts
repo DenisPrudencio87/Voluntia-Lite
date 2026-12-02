@@ -19,6 +19,9 @@ import { Api } from './api.service';
             Salir
           </button>
         } @else {
+          @if (api.config().registro_habilitado) {
+            <a routerLink="/registro">Crear cuenta</a>
+          }
           <a routerLink="/acceso" class="btn btn-primary">Iniciar sesión</a>
         }
       </nav>
@@ -46,8 +49,7 @@ import { Api } from './api.service';
       <router-outlet />
     </main>
     <footer class="container py-4 border-top mt-5 d-flex flex-wrap justify-content-between gap-2">
-      <span class="brand">voluntia</span
-      ><span>Cada acción cuenta. · Proyecto académico · Huancayo, Perú</span
+      <span class="brand">voluntia</span><span>Cada acción cuenta. · Huancayo, Perú</span
       ><a href="/docs">API / Swagger</a>
     </footer>`,
 })

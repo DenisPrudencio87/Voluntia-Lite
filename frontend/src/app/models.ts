@@ -25,6 +25,7 @@ export interface Activity {
   cupos_disponibles: number;
   aire_libre: boolean;
   estado: string;
+  imagen_url: string | null;
 }
 export interface Enrollment {
   id_inscripcion: number;
@@ -71,4 +72,37 @@ export interface Weather {
   temperature_2m_min: number;
   precipitation_probability_max: number;
   weather_code: number;
+}
+export interface Skill {
+  id_habilidad: number;
+  nombre: string;
+  activo?: boolean;
+}
+export interface VolunteerProfile extends User {
+  descripcion: string;
+  habilidades: Skill[];
+  dni_enmascarado: string | null;
+  tiene_dni: boolean;
+  perfil_completo: boolean;
+  proximo_cambio_nombre: string;
+  puede_cambiar_nombre: boolean;
+}
+export interface Applicant {
+  id_usuario: number;
+  username: string;
+  nombre: string;
+  apellidos: string;
+  descripcion: string;
+  dni_enmascarado: string | null;
+  habilidades: Skill[];
+  participaciones: number;
+  certificados: number;
+  inasistencias: number;
+  estado_inscripcion: string;
+  certificados_obtenidos: Certificate[];
+}
+export interface PublicConfig {
+  registro_habilitado: boolean;
+  imagen_hosts: string[];
+  version_privacidad: string;
 }

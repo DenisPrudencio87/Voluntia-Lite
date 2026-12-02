@@ -1,5 +1,30 @@
 # Progreso
 
+## Fase 1.5 — implementada y verificada con herramientas disponibles
+- Rama creada desde d7b7087: feat/fortalecimiento-voluntarios, conservando todo el historial.
+- Alcance expresamente ampliado: diez tablas, registro de voluntarios/organizaciones, perfiles, habilidades y URL de imágenes. AGENTS/ProductSpec/decisiones actualizados; sin despliegue ni TestSprite.
+- 0002 aditiva aplicada en local y funcional. Verificación exacta de filas y valores originales en las siete tablas antes/después, sin pérdida ni reset. Readiness reconoce 0002 + diez tablas; doce habilidades cargadas.
+- Perfiles de cuentas antiguas incompletos sin privacidad inferida. Procedimiento separado de fixtures conocidos preservó IDs, contraseñas, fechas y participación; nombres/descripciones profesionales, DNI sintético protegido y aceptación todavía pendiente en sesión.
+- Fernet autenticado con cryptography 50.0.2 + HMAC-SHA256 para unicidad; claves independientes de JWT y entre entornos, archivos ignorados y sin impresión. Respuestas de validación no reflejan DNI/contraseñas, SQL hide_parameters y API no-store.
+- Registro de voluntario atómico; roles no manipulables, contraseñas ≥12 para nuevas cuentas, DNI ASCII y username normalizado. Respuesta 202 idéntica en alta y duplicidad para evitar enumeración directa. Organización pública pendiente y bloqueo de gestión hasta aprobación.
+- Perfil bloqueado transaccionalmente: cinco habilidades máximas, nombres cada 60 días UTC, timestamp solo al cambio real. Legacy completa identidad/acepta aviso antes de nuevas inscripciones; administrador no acepta por el titular.
+- Ficha autorizada por inscripción propia abierta, con estadísticas calculadas, certificados transversales y DNI explícito; retirada por estados, suspensión o fecha de fin. Frontend limpia datos al cerrar/cambiar ficha y oculta DNI a los 30 s.
+- URL imagen HTTPS con hosts exactos configurables, sin IP/localhost/credenciales; backend nunca consulta imagen. SVG originales locales por categoría, fallback ante error, preview, no-referrer, alt y lazy loading.
+- Causa real de fechas: Angular solo comparaba al submit, sin invalidar el grupo ni bloquear Guardar. Ahora validación cruzada inmediata y min de fin; Pydantic/CHECK originales ya rechazaban fin ≤ inicio; migración comprueba restricción efectiva y datos existentes. Publicación con inicio pasado rechazada.
+- Última batería Windows: **62 Pytest aprobadas** (46 escenarios nuevos y 16 regresiones adaptadas), **9 Angular aprobadas** (6 nuevas + 3 previas), build production correcto. Reloj de 60 días controlado en pruebas, sin cambiar hora del sistema. Concurrencia real para DNI, nombre/habilidades y cupos.
+- Errores de prueba corregidos: jsdom no expone propiedad referrerPolicy (se comprueba atributo HTML real); al adoptar 202 uniforme se corrigieron expectativas de registro, conservando 201 para inscripción. No se atribuyen fallos de expectativas a defectos de persistencia.
+- Imagen Docker fase15 construida desde lockfiles; **62 pruebas aprobadas en Linux sobre la imagen final**, incluida corrección transaccional. scripts/check.ps1 finalizó correctamente con 62 backend, 9 Angular y build production. Advertencia de bundle: 513.57 kB iniciales (~101.41 kB estimados transferidos), 13.56 kB sobre presupuesto orientativo de 500 kB; compilación exitosa.
+- Smoke HTTP real en entorno funcional: 36 comprobaciones satisfactorias (registro de ambos roles, acceso inmediato, aprobación, actividad, inscripción, perfil/DNI autorizado y retirada tras rechazo, cuatro SVG). Agrega fixtures sintéticos exclusivos de testing sin borrar ni alterar datos previos. Smoke de regresión local: 45 lecturas y tres accesos/cierres satisfactorios; readiness 0002/diez tablas.
+- El primer smoke real detectó una carrera entre respuesta HTTP y commit: la dependencia transaccional de FastAPI cerraba después de enviar respuesta. Se ajustó a scope=function en todas las dependencias de conexión para confirmar o fallar antes de responder. El registro seguido de login inmediato pasó después de corregirlo. TestClient no había expuesto esa carrera; se conserva smoke_phase15.py como regresión HTTP real.
+- Navegador: inventario de esta fase devolvió browsers vacío y error «browser access host is unavailable». No se controló Chrome ni se verificó visualmente responsive. Prototipos HTML documentales separados de capturas; ER PNG/PDF generado e inspeccionado desde metadatos reales.
+- OpenAPI exportado actualizado: 44 rutas. API/NAVEGACION/PRUEBAS/diccionario/ER y guía de claves/rectificación excepcional actualizados.
+- Se encontró servidor propio iniciado por el usuario; se reinició verificando registro de PID/fecha/ejecutable en el mismo contexto de permisos. El intento sandbox se negó a detenerlo por falta de acceso; ninguna detención de proceso ajeno.
+- Se mantienen avisos de identidad no verificada, consentimiento y naturaleza académica del certificado. No se han ejecutado TestSprite, despliegue, publicación ni cambios en Voluntia anterior.
+- Commits reales: 6e9794f (registro/identidad/perfiles y pruebas), e026c89 (interfaz, imágenes y fechas). Documentación, CI, scripts y diagrama se cierran en commit adicional consultable en git log.
+- Servidor local original restaurado con cambios finales en http://localhost:8000; servidor funcional temporal 8002 cerrado tras prueba. Bases y fixtures conservados. Para arrancar posteriormente: scripts/start.ps1; revisar misma elevación usada al detener un proceso de Windows.
+
+Pendientes antes de fase 2: revisión manual responsive/navegación y del contenido del aviso local; comprobación humana de fichas/flujo; conectar TestSprite solo cuando se autorice la etapa; validación de usuarios y evidencias académicas reales; resolver alertas moderadas previas de CLI cuando exista actualización compatible. Registro remoto sigue deshabilitado por defecto.
+
 ## Hito A — completado
 - Carpeta inicial: únicamente .local/referencias.
 - Contexto maestro leído; rúbrica PDF extraída: seis criterios, cuatro puntos máximos cada uno; no sustentar implica cero.

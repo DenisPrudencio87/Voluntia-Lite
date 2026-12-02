@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Voluntia-Lite",
-    "version": "1.0.0"
+    "version": "1.5.0"
   },
   "paths": {
     "/api/v1/auth/csrf": {
@@ -354,7 +354,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Profile"
+                "$ref": "#/components/schemas/ProfileUpdate"
               }
             }
           },
@@ -1119,7 +1119,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Account"
+                "$ref": "#/components/schemas/AdminVolunteer"
               }
             }
           }
@@ -1389,6 +1389,290 @@
         }
       }
     },
+    "/api/v1/configuracion": {
+      "get": {
+        "tags": [
+          "Público"
+        ],
+        "summary": "Public Config",
+        "operationId": "public_config_api_v1_configuracion_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/habilidades": {
+      "get": {
+        "tags": [
+          "Público"
+        ],
+        "summary": "Skills",
+        "operationId": "skills_api_v1_habilidades_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/registro/voluntario": {
+      "post": {
+        "tags": [
+          "Registro"
+        ],
+        "summary": "Register Volunteer",
+        "operationId": "register_volunteer_api_v1_auth_registro_voluntario_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VolunteerRegistration"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/registro/organizacion": {
+      "post": {
+        "tags": [
+          "Registro"
+        ],
+        "summary": "Register Organization",
+        "operationId": "register_organization_api_v1_auth_registro_organizacion_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationRegistration"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/voluntario/perfil/completar": {
+      "post": {
+        "tags": [
+          "Voluntario"
+        ],
+        "summary": "Complete",
+        "operationId": "complete_api_v1_voluntario_perfil_completar_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompleteProfile"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizacion/inscripciones/{id}/postulante": {
+      "get": {
+        "tags": [
+          "Organización"
+        ],
+        "summary": "Applicant Profile",
+        "operationId": "applicant_profile_api_v1_organizacion_inscripciones__id__postulante_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizacion/inscripciones/{id}/postulante/dni": {
+      "get": {
+        "tags": [
+          "Organización"
+        ],
+        "summary": "Applicant Dni",
+        "operationId": "applicant_dni_api_v1_organizacion_inscripciones__id__postulante_dni_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizacion/inscripciones/{id}/postulante/certificados/{certificate_id}": {
+      "get": {
+        "tags": [
+          "Organización"
+        ],
+        "summary": "Applicant Certificate",
+        "operationId": "applicant_certificate_api_v1_organizacion_inscripciones__id__postulante_certificados__certificate_id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "certificate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Certificate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/health": {
       "get": {
         "summary": "Health",
@@ -1424,44 +1708,6 @@
   },
   "components": {
     "schemas": {
-      "Account": {
-        "properties": {
-          "username": {
-            "type": "string",
-            "maxLength": 40,
-            "minLength": 3,
-            "pattern": "^[a-zA-Z0-9_]+$",
-            "title": "Username"
-          },
-          "password": {
-            "type": "string",
-            "maxLength": 128,
-            "minLength": 8,
-            "title": "Password"
-          },
-          "nombre": {
-            "type": "string",
-            "maxLength": 100,
-            "minLength": 1,
-            "title": "Nombre"
-          },
-          "apellidos": {
-            "type": "string",
-            "maxLength": 100,
-            "minLength": 1,
-            "title": "Apellidos"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "username",
-          "password",
-          "nombre",
-          "apellidos"
-        ],
-        "title": "Account"
-      },
       "Active": {
         "properties": {
           "activo": {
@@ -1521,6 +1767,18 @@
             "type": "boolean",
             "title": "Aire Libre",
             "default": false
+          },
+          "imagen_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Imagen Url"
           }
         },
         "additionalProperties": false,
@@ -1536,6 +1794,73 @@
         ],
         "title": "Activity"
       },
+      "AdminVolunteer": {
+        "properties": {
+          "descripcion": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Descripcion",
+            "default": ""
+          },
+          "habilidades": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Habilidades"
+          },
+          "username": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 4,
+            "pattern": "^[a-zA-Z0-9_]+$",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12,
+            "title": "Password"
+          },
+          "nombre": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Nombre"
+          },
+          "apellidos": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Apellidos"
+          },
+          "password_confirmation": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12,
+            "title": "Password Confirmation"
+          },
+          "dni": {
+            "type": "string",
+            "maxLength": 8,
+            "minLength": 8,
+            "pattern": "^[0-9]{8}$",
+            "title": "Dni"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "username",
+          "password",
+          "nombre",
+          "apellidos",
+          "password_confirmation",
+          "dni"
+        ],
+        "title": "AdminVolunteer"
+      },
       "Attendance": {
         "properties": {
           "asistio": {
@@ -1549,6 +1874,35 @@
           "asistio"
         ],
         "title": "Attendance"
+      },
+      "CompleteProfile": {
+        "properties": {
+          "dni": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 8,
+                "minLength": 8,
+                "pattern": "^[0-9]{8}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dni"
+          },
+          "acepta_privacidad": {
+            "type": "boolean",
+            "const": true,
+            "title": "Acepta Privacidad"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "acepta_privacidad"
+        ],
+        "title": "CompleteProfile"
       },
       "HTTPValidationError": {
         "properties": {
@@ -1658,8 +2012,81 @@
         ],
         "title": "Organization"
       },
-      "Profile": {
+      "OrganizationRegistration": {
         "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 4,
+            "pattern": "^[a-zA-Z0-9_]+$",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12,
+            "title": "Password"
+          },
+          "nombre": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Nombre"
+          },
+          "apellidos": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Apellidos"
+          },
+          "password_confirmation": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12,
+            "title": "Password Confirmation"
+          },
+          "nombre_organizacion": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Nombre Organizacion"
+          },
+          "descripcion": {
+            "type": "string",
+            "maxLength": 3000,
+            "minLength": 1,
+            "title": "Descripcion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "username",
+          "password",
+          "nombre",
+          "apellidos",
+          "password_confirmation",
+          "nombre_organizacion",
+          "descripcion"
+        ],
+        "title": "OrganizationRegistration"
+      },
+      "ProfileUpdate": {
+        "properties": {
+          "descripcion": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Descripcion",
+            "default": ""
+          },
+          "habilidades": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Habilidades"
+          },
           "nombre": {
             "type": "string",
             "maxLength": 100,
@@ -1679,7 +2106,7 @@
           "nombre",
           "apellidos"
         ],
-        "title": "Profile"
+        "title": "ProfileUpdate"
       },
       "ValidationError": {
         "properties": {
@@ -1720,6 +2147,79 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VolunteerRegistration": {
+        "properties": {
+          "descripcion": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Descripcion",
+            "default": ""
+          },
+          "habilidades": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Habilidades"
+          },
+          "username": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 4,
+            "pattern": "^[a-zA-Z0-9_]+$",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12,
+            "title": "Password"
+          },
+          "nombre": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Nombre"
+          },
+          "apellidos": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Apellidos"
+          },
+          "password_confirmation": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12,
+            "title": "Password Confirmation"
+          },
+          "dni": {
+            "type": "string",
+            "maxLength": 8,
+            "minLength": 8,
+            "pattern": "^[0-9]{8}$",
+            "title": "Dni"
+          },
+          "acepta_privacidad": {
+            "type": "boolean",
+            "const": true,
+            "title": "Acepta Privacidad"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "username",
+          "password",
+          "nombre",
+          "apellidos",
+          "password_confirmation",
+          "dni",
+          "acepta_privacidad"
+        ],
+        "title": "VolunteerRegistration"
       }
     }
   }
