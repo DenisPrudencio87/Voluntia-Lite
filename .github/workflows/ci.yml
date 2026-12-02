@@ -1,7 +1,15 @@
 name: Voluntia-Lite CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -19,7 +27,6 @@ jobs:
     env:
       APP_ENV: test
       DATABASE_URL: postgresql+psycopg://voluntia_lite:ci_test_only@127.0.0.1:5432/voluntia_lite_test
-      JWT_SECRET: ci-only-placeholder-key-not-used-outside-isolated-ci
       PUBLIC_BASE_URL: http://testserver
     steps:
       - uses: actions/checkout@v4
@@ -34,14 +41,20 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: pip install -r backend/requirements-dev.txt
-      - name: Generate isolated identity keys
+      - name: Generate ephemeral CI keys
         run: |
           python - <<'PY'
           import os, secrets
           from cryptography.fernet import Fernet
+          values = {
+              'JWT_SECRET': secrets.token_urlsafe(48),
+              'DNI_ENCRYPTION_KEY': Fernet.generate_key().decode(),
+              'DNI_HMAC_KEY': secrets.token_hex(32),
+          }
           with open(os.environ['GITHUB_ENV'], 'a') as file:
-              file.write('DNI_ENCRYPTION_KEY='+Fernet.generate_key().decode()+'\n')
-              file.write('DNI_HMAC_KEY='+secrets.token_hex(32)+'\n')
+              for key, value in values.items():
+                  print('::add-mask::'+value)
+                  file.write(key+'='+value+'\n')
           PY
       - run: python scripts/run_test.py
       - run: npm ci
