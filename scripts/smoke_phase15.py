@@ -8,7 +8,7 @@ from pathlib import Path
 import httpx
 
 root=Path(__file__).resolve().parents[1]
-base='http://localhost:8002'
+base='http://localhost:8517'
 suffix=secrets.token_hex(5)
 vol_name='vol_'+suffix
 org_name='org_'+suffix
@@ -73,6 +73,6 @@ with httpx.Client(base_url=base,timeout=10) as client:
     for category in range(1,5):
         image=request('GET',f'/images/categoria-{category}.svg')
         assert 'image/svg' in image.headers['content-type']
-report={'pasos_http_correctos':steps,'entorno':'funcional local 8002','datos':'fixtures sintéticos añadidos, sin borrar registros','identidad':'no incluida en reporte'}
+report={'pasos_http_correctos':steps,'entorno':'funcional local 8517','datos':'fixtures sintéticos añadidos, sin borrar registros','identidad':'no incluida en reporte'}
 (root/'.local/smoke-phase15.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 print(f'Smoke fase 1.5: {steps} comprobaciones HTTP satisfactorias; sin identidad ni claves en salida.')

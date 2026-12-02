@@ -12,3 +12,7 @@ dist/
 .angular/
 coverage/
 *.log
+testsprite_tests/
+test-results/
+playwright-report/
+**/*credentials*.json

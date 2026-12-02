@@ -8,6 +8,7 @@ import { ActivityImage } from './activity-image';
 import { RegistrationPage } from './registration.page';
 import { ApplicantCard } from './applicant-card';
 import { allowedImage } from './form-validators';
+import { AdminPage } from './admin.page';
 
 describe('Fase 1.5', () => {
   beforeEach(() =>
@@ -96,5 +97,38 @@ describe('Fase 1.5', () => {
     expect(page.dni()).toBe(null);
     expect(page.certificate()).toBe(null);
     expect(page.data()).toBe(null);
+  });
+  it('identifica los campos de organización sin solicitar DNI ni consentimiento de voluntario', () => {
+    const page = TestBed.createComponent(RegistrationPage).componentInstance;
+    page.kind = 'organizacion';
+    page.form.patchValue({
+      nombre: 'Ana',
+      apellidos: 'Persona',
+      username: 'organizacion_nueva',
+      password: 'una frase segura',
+      password_confirmation: 'una frase segura',
+    });
+    page.submit();
+    expect(page.valid()).toBe(false);
+    expect(page.validationMessage()).toBe(
+      'Completa el nombre y la descripción de la organización.',
+    );
+    TestBed.inject(HttpTestingController).expectNone('/api/v1/auth/csrf');
+  });
+  it('distingue una contraseña no coincidente del DNI al crear una organización', () => {
+    const page = TestBed.createComponent(AdminPage).componentInstance;
+    page.tab = 'Organizaciones';
+    page.form.patchValue({
+      nombre: 'Ana',
+      apellidos: 'Persona',
+      username: 'organizacion_nueva',
+      password: 'una frase segura',
+      password_confirmation: 'otra frase segura',
+      nombre_organizacion: 'Organización nueva',
+      descripcion: 'Apoyo comunitario',
+    });
+    page.create();
+    expect(TestBed.inject(Api).message()).toBe('Las contraseñas no coinciden.');
+    TestBed.inject(HttpTestingController).expectNone('/api/v1/auth/csrf');
   });
 });

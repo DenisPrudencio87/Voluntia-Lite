@@ -90,7 +90,7 @@ import { State } from './shared';
             </div>
             @if (tab === 'Usuarios') {
               <div class="col-md-6">
-                <label for="admin-dni" class="form-label">DNI ficticio (8 dígitos)</label
+                <label for="admin-dni" class="form-label">DNI (8 dígitos)</label
                 ><input
                   id="admin-dni"
                   class="form-control"
@@ -266,8 +266,8 @@ import { State } from './shared';
           </table>
         </div>
         <p class="small text-secondary">
-          La aprobación es una decisión administrativa académica; no constituye una certificación
-          legal.
+          La aprobación habilita la participación de la organización en Voluntia; no constituye una
+          certificación legal.
         </p>
       </section>
     }
@@ -386,14 +386,14 @@ export class AdminPage implements OnInit {
     this.form.markAllAsTouched();
     if (this.form.invalid) return;
     const v = this.form.getRawValue();
-    if (
-      v.password !== v.password_confirmation ||
-      (this.tab === 'Usuarios' && !/^[0-9]{8}$/.test(v.dni))
-    ) {
+    if (v.password !== v.password_confirmation) {
       this.api.failed.set(true);
-      this.api.message.set(
-        'Confirme la contraseña e introduzca un DNI ficticio de ocho dígitos para el voluntario.',
-      );
+      this.api.message.set('Las contraseñas no coinciden.');
+      return;
+    }
+    if (this.tab === 'Usuarios' && !/^[0-9]{8}$/.test(v.dni)) {
+      this.api.failed.set(true);
+      this.api.message.set('El DNI debe contener exactamente ocho dígitos.');
       return;
     }
     if (this.tab === 'Organizaciones' && (!v.nombre_organizacion.trim() || !v.descripcion.trim())) {

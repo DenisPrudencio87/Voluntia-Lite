@@ -1,0 +1,32 @@
+[
+  {
+    "code": "UI01",
+    "objective": "Navegación por teclado desde el inicio",
+    "status": "Aprobado"
+  },
+  {
+    "code": "UI02",
+    "objective": "Registro vacío bloqueado con mensaje visible",
+    "status": "Aprobado"
+  },
+  {
+    "code": "UI03",
+    "objective": "Nombres protegidos durante 60 días y descripción limitada",
+    "status": "Aprobado"
+  },
+  {
+    "code": "UI04",
+    "objective": "Cinco habilidades seleccionables; sexta bloqueada",
+    "status": "Aprobado"
+  },
+  {
+    "code": "UI05",
+    "objective": "Fin igual a inicio muestra error inmediato y bloquea guardar",
+    "status": "Aprobado"
+  },
+  {
+    "code": "UI06",
+    "objective": "Imagen insegura bloqueada y fallback de URL HTTPS inaccesible",
+    "status": "Aprobado"
+  }
+]

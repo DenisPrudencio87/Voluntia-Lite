@@ -1,0 +1,455 @@
+{
+  "results": [
+    {
+      "screen": "inicio",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "inicio",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "inicio",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "catalogo",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "catalogo",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "catalogo",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "detalle",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "detalle",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "detalle",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "acceso",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "acceso",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "acceso",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "registro-voluntario",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "registro-voluntario",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "registro-voluntario",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "registro-organizacion",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "registro-organizacion",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "registro-organizacion",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "verificacion",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "verificacion",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "verificacion",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "panel-voluntario",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 1
+    },
+    {
+      "screen": "panel-voluntario",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "panel-voluntario",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "perfil",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "perfil",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "perfil",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "certificado",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "certificado",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "certificado",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "panel-organizacion",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 1
+    },
+    {
+      "screen": "panel-organizacion",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "panel-organizacion",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "nueva-actividad",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 1
+    },
+    {
+      "screen": "nueva-actividad",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "nueva-actividad",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "inscripciones",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 1
+    },
+    {
+      "screen": "inscripciones",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "inscripciones",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "postulante",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 1
+    },
+    {
+      "screen": "postulante",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "postulante",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "administracion",
+      "width": 360,
+      "height": 800,
+      "overflow": false,
+      "documentWidth": 360,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "administracion",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "documentWidth": 768,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    },
+    {
+      "screen": "administracion",
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "documentWidth": 1440,
+      "brokenImages": 0,
+      "clippedControls": [],
+      "scrollTables": 0
+    }
+  ],
+  "errors": []
+}

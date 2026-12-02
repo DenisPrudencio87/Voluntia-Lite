@@ -29,8 +29,8 @@ export class State {
     </p>
     <p class="code">Código: {{ data.codigo_verificacion }}</p>
     <small
-      >Certificado digital de participación emitido por la plataforma académica Voluntia. No
-      constituye una firma electrónica certificada ni una acreditación profesional.</small
+      >Certificado digital de participación emitido por Voluntia. No constituye una firma
+      electrónica certificada ni una acreditación profesional.</small
     >
   </article>`,
 })

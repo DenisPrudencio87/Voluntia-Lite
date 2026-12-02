@@ -1,0 +1,68 @@
+[
+  {
+    "code": "NG01",
+    "file": "phase15.spec.ts",
+    "objective": "invalida fin anterior o igual de inmediato y bloquea Guardar",
+    "status": "Aprobado"
+  },
+  {
+    "code": "NG02",
+    "file": "phase15.spec.ts",
+    "objective": "compara hora y minuto dentro del mismo día",
+    "status": "Aprobado"
+  },
+  {
+    "code": "NG03",
+    "file": "phase15.spec.ts",
+    "objective": "usa imagen local si el proveedor falla y no envía referrer",
+    "status": "Aprobado"
+  },
+  {
+    "code": "NG04",
+    "file": "phase15.spec.ts",
+    "objective": "rechaza fuentes inseguras en la vista previa",
+    "status": "Aprobado"
+  },
+  {
+    "code": "NG05",
+    "file": "phase15.spec.ts",
+    "objective": "valida registro, ceros iniciales, contraseñas y hasta cinco habilidades",
+    "status": "Aprobado"
+  },
+  {
+    "code": "NG06",
+    "file": "phase15.spec.ts",
+    "objective": "borra DNI y certificado de memoria al cerrar la ficha",
+    "status": "Aprobado"
+  },
+  {
+    "code": "NG07",
+    "file": "phase15.spec.ts",
+    "objective": "identifica los campos de organización sin solicitar DNI ni consentimiento de voluntario",
+    "status": "Aprobado"
+  },
+  {
+    "code": "NG08",
+    "file": "phase15.spec.ts",
+    "objective": "distingue una contraseña no coincidente del DNI al crear una organización",
+    "status": "Aprobado"
+  },
+  {
+    "code": "NG09",
+    "file": "security.spec.ts",
+    "objective": "obtiene CSRF y lo envía en la mutación relativa",
+    "status": "Aprobado"
+  },
+  {
+    "code": "NG10",
+    "file": "security.spec.ts",
+    "objective": "bloquea navegación de otro rol y permite el correcto",
+    "status": "Aprobado"
+  },
+  {
+    "code": "NG11",
+    "file": "security.spec.ts",
+    "objective": "no envía un formulario de acceso vacío",
+    "status": "Aprobado"
+  }
+]

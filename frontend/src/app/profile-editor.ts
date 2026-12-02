@@ -13,19 +13,19 @@ import { Skill, VolunteerProfile } from './models';
     <section class="panel registration-panel">
       <h2>Mi perfil</h2>
       <p>
-        Username: <strong>{{ p.username }}</strong> · DNI:
+        Nombre de usuario: <strong>{{ p.username }}</strong> · DNI:
         {{ p.dni_enmascarado ?? 'Pendiente de completar' }}
       </p>
       @if (!p.perfil_completo) {
         <div class="alert alert-info">
           <h3 class="h5">Completa tu perfil antes de postular</h3>
           <p>
-            Tu cuenta conserva sus participaciones. Para nuevas inscripciones debes completar la
-            identidad y aceptar el aviso.
+            Para inscribirte en nuevas actividades, completa tus datos y acepta el aviso de
+            privacidad.
           </p>
           <form [formGroup]="completion" (ngSubmit)="complete()">
             @if (!p.tiene_dni) {
-              <label for="complete-dni" class="form-label">DNI ficticio (8 dígitos)</label
+              <label for="complete-dni" class="form-label">DNI (8 dígitos)</label
               ><input
                 id="complete-dni"
                 class="form-control mb-3"
@@ -79,7 +79,7 @@ import { Skill, VolunteerProfile } from './models';
                 (p.proximo_cambio_nombre | date: 'dd/MM/yyyy HH:mm' : '-0500') +
                 ' (hora de Lima).'
           }}
-          Username y DNI requieren rectificación autorizada.
+          Para corregir tu nombre de usuario o DNI, contacta al administrador.
         </p>
         <div class="col-12">
           <label for="bio" class="form-label">Sobre ti (opcional)</label
