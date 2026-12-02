@@ -2,6 +2,14 @@
 
 Fuente: Evaluación final, semana 16, PDF local leído. Seis criterios de 0/2/3/4 puntos; máximo bruto 24 sin conversión asumida.
 
+## Actualización fase 3
+
+Repositorio público: [Voluntia-Lite](https://github.com/DenisPrudencio87/Voluntia-Lite). PR de hitos [#1](https://github.com/DenisPrudencio87/Voluntia-Lite/pull/1), [#2](https://github.com/DenisPrudencio87/Voluntia-Lite/pull/2), [#3](https://github.com/DenisPrudencio87/Voluntia-Lite/pull/3), [#4](https://github.com/DenisPrudencio87/Voluntia-Lite/pull/4) integrados con historial preservado; [#5](https://github.com/DenisPrudencio87/Voluntia-Lite/pull/5) incorpora publicación documentada y claves efímeras de CI.
+
+Integración continua real: [primera ejecución aprobada en main](https://github.com/DenisPrudencio87/Voluntia-Lite/actions/runs/46801295113), con 62 Pytest y 11 Angular, instalación limpia y compilación production. [CI vigente de main](https://github.com/DenisPrudencio87/Voluntia-Lite/actions/workflows/ci.yml?query=branch%3Amain). Se preservan las matrices y no se contabilizan otra vez los casos ya existentes.
+
+El criterio de integración/versiones ya dispone de repositorio y PR reales; despliegue Supabase/Render y evidencias humanas continúan pendientes. Preparación y límites: [PUBLICACION_CI.md](PUBLICACION_CI.md). No se asigna una nota automática ni se atribuye un despliegue inexistente.
+
 ## Estado actualizado tras auditoría 2.5
 
 |Criterio|Evidencia observada|Pendiente / límite|
