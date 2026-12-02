@@ -1,0 +1,24 @@
+﻿Objetivo,Código,Rol,Tipo,Resultado proveedor,Contraste local,Evidencia
+Acceso independiente administrador,TC101,administrador,Ampliación/separación de cobertura,PASSED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Acceso independiente organización,TC102,organizacion,Ampliación/separación de cobertura,BLOCKED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Acceso independiente voluntario,TC103,voluntario,Ampliación/separación de cobertura,FAILED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Rechazo de contraseña incorrecta,TC104,anonimo,Ampliación/separación de cobertura,BLOCKED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Paneles ajenos bloqueados,TC105,voluntario,Ampliación/separación de cobertura,FAILED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Registro y acceso inmediato nueva cuenta,TC106,nuevo,Ampliación/separación de cobertura,BLOCKED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Inscripción duplicada conserva estado,TC107,voluntario,Ampliación/separación de cobertura,BLOCKED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Cancelación de inscripción persistente,TC108,voluntario,Ampliación/separación de cobertura,FAILED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Certificados propios y restricción de acceso,TC109,voluntario,Ampliación/separación de cobertura,PASSED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Revelación autorizada de DNI,TC110,organizacion,Ampliación/separación de cobertura,PASSED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Rechazo de inscripción persistente,TC111,organizacion,Ampliación/separación de cobertura,PASSED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Postulante de otra organización inaccesible,TC112,organizacion,Ampliación/separación de cobertura,BLOCKED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Gestión de actividad ajena denegada,TC113,organizacion,Ampliación/separación de cobertura,BLOCKED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Retirada de ficha tras cierre del proceso,TC114,organizacion,Ampliación/separación de cobertura,FAILED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Creación administrativa de voluntario,TC115,administrador,Ampliación/separación de cobertura,PASSED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Suspensión y reactivación de voluntario,TC116,administrador,Ampliación/separación de cobertura,PASSED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Rechazo de organización pendiente,TC117,administrador,Ampliación/separación de cobertura,FAILED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Suspensión y reactivación de organización,TC118,administrador,Ampliación/separación de cobertura,PASSED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Indicadores administrativos coherentes,TC119,administrador,Ampliación/separación de cobertura,FAILED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Open-Meteo exitoso en actividad exterior elegible,TC120,anonimo,Ampliación/separación de cobertura,PASSED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Repetición rigurosa crear validar y publicar,TC121,organizacion,Repetición dirigida de objetivo histórico,FAILED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Repetición rigurosa aceptación y cupos,TC122,organizacion,Repetición dirigida de objetivo histórico,PASSED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json
+Repetición completa asistencia certificado y verificación,TC123,organizacion,Repetición dirigida de objetivo histórico,PASSED,Aprobado,MATRIZ_CASOS_PRUEBA.csv; reportes/indice-grabaciones.json

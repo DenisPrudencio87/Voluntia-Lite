@@ -1,5 +1,13 @@
 # Decisiones
 
+## Auditoría 2.5
+- Separar estado bruto de TestSprite y suficiencia de evidencia: código, vídeo y persistencia pueden tener alcances distintos. Conservar la matriz histórica y publicar una auditoría nueva, sin convertir Failed/Blocked en Pass por un contraste local favorable.
+- Credenciales multirrol por additionalInstruction del MCP existente; configuración global contiene solo voluntario. Código original y manifiesto se comparan sin imprimir contraseñas; vídeos originales privados, índices y copias redactadas públicos.
+- Fixtures de auditoría aditivos y separados; tras un selector del proveedor que alcanzó otra colección, preparar e25 con nombres distintos y usar rutas por ID. No resetear estados para repetir pruebas mutantes. Continuaciones explícitas apoyadas en registros originales y nuevas lecturas, con resultados iniciales conservados.
+- Las mutaciones administrativas concurrentes pueden invalidar una comparación global de «otras organizaciones sin cambios». Los contrastes locales se ejecutan secuencialmente y los indicadores remotos se aislaron.
+- Organizaciones habilitadas significa aprobadas con responsable activo. La etiqueta administrativa y explicación se precisan, manteniendo la regla SQL. Ocho indicadores se contrastan con conteos independientes de filas de la base funcional propia.
+- Sin publicación ni ampliación funcional. La auditoría no sustituye CI real, privacidad, revisión de dependencias ni pruebas con participantes.
+
 - Ajuste de presentación solicitado: interfaz con redacción de producto, sin etiquetas académicas ni referencias a datos ficticios. Se conservan salvaguardas y avisos necesarios sobre datos, aprobación y certificados; las restricciones operativas de local/test y la preparación de privacidad antes del despliegue siguen documentadas internamente.
 
 - Monolito modular, SQLAlchemy Core y SQL parametrizado para facilitar explicación.

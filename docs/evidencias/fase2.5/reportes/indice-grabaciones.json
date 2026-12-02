@@ -1,0 +1,369 @@
+[
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch1",
+    "code": "TC101",
+    "status": 200,
+    "file": "videos/TC101.webm",
+    "bytes": 238015,
+    "sha256": "d8dffe52deb84f8d27df877bb13565ac7c80ea76aaa40c79a4b53a47eac511ac",
+    "private_path": ".local/fase25/batch1/videos/TC101.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch1",
+    "code": "TC102",
+    "status": 200,
+    "file": "videos/TC102.webm",
+    "bytes": 238595,
+    "sha256": "c0b8f665631513758040d933168014a86c047e72c9ee0d7ab19fd3ec6b455fa5",
+    "private_path": ".local/fase25/batch1/videos/TC102.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch1",
+    "code": "TC103",
+    "status": "Sin enlace de grabación",
+    "private_path": null
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch1",
+    "code": "TC104",
+    "status": 200,
+    "file": "videos/TC104.webm",
+    "bytes": 129311,
+    "sha256": "ae7b2ce9f46c1da5b5cf918c2e5585e302e56551e8d6af09b20417aba16ab50a",
+    "private_path": ".local/fase25/batch1/videos/TC104.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch1",
+    "code": "TC105",
+    "status": 200,
+    "file": "videos/TC105.webm",
+    "bytes": 335915,
+    "sha256": "41ae16f026e25309acecb2339e5ed5aba0cda3da3ce25d15ca4d96a19d288dc8",
+    "private_path": ".local/fase25/batch1/videos/TC105.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch2",
+    "code": "TC106",
+    "status": 200,
+    "file": "videos/TC106.webm",
+    "bytes": 425293,
+    "sha256": "805f594173884b2d8afad30268b53eba12b69ede0d651161ff2bee8e5a2eea00",
+    "private_path": ".local/fase25/batch2/videos/TC106.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch2",
+    "code": "TC107",
+    "status": 200,
+    "file": "videos/TC107.webm",
+    "bytes": 486273,
+    "sha256": "64ebf1f5f48ec43790e607234ac87ba422855af8259dbcfcb331277834fab63f",
+    "private_path": ".local/fase25/batch2/videos/TC107.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch2",
+    "code": "TC108",
+    "status": 200,
+    "file": "videos/TC108.webm",
+    "bytes": 627486,
+    "sha256": "e8550a78ec0be3e57e1c7a06e086bce5ef1bd7f2e7158a147bb782bcce9b7fa2",
+    "private_path": ".local/fase25/batch2/videos/TC108.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch2",
+    "code": "TC109",
+    "status": 200,
+    "file": "videos/TC109.webm",
+    "bytes": 390571,
+    "sha256": "2c2bc37656e0a0aa3620ae7223436fa29d242b3ff99d8a6f19ea45aeb75a6893",
+    "private_path": ".local/fase25/batch2/videos/TC109.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch3",
+    "code": "TC110",
+    "status": 200,
+    "file": "videos/TC110.webm",
+    "bytes": 476817,
+    "sha256": "d882f950b93fc102f70c8d194dbba167ee4b7e322377ccf90e1e511fd5d67fb5",
+    "private_path": ".local/fase25/batch3/videos/TC110.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch3",
+    "code": "TC111",
+    "status": 200,
+    "file": "videos/TC111.webm",
+    "bytes": 886293,
+    "sha256": "2d29ae6b32d625bb642e0f5643e39533f0ab9d2a0449ba2f94e2b82e57ad2939",
+    "private_path": ".local/fase25/batch3/videos/TC111.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch3",
+    "code": "TC112",
+    "status": 200,
+    "file": "videos/TC112.webm",
+    "bytes": 193528,
+    "sha256": "d61893c0cce0c9d158f56816a7dd8afa2eae140bfb2807ebb3a0b1cb074c56f8",
+    "private_path": ".local/fase25/batch3/videos/TC112.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch3",
+    "code": "TC113",
+    "status": 200,
+    "file": "videos/TC113.webm",
+    "bytes": 634268,
+    "sha256": "fd88ffe11cf391b06dbc9667e8d7d9b53846fb17fc5e7d10b3fea18cdb5b1dc9",
+    "private_path": ".local/fase25/batch3/videos/TC113.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch3",
+    "code": "TC114",
+    "status": 200,
+    "file": "videos/TC114.webm",
+    "bytes": 334399,
+    "sha256": "d477dccde6097f363c3136884438ef0e7805e0742adee381e1048b05c1e9fa0f",
+    "private_path": ".local/fase25/batch3/videos/TC114.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch4",
+    "code": "TC115",
+    "status": 200,
+    "file": "videos/TC115.webm",
+    "bytes": 534509,
+    "sha256": "fa912f4017cb442702b474fe39af4bf730449ae86133ec570e1b81d8403f2ee3",
+    "private_path": ".local/fase25/batch4/videos/TC115.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch4",
+    "code": "TC116",
+    "status": 200,
+    "file": "videos/TC116.webm",
+    "bytes": 861536,
+    "sha256": "c764af77d6672aec29ec58daddc5f4df46230ba42aaa3a42f2151094109dd6b5",
+    "private_path": ".local/fase25/batch4/videos/TC116.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch4",
+    "code": "TC117",
+    "status": 200,
+    "file": "videos/TC117.webm",
+    "bytes": 491540,
+    "sha256": "350f8964071c5da0335f06a024a92c0eb2f42facd6ac5fc7777d0c83eba86ed1",
+    "private_path": ".local/fase25/batch4/videos/TC117.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch4",
+    "code": "TC118",
+    "status": 200,
+    "file": "videos/TC118.webm",
+    "bytes": 456567,
+    "sha256": "5b0806771ec032f8151220501bac280e0c754707a246d09d0ee9ae0657cf0695",
+    "private_path": ".local/fase25/batch4/videos/TC118.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch5",
+    "code": "TC120",
+    "status": 200,
+    "file": "videos/TC120.webm",
+    "bytes": 359065,
+    "sha256": "85d781f4ddb4049ed4529870ab2a74f0aa6051a7c9e778d93115f16218784e8a",
+    "private_path": ".local/fase25/batch5/videos/TC120.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch5",
+    "code": "TC121",
+    "status": 200,
+    "file": "videos/TC121.webm",
+    "bytes": 698249,
+    "sha256": "1c1603cbe21e218d4ddfc24ca6b8cf8236569e0eb5dd4431dab643f0317fcf8c",
+    "private_path": ".local/fase25/batch5/videos/TC121.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch5",
+    "code": "TC122",
+    "status": 200,
+    "file": "videos/TC122.webm",
+    "bytes": 351601,
+    "sha256": "e433ff5474a157180ee57300b92bebd8ea41f808d49f430fde67d3e3be3a6fa2",
+    "private_path": ".local/fase25/batch5/videos/TC122.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch5",
+    "code": "TC123",
+    "status": 200,
+    "file": "videos/TC123.webm",
+    "bytes": 572834,
+    "sha256": "129936835e3188a96f3608e609f10445217ff848da24c2f28c170c8bf3e58ec3",
+    "private_path": ".local/fase25/batch5/videos/TC123.webm"
+  },
+  {
+    "source": "TestSprite original fase2.5",
+    "batch": "batch6",
+    "code": "TC119",
+    "status": 200,
+    "file": "videos/TC119.webm",
+    "bytes": 1048576,
+    "sha256": "1c902dd4df7bf2894138001930079cf056e7d74887cfb6c3c1fc10fb2b105bc0",
+    "private_path": ".local/fase25/batch6/videos/TC119.webm"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC001-run1.webm",
+    "code": "TC001",
+    "label": "run1",
+    "status": 200,
+    "file": "TC001-run1.webm",
+    "bytes": 1070295,
+    "sha256": "244f40a246ad8902174c2ea9986caef2a84117f5ed454824391d2ffda4f5aeda"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC002-run1.webm",
+    "code": "TC002",
+    "label": "run1",
+    "status": 200,
+    "file": "TC002-run1.webm",
+    "bytes": 265425,
+    "sha256": "2548b8523731b9e7ae37cfdc97c3d08fb22bd5a7adfa9401f148512945e8da80"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC003-run1.webm",
+    "code": "TC003",
+    "label": "run1",
+    "status": 200,
+    "file": "TC003-run1.webm",
+    "bytes": 487231,
+    "sha256": "845400636a729ee768f961ed79a2e326410d1bf7b88f0ee67563c31158a0f0ae"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC004-run1.webm",
+    "code": "TC004",
+    "label": "run1",
+    "status": 200,
+    "file": "TC004-run1.webm",
+    "bytes": 462501,
+    "sha256": "513047349436b8a8eec797e8dcc4bd82687e0b4eb51110d6b0b80f59f36a18a7"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC005-run1.webm",
+    "code": "TC005",
+    "label": "run1",
+    "status": 200,
+    "file": "TC005-run1.webm",
+    "bytes": 326031,
+    "sha256": "293ad213b90849f50b6b02380f5417d7c7996beb57e7d79fc6c218af98cc695d"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC006-run1.webm",
+    "code": "TC006",
+    "label": "run1",
+    "status": 200,
+    "file": "TC006-run1.webm",
+    "bytes": 734644,
+    "sha256": "17379ad9eeb2c2e8633d2d0d243c3825a8bea803f1500796519981116e5ffe4c"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC007-run1.webm",
+    "code": "TC007",
+    "label": "run1",
+    "status": 200,
+    "file": "TC007-run1.webm",
+    "bytes": 274938,
+    "sha256": "aca6564e46e317dcf89cef1656b10ef81e33e829f43a64f2af020bbbc23965ad"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC008-run1.webm",
+    "code": "TC008",
+    "label": "run1",
+    "status": 200,
+    "file": "TC008-run1.webm",
+    "bytes": 393295,
+    "sha256": "91103912ecd7a9465ca16df42bcffc860b48502e4e1641d947a44090c603bd62"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC009-run1.webm",
+    "code": "TC009",
+    "label": "run1",
+    "status": 200,
+    "file": "TC009-run1.webm",
+    "bytes": 444491,
+    "sha256": "68fc9f4da072ff892eefeddfae99bb10a76fb9f04a48540822745754e2e9a30e"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC010-run1.webm",
+    "code": "TC010",
+    "label": "run1",
+    "status": 200,
+    "file": "TC010-run1.webm",
+    "bytes": 158061,
+    "sha256": "579634b95542b2523d06f4bde1217864261c5e464a31a60ce5ce14c600aba719"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC011-run1.webm",
+    "code": "TC011",
+    "label": "run1",
+    "status": 200,
+    "file": "TC011-run1.webm",
+    "bytes": 460614,
+    "sha256": "a6564dc986ba505a7ed7f73d997817bfc9ca4bb1b83671b4e0d7023cf1ecc3eb"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC012-run1.webm",
+    "code": "TC012",
+    "label": "run1",
+    "status": 200,
+    "file": "TC012-run1.webm",
+    "bytes": 571422,
+    "sha256": "ba63ba6e74394672437ccda5d5c90a312c470e118cbbeaa7e90794a8b3250865"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC013-run1.webm",
+    "code": "TC013",
+    "label": "run1",
+    "status": 200,
+    "file": "TC013-run1.webm",
+    "bytes": 488583,
+    "sha256": "7c6cedf2a55be321bc1d4fd9c583ad720b2a63bdbbff9dd67263030663261e93"
+  },
+  {
+    "source": "TestSprite original fase2",
+    "private_path": ".local/fase25/provider-original/TC010-retry.webm",
+    "code": "TC010",
+    "label": "retry",
+    "status": 200,
+    "file": "TC010-retry.webm",
+    "bytes": 749256,
+    "sha256": "9d3e3a61f383d3712d2df626908d4bc0df717683577a26a403a3cefb8666c546"
+  }
+]

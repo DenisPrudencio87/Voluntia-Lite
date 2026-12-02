@@ -1,0 +1,46 @@
+{
+  "classification": "Falso positivo por confundir actividad cancelada y endpoint de otra inscripción",
+  "resources": [
+    {
+      "fixture": "fixtures.json",
+      "activity": {
+        "id_actividad": 20,
+        "titulo": "Auditoria25 withdraw",
+        "estado": "publicada"
+      },
+      "enrollment": {
+        "id_inscripcion": 16,
+        "id_actividad": 20,
+        "estado": "pendiente"
+      }
+    },
+    {
+      "fixture": "fixtures-local.json",
+      "activity": {
+        "id_actividad": 29,
+        "titulo": "Auditoria25 local withdraw",
+        "estado": "cancelada"
+      },
+      "enrollment": {
+        "id_inscripcion": 24,
+        "id_actividad": 29,
+        "estado": "cancelada"
+      }
+    }
+  ],
+  "fresh_http": [
+    {
+      "label": "a25-abierta",
+      "id": 16,
+      "status": 200,
+      "hasDni": true
+    },
+    {
+      "label": "l25-cancelada",
+      "id": 24,
+      "status": 404,
+      "hasDni": false,
+      "detail": "El proceso ya no permite consultar el perfil ampliado"
+    }
+  ]
+}

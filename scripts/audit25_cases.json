@@ -1,0 +1,163 @@
+[
+  {
+    "id": "TC101",
+    "role": "administrador",
+    "title": "Acceso independiente administrador",
+    "expected": "auth/me devuelve ts_admin, rol administrador y activo true; URL /panel/admin y título de administración visibles tras recarga.",
+    "steps": "Acceder por formulario /acceso con ts_admin. Capturar respuesta real de auth/me después del login, comprobar username, rol y activo. Recargar y repetir identidad, URL y panel."
+  },
+  {
+    "id": "TC102",
+    "role": "organizacion",
+    "title": "Acceso independiente organización",
+    "expected": "auth/me devuelve ts_organizacion, rol organizacion y activo true; /panel/organizacion muestra Iniciativa del Valle tras recarga.",
+    "steps": "Login UI independiente ts_organizacion, comprobar sesión mediante GET auth/me con cookies de la misma página, URL, nombre de organización; recargar y repetir."
+  },
+  {
+    "id": "TC103",
+    "role": "voluntario",
+    "title": "Acceso independiente voluntario",
+    "expected": "auth/me devuelve ts_voluntario, rol voluntario y activo true; /panel/voluntario muestra su panel tras recarga.",
+    "steps": "Login UI independiente ts_voluntario, comprobar auth/me username/rol/activo y panel; recargar y repetir."
+  },
+  {
+    "id": "TC104",
+    "role": "anonimo",
+    "title": "Rechazo de contraseña incorrecta",
+    "expected": "POST login devuelve 401, mensaje Usuario o contraseña incorrectos y auth/me sigue 401; no sesión ni cambio de usuario.",
+    "steps": "Contexto sin sesión. Formulario ts_voluntario con contraseña deliberadamente incorrecta; esperar respuesta 401 y mensaje; consultar auth/me en la misma sesión y exigir 401, también tras recarga."
+  },
+  {
+    "id": "TC105",
+    "role": "voluntario",
+    "title": "Paneles ajenos bloqueados",
+    "expected": "Voluntario no obtiene panel admin/organización; GET admin/usuarios y organizacion/resumen devuelve 403; identidad conserva ts_voluntario.",
+    "steps": "Login UI voluntario y comprobar identidad. Navegar a ambos paneles ajenos, verificar redirección segura sin datos. Consultar endpoints de lectura con cookies actuales y exigir 403; auth/me mantiene usuario y rol."
+  },
+  {
+    "id": "TC106",
+    "role": "nuevo",
+    "title": "Registro y acceso inmediato nueva cuenta",
+    "expected": "Registro 202 seguido de login 200; auth/me coincide con username nuevo, rol voluntario y panel persiste tras recarga.",
+    "steps": "Usar fixture register reservado, no preexistente. Completar registro UI con nombre, DNI sintético, contraseña confirmada y privacidad. Verificar POST 202. Acceder con esa misma cuenta por formulario y comprobar auth/me y panel, luego recargar."
+  },
+  {
+    "id": "TC107",
+    "role": "voluntario",
+    "title": "Inscripción duplicada conserva estado",
+    "expected": "Nueva solicitud a Auditoria25 duplicate recibe 409; la inscripción original sigue pendiente con el mismo id y sin duplicado tras recarga.",
+    "steps": "Login voluntario, leer inscripciones iniciales. Abrir detalle de fixture duplicate, pulsar Inscribirme. Exigir respuesta 409 y mensaje. Recargar panel y comparar id, estado pendiente y número de registros para esa actividad mediante GET de la sesión."
+  },
+  {
+    "id": "TC108",
+    "role": "voluntario",
+    "title": "Cancelación de inscripción persistente",
+    "expected": "Inscripción de Auditoria25 cancel pasa de pendiente a cancelada y persiste; nueva solicitud recibe 409 y conserva el registro cancelado.",
+    "steps": "Login voluntario, localizar fila por título exacto cancel; cancelar desde UI y confirmar diálogo. Exigir 200, recargar y comprobar cancelada en fila y GET. Abrir detalle, intentar inscripción y comprobar 409 sin cambiar id/estado."
+  },
+  {
+    "id": "TC109",
+    "role": "voluntario",
+    "title": "Certificados propios y restricción de acceso",
+    "expected": "Panel Mis certificados muestra los certificados del usuario; GET voluntario/certificados coincide con elementos visibles e identidad sigue ts_voluntario tras recarga.",
+    "steps": "Login voluntario, obtener lista propia y abrir Mis certificados; comparar títulos/organizaciones/códigos con elementos renderizados. Recargar, abrir sección de nuevo y repetir. No aceptar solo que exista un botón."
+  },
+  {
+    "id": "TC110",
+    "role": "organizacion",
+    "title": "Revelación autorizada de DNI",
+    "expected": "Ficha propia muestra DNI enmascarado, consulta explícita devuelve ocho dígitos y la UI los oculta al cerrar/reabrir; sin publicar DNI completo en informe.",
+    "steps": "Login organización, gestionar Auditoria25 dni, Inscripciones, Ver postulante. Exigir DNI enmascarado, pulsar Consultar DNI completo y comprobar respuesta 200 y formato de ocho dígitos. Ocultar, cerrar y reabrir, exigir enmascaramiento. Capturas de informe deben ocultar valor completo."
+  },
+  {
+    "id": "TC111",
+    "role": "organizacion",
+    "title": "Rechazo de inscripción persistente",
+    "expected": "Inscripción Auditoria25 reject pasa de pendiente a rechazada; fila y GET mantienen ese estado tras recarga y ficha ampliada devuelve 404.",
+    "steps": "Login organización, gestionar fixture reject y rechazar por UI. Verificar respuesta 200, recargar y estado rechazada. Consultar GET postulante con sesión y exigir 404; no aceptar desaparición de botón como única prueba."
+  },
+  {
+    "id": "TC112",
+    "role": "organizacion",
+    "title": "Postulante de otra organización inaccesible",
+    "expected": "GET postulante y DNI de inscripción foreign devuelve 404; actividad e inscripción ajenas no cambian.",
+    "steps": "Login ts_organizacion y verificar identidad. Consultar con cookies de la página los endpoints de postulante y DNI del fixture foreign, que pertenece a ts_otra_org; exigir 404 y ausencia de DNI/nombres en respuesta. No inventar un enlace UI inexistente. Corroboración de conservación por lectura independiente del propietario en evidencia local."
+  },
+  {
+    "id": "TC113",
+    "role": "organizacion",
+    "title": "Gestión de actividad ajena denegada",
+    "expected": "URL gestora foreign no muestra datos; GET y PUT del recurso ajeno reciben 404; propietario conserva título, fechas y estado originales.",
+    "steps": "Login organización y verificar identidad; navegar ruta gestora de fixture foreign y comprobar error. Intentar actualización por fetch de la página con CSRF válido y exigir 404. Comparación de estado ajeno antes/después se documenta con lectura del propietario; no modificar SQL."
+  },
+  {
+    "id": "TC114",
+    "role": "organizacion",
+    "title": "Retirada de ficha tras cierre del proceso",
+    "expected": "Ficha withdraw inicialmente accesible; al cancelar actividad por UI, estado cancelada persiste e inscripción cancelada; ficha y DNI pasan a 404.",
+    "steps": "Login organización, gestionar withdraw, abrir ficha y comprobar 200; cerrar ficha, Información, Cancelar actividad y confirmar. Verificar 200 y recargar cancelada. Leer inscripciones y exigir cancelada. GET postulante y DNI deben devolver 404 y no identidad ampliada."
+  },
+  {
+    "id": "TC115",
+    "role": "administrador",
+    "title": "Creación administrativa de voluntario",
+    "expected": "Usuario admin_create reservado se crea por UI, aparece con rol voluntario y activo, persiste al recargar; privacidad no aceptada por administrador.",
+    "steps": "Login administrador, Usuarios, Crear voluntario. Usar fixture admin_create, nombre, DNI sintético, contraseña y confirmación. Guardar, filtrar username exacto y comprobar fila rol/activo; recargar y GET admin/usuarios confirmar un único registro. No aceptar solo cierre del formulario."
+  },
+  {
+    "id": "TC116",
+    "role": "administrador",
+    "title": "Suspensión y reactivación de voluntario",
+    "expected": "a25_suspend_vol cambia activo true→false→true por UI, cada estado persiste; cuenta suspendida no inicia sesión y al activar recupera acceso.",
+    "steps": "Login administrador, filtrar usuario a25_suspend_vol; Suspender, recargar y exigir Suspendido + activo false. En contexto aislado intentar su login y exigir401. Volver admin, Activar, recargar Activo + true; login del mismo usuario debe devolver200, auth/me correcto. Respetar límite de accesos."
+  },
+  {
+    "id": "TC117",
+    "role": "administrador",
+    "title": "Rechazo de organización pendiente",
+    "expected": "Auditoria reject_org cambia pendiente→rechazada y persiste en fila y GET; otras organizaciones conservan estado.",
+    "steps": "Login administrador, Organizaciones; fila exacta Auditoria reject_org, Rechazar. Exigir200, recargar y comprobar rechazada vía fila y GET admin/organizaciones; comparar resto de filas antes/después."
+  },
+  {
+    "id": "TC118",
+    "role": "administrador",
+    "title": "Suspensión y reactivación de organización",
+    "expected": "Auditoria suspend_org cambia aprobada→suspendida→aprobada; cada transición persiste en fila y GET sin alterar otras organizaciones.",
+    "steps": "Login administrador, fila exacta Auditoria suspend_org; Suspender y recargar comprobar suspendida. Aprobar y recargar comprobar aprobada. Comparar GET antes/después y resto de organizaciones."
+  },
+  {
+    "id": "TC119",
+    "role": "administrador",
+    "title": "Indicadores administrativos coherentes",
+    "expected": "Tarjetas del Resumen coinciden con GET admin/estadisticas y con conteos verificables de usuarios, organizaciones y actividades obtenidos por la misma sesión.",
+    "steps": "Login administrador; leer estadísticas y listas completas de admin; comparar números renderizados con JSON y conteos que correspondan a reglas reales. Recargar y repetir. No afirmar coherencia SQL independiente si solo se compara UI contra la misma respuesta."
+  },
+  {
+    "id": "TC120",
+    "role": "anonimo",
+    "title": "Open-Meteo exitoso en actividad exterior elegible",
+    "expected": "GET clima devuelve disponible true, fuente Open-Meteo y valores numéricos válidos; UI muestra temperatura, lluvia y enlace. Si disponible false, bloquear por proveedor, nunca aprobar como consumo exitoso.",
+    "steps": "Abrir detalle Auditoria25 weather de mañana al aire libre. Capturar respuesta real clima, comprobar disponible estrictamente true, fecha elegible, fuente y valores. Verificar texto UI. No interceptar ni simular proveedor. Fallback implica Bloqueado y debe explicarse."
+  },
+  {
+    "id": "TC121",
+    "role": "organizacion",
+    "title": "Repetición rigurosa crear validar y publicar",
+    "expected": "Fin igual/anterior bloquea guardar sin POST; corregido crea borrador y publica; GET posterior y recarga conservan título, imagen y estado publicada.",
+    "steps": "Login organización y crear actividad nueva Auditoria25 UI publish con datos válidos e imagen HTTPS permitida. Poner fin igual y anterior al inicio: exigir error visible y botón disabled sin POST. Corregir fechas futuras, guardar. Localizar fila por título, gestionar, publicar y comprobar respuesta200, estado publicada por GET y recarga. Verificar imagen/fallback cargado. No basta Cancelar actividad visible."
+  },
+  {
+    "id": "TC122",
+    "role": "organizacion",
+    "title": "Repetición rigurosa aceptación y cupos",
+    "expected": "Solicitud accept pasa pendiente→aceptada, cupos 5→4, fila y GET persisten después de recargar.",
+    "steps": "Login organización, gestionar Auditoria25 accept, observar cupos iniciales y solicitud pendiente. Aceptar desde ficha/UI. Exigir200 y lectura posterior de actividad e inscripción con valores exactos; recargar y comprobar mismos valores. No basta celda genérica /5."
+  },
+  {
+    "id": "TC123",
+    "role": "organizacion",
+    "title": "Repetición completa asistencia certificado y verificación",
+    "expected": "Asistencia true, actividad finalizada, certificado emitido único, visible y verificación pública enviada devuelve200 y Certificado válido sin nombres personales; persistencia comprobada.",
+    "steps": "Login organización, fixture histórico Auditoria25 certificate; Asistencia marcar Asistió y confirmar respuesta; Información finalizar; Certificados emitir y ver. Capturar código real dinámico, recargar y comprobar mismo certificado. Ir verificador, escribir código, PULSAR Verificar, exigir respuesta200 y Certificado válido con título/organización y sin nombres del voluntario en JSON público. No aprobar solo por valor de input."
+  }
+]

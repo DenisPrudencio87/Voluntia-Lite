@@ -1,0 +1,36 @@
+{
+  "historical_matrix_intact": true,
+  "historical_provider": {
+    "unique": 13,
+    "passed": 12,
+    "failed": 0,
+    "blocked": 1,
+    "physical_executions": 14
+  },
+  "new_unique_codes": 23,
+  "new_provider_status": {
+    "PASSED": 10,
+    "BLOCKED": 6,
+    "FAILED": 7
+  },
+  "new_local_status": {
+    "Aprobado": 23
+  },
+  "local_count": 23,
+  "recordings_recovered": 36,
+  "local_captures": 29,
+  "new_matrix_rows": 59,
+  "new_provider_repetitions": 0,
+  "local_physical_checks_by_run": {
+    "local-auth": 5,
+    "local-business": 18,
+    "local-recheck": 3,
+    "local-resume": 2,
+    "local-weather": 1,
+    "local-withdraw": 1,
+    "local-label": 1,
+    "local-counts": 1,
+    "local-counts-verified": 1
+  },
+  "local_physical_checks_total": 33
+}

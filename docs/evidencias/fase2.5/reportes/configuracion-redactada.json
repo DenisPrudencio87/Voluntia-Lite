@@ -1,0 +1,6 @@
+{
+  "same_testsprite_project": true,
+  "functional_endpoint": "http://localhost:8517",
+  "global_login_username": "voluntario",
+  "known_passwords_omitted": true
+}

@@ -24,11 +24,18 @@ import { State } from './shared';
           <div class="col-6 col-lg-3">
             <div class="stat">
               <strong>{{ s.value }}</strong
-              ><span>{{ s.key.replaceAll('_', ' ') }}</span>
+              ><span>{{
+                s.key === 'organizaciones'
+                  ? 'Organizaciones habilitadas'
+                  : s.key.replaceAll('_', ' ')
+              }}</span>
             </div>
           </div>
         }
       </div>
+      <p class="small text-secondary mt-3">
+        Las organizaciones habilitadas tienen aprobación y un responsable activo.
+      </p>
     }
     @if (tab === 'Usuarios' || tab === 'Organizaciones') {
       <div class="d-flex flex-wrap justify-content-between gap-3 mb-3">

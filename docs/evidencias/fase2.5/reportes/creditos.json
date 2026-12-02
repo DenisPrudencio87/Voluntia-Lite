@@ -1,0 +1,38 @@
+{
+  "initial": 136.5,
+  "final": 128.5,
+  "consumed": 8,
+  "limit": 25,
+  "plan": "Free",
+  "payments": false,
+  "observations": [
+    {
+      "after": "inicio",
+      "credits": 136.5
+    },
+    {
+      "after": "batch1",
+      "credits": 135.5
+    },
+    {
+      "after": "batch2",
+      "credits": 134.5
+    },
+    {
+      "after": "batch3",
+      "credits": 133
+    },
+    {
+      "after": "batch4",
+      "credits": 131
+    },
+    {
+      "after": "batch5",
+      "credits": 129
+    },
+    {
+      "after": "batch6",
+      "credits": 128.5
+    }
+  ]
+}
