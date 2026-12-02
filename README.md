@@ -10,8 +10,8 @@ Repositorio público: [DenisPrudencio87/Voluntia-Lite](https://github.com/DenisP
 
 [![CI main](https://github.com/DenisPrudencio87/Voluntia-Lite/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DenisPrudencio87/Voluntia-Lite/actions/workflows/ci.yml?query=branch%3Amain)
 
-Publicación, PR y configuración pendiente de despliegue: [PUBLICACION_CI.md](docs/PUBLICACION_CI.md).
-Supabase y Render todavía no están desplegados. Voluntia original permanece separado.
+Aplicación pública: **[voluntia-lite.onrender.com](https://voluntia-lite.onrender.com)**.
+Render Docker Free y Supabase independientes de Voluntia original. [Readiness](https://voluntia-lite.onrender.com/api/ready) verificado: Alembic 0002 y diez tablas; tres funciones SQL comprobadas en Supabase. Acceso de los tres roles y controles de sesión validados por HTTP. Publicación, PR y despliegue: [PUBLICACION_CI.md](docs/PUBLICACION_CI.md).
 
 Desde esta carpeta, después de instalar y configurar:
 
@@ -28,4 +28,4 @@ CI real en GitHub: 62 pruebas backend y 11 Angular aprobadas, instalación limpi
 
 Las evidencias históricas y la auditoría están en [fase 2](docs/evidencias/fase2/INFORME.md) y [fase 2.5](docs/evidencias/fase2.5/INFORME_AUDITORIA.md), con resultados de TestSprite separados del contraste local. Las matrices se conservan íntegras. Los originales privados, vídeos, configuraciones y credenciales están excluidos de Git.
 
-Pendientes: despliegue autorizado, revisión de privacidad y evidencia con participantes. El registro permanece habilitado en local/test y deshabilitado por defecto en el entorno remoto `demo`.
+Pendientes: revisión de privacidad antes de datos reales y evidencia con participantes. El registro permanece habilitado en local/test y deshabilitado en el entorno remoto `demo`. El servicio gratuito puede tardar en responder después de un periodo de inactividad.

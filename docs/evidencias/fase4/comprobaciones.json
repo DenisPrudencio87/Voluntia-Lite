@@ -1,0 +1,56 @@
+{
+  "observed_at_utc": "2026-12-02T04:27:51.919168+00:00",
+  "origin": "https://voluntia-lite.onrender.com",
+  "readiness": {
+    "status": "ready",
+    "revision": "0002",
+    "tablas": 10
+  },
+  "recorded_http_checks": 30,
+  "weather_available": true,
+  "role_checks": [
+    {
+      "role": "administrador",
+      "login": true,
+      "authorization": true,
+      "secure_cookie": true,
+      "csrf": true,
+      "registration_disabled": true
+    },
+    {
+      "role": "organizacion",
+      "login": true,
+      "authorization": true,
+      "secure_cookie": true,
+      "csrf": true,
+      "registration_disabled": true
+    },
+    {
+      "role": "voluntario",
+      "login": true,
+      "authorization": true,
+      "secure_cookie": true,
+      "csrf": true,
+      "registration_disabled": true
+    }
+  ],
+  "database": {
+    "tls": true,
+    "revision": "0002",
+    "business_tables": 10,
+    "business_functions": 3,
+    "runtime_schema_create": false,
+    "anon_authenticated_table_access": 0
+  },
+  "visual": [
+    {
+      "path": "/",
+      "loaded_images": 3
+    },
+    {
+      "path": "/actividades",
+      "loaded_images": 2
+    }
+  ],
+  "scope": "Limited deployment validation; no new Pytest, Angular or TestSprite coverage."
+}
